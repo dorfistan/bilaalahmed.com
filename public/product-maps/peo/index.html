@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEO Workflow Map</title>
+<meta name="claude:search" content="PEO Workflow Map: an interactive map of the service work a professional employer organization runs for its clients. Seventeen workflows by six stages (trigger, intake, validate, execute, notify, close-out), with owners, cross-party handoffs, pain, automation coverage by Wayside, PrismHR, isolved, ADP and specialist vendors, evidence tags, top targets and a roles showing what agents do and what people do on each step, and the next three agents to build. Opens on a short story of where PEO service work is today, the happy path and the biggest gap, with a role picker (PEO leader, service operations, product and engineering) that sets a simpler view, and a How I built this panel on what was added, cut and traded off.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111413);--ink:light-dark(#0b0b10,#eceeed);--mut:light-dark(#4d5560,#a3aaa6);
+--g:light-dark(#3a9d72,#5cbf93);--gd:light-dark(#2a7656,#7ccaa6);--mist:light-dark(#f3f6f4,#181d1a);--card:light-dark(#ffffff,#161a18);
+--rule:light-dark(#dcdfdd,#2c312e);--warm:light-dark(#f5f6f5,#1b1f1d);
+--hot:light-dark(#fbd9d1,#4a1f17);--hotb:light-dark(#c9361f,#ff7a62);--mid:light-dark(#fff6e3,#2a2412);--midb:light-dark(#d9a43a,#c99a3f);
+--pw:light-dark(#ebf5f0,#1a2a22);--pp:light-dark(#e3eefa,#132a40);--ppb:light-dark(#1f6fb2,#78b6ec);--pv:light-dark(#efe9fb,#251d3d);--pvb:light-dark(#6a4cc9,#ab97ff);--pa:light-dark(#f4f4f6,#1e2220);
+--o1:light-dark(#6a4cc9,#ab97ff);--o2:light-dark(#1f6fb2,#78b6ec);--o3:light-dark(#0b0b10,#e9f3ee);--o4:light-dark(#007a47,#2fd18a);--o5:light-dark(#b0640c,#f0a84f);--o6:light-dark(#5d6670,#a8b4ae);--o7:light-dark(#b8326b,#f07aa8);--o8:light-dark(#8a6d1f,#d6b35a);--onhot:light-dark(#fff,#1a0703);--bh:0px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.08;margin:0}
+p{margin:.4em 0}
+a{color:var(--ink);text-decoration-color:var(--g);text-underline-offset:2px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+button:focus-visible,a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+header{background:var(--warm);color:var(--ink);border-bottom:1px solid var(--rule)}
+.hw{max-width:1600px;margin:0 auto;padding:20px 20px 0}
+header .by{font-size:13.5px;opacity:.85}
+header h1{font-size:clamp(30px,3.8vw,46px);margin:4px 0 6px}
+header p{max-width:80ch;font-size:15.5px;margin:0 0 12px}
+header p.find{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(18px,1.9vw,22px);font-weight:600;margin:0 0 4px}
+.htop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;flex-wrap:wrap}
+.htop>div:first-child{flex:1 1 520px}
+.hbs{display:flex;gap:8px;flex:none;padding-top:2px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px;min-height:40px;border-radius:6px 6px 0 0}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav a:hover{color:var(--ink);background:var(--mist)}
+nav a[aria-current=page]:hover{background:var(--bg)}
+nav a.rec::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-left:7px;vertical-align:1px}
+nav a.rec{color:var(--ink)}
+.wrap{max-width:1600px;margin:0 auto;padding:0 20px}
+section[hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);margin:0 0 10px;position:sticky;top:0;z-index:6;background:var(--bg)}
+.bar .lab{font-size:12.5px;font-weight:600;color:var(--mut);margin:0 2px 0 8px}
+.bar .lab:first-child{margin-left:0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--card);padding:5px 11px;min-height:36px;font-size:13px;border-radius:18px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:18px;overflow:hidden}
+.seg .chip{border:0;border-radius:0}
+.seg .chip+.chip{border-left:1px solid var(--rule)}
+.bar{gap:8px 14px}
+.cg{display:inline-flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
+.cg+.cg{padding-left:14px;border-left:1px solid var(--rule)}
+.cg .lab{margin:0}
+.chip[data-f]{background:transparent}
+.chip[data-f][aria-pressed=true]{background:var(--pw);color:var(--ink);border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
+.chip[data-f][aria-pressed=true]::before{content:"✓";font-weight:700;color:var(--gd)}
+.rst{margin-left:auto;min-height:36px;padding:0 4px;font-size:13px;font-weight:600;color:var(--ink);text-decoration-color:var(--g);text-decoration:underline;text-underline-offset:3px}
+.rst:hover{color:var(--ink)}
+.tgl{position:relative;display:inline-flex;align-items:center;min-height:36px;padding:0 4px 0 40px;font-size:13px}
+.tgl::before{content:"";position:absolute;left:2px;top:50%;width:30px;height:18px;margin-top:-9px;border-radius:9px;background:var(--mut);transition:background .15s}
+.tgl::after{content:"";position:absolute;left:5px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--card);transition:transform .15s}
+.tgl[aria-pressed=true]::before{background:var(--g)}
+.tgl[aria-pressed=true]::after{transform:translateX(12px)}
+dialog .hint{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 6px}
+dialog .hint .ar{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--gd)}
+.hbtn{display:inline-flex;align-items:center;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:18px;padding:5px 14px;min-height:40px;font-size:13.5px;font-weight:600;margin:0}
+.hbtn:hover{border-color:var(--ink)}
+dialog{border:1px solid light-dark(#c9cecb,#4a524d);border-radius:8px;padding:0 24px 22px;max-height:85vh;overflow:auto;max-width:640px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog h2{font-size:24px;margin:0 0 8px}
+dialog h3{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:var(--mut);margin:16px 0 6px}
+dialog p,dialog li{font-size:14.5px}
+dialog ul{padding-left:0;list-style:none;margin:0;display:grid;gap:5px}
+dialog li i{display:inline-block;width:14px;height:11px;margin-right:7px;vertical-align:-1px;border-radius:2px}
+.x{float:right;font-size:14px;font-weight:600;min-height:36px;padding:4px 10px;border:1px solid var(--rule);border-radius:18px;background:var(--bg)}
+dialog .x{position:sticky;top:12px;z-index:2;margin-top:12px}
+dialog h2{padding-top:22px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mut);margin:0 0 10px;align-items:center}
+.key i{display:inline-block;width:14px;height:11px;margin-right:5px;vertical-align:-1px;border-radius:2px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:20px;align-items:start}
+.grid{display:grid;grid-template-columns:180px repeat(6,minmax(0,1fr));gap:5px}
+.ch{font-size:12.5px;font-weight:600;padding:4px 6px 6px;border-bottom:2px solid var(--ink);line-height:1.2;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;position:sticky;top:var(--bh);z-index:5;background:var(--bg)}
+.ch small{display:block;font-weight:400;color:var(--mut)}
+.ch.ax{color:var(--mut);font-weight:500}
+.grp{grid-column:1/-1;font-size:18px;font-weight:600;color:var(--ink);padding:22px 0 6px;margin-bottom:4px;border-bottom:2px solid var(--g);font-family:"Space Grotesk",sans-serif;letter-spacing:.01em}
+.grp:first-of-type{padding-top:12px}
+.rh{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 8px;border-left:3px solid var(--ink);background:var(--warm);border-radius:0 5px 5px 0;min-height:64px}
+.rh .n{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:14px;line-height:1.15}
+.rh .s{font-size:11.5px;color:var(--mut);line-height:1.25}
+.rh .star{color:var(--hotb)}
+.rh .gp{font-size:11.5px;font-weight:600;color:var(--mut);line-height:1.25;margin-top:2px}
+.rh:hover,.rh.sel{border-left-color:var(--g);background:var(--mist)}
+.c{position:relative;display:flex;flex-direction:column;gap:3px;padding:6px 7px;border-radius:5px;border:1px solid var(--rule);background:var(--card);min-height:64px;transition:opacity .15s}
+.c .tx{font-size:12.3px;line-height:1.25;font-weight:500}
+.c .ow{margin-top:auto;display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut);font-weight:600}
+.c .ow i{width:7px;height:7px;border-radius:50%;flex:none}
+.c .rl{display:none;font-size:11.5px;line-height:1.25;color:var(--mut)}
+.c .rl b{color:var(--ink);font-weight:600}
+.c .rl i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:0}
+.ra{display:inline-block;font-size:10px;font-weight:600;line-height:1.35;padding:0 5px;border-radius:3px;background:var(--g);color:#04160d;margin-right:4px}
+.L-roles .c .ow{display:none}
+.L-roles .c .rl{display:block}
+.L-roles .c .rl:first-of-type{margin-top:auto}
+.L-roles .c{border-left:4px solid var(--rc)}
+.L-roles .c.W{background:var(--pw)}
+.L-roles .c.hand{border-style:dashed;border-left-style:solid}
+.lane{display:block;width:100%;height:auto;margin:4px 0 2px}
+.lane text{font:11px Inter,sans-serif;fill:var(--mut)}
+.lane .ln{fill:none;stroke:var(--mut);stroke-width:1.5}
+.lane .lk{stroke:var(--g);stroke-width:2;stroke-dasharray:3 2}
+.lane .gl{stroke:var(--rule);stroke-width:1}
+.duo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:14px;margin:4px 0}
+.duo dt{font-weight:600}
+.duo dd{margin:0}
+.c .pl{display:none;font-size:11.5px;color:var(--ppb);font-weight:600;line-height:1.2}
+.showp .c .pl{display:block}
+.c.hand::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;border:2px solid var(--o5);background:var(--card)}
+.c:hover{border-color:var(--ink)}
+.c.sel{outline:3px solid var(--ink);outline-offset:1px}
+.L-auto .c.W{background:var(--pw);border-color:var(--g);border-left:4px solid var(--g)}
+.L-auto .c.P{background:var(--pp);border-left:4px solid var(--ppb)}
+.L-auto .c.V{background:var(--pv);border-left:4px solid var(--pvb)}
+.L-auto .c.A{background:var(--pa);border-left:4px dotted var(--ppb)}
+.L-auto .c.M{border-style:dashed}
+.L-pain .c.h{background:var(--hot);border:1px solid var(--hotb);border-left:5px solid var(--hotb)}
+.L-pain .c.m{background:var(--mid);border-left:4px solid var(--midb)}
+.L-pain .c.l .tx{color:var(--mut)}
+.grid.dim .c:not(.lit){opacity:1;filter:saturate(0);background:var(--warm);color:var(--mut);border-color:var(--rule)}
+.grid.dim .c:not(.lit) .tx{color:var(--mut);font-weight:400}
+.grid.dimr .rh:not(.lit){opacity:.55}
+aside{position:sticky;top:calc(var(--bh) + 10px);background:var(--mist);border-radius:6px;padding:16px 18px 20px;max-height:calc(100vh - var(--bh) - 20px);overflow:auto}
+.dclose{display:none}
+.ovb{display:none}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:29}
+.scrim[hidden]{display:none}
+aside .k{font-size:12.5px;font-weight:600;color:var(--mut)}
+aside h2{font-size:22px;margin:3px 0 8px}
+aside h3{font-family:Inter,sans-serif;font-size:12.5px;font-weight:600;color:var(--mut);margin:14px 0 4px}
+aside p,aside li{font-size:14.3px}
+aside ul,aside ol{margin:0;padding-left:18px}
+aside li{margin:3px 0}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.tag{font-size:12px;font-weight:600;padding:2px 7px;border-radius:3px;border:1px solid var(--rule);background:var(--card)}
+.ev{display:inline-block;font-size:11px;font-weight:600;padding:0 5px;border-radius:3px;vertical-align:1px;border:1px solid}
+.ev.S{color:var(--gd);border-color:var(--gd)}.ev.X{color:var(--ppb);border-color:var(--ppb)}.ev.J{color:var(--o5);border-color:var(--o5);border-style:dashed}.ev.C{color:var(--pvb);border-color:var(--pvb)}
+.ws{background:var(--card);border-left:4px solid var(--g);padding:8px 10px;border-radius:0 5px 5px 0;margin-top:6px}
+.ws p{margin:.2em 0}
+.math{background:var(--card);border-left:4px solid var(--hotb);padding:8px 10px;border-radius:0 5px 5px 0}
+.src{font-size:12.5px;color:var(--mut)}
+.src a{color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
+.stats div{background:var(--card);padding:7px 10px;border-radius:5px}
+.stats b{display:block;font-family:"Space Grotesk",sans-serif;font-size:24px;line-height:1}
+.stats span{font-size:12.3px;color:var(--mut)}
+.score{display:inline-flex;gap:3px}
+.score span{font-size:11px;font-weight:600;padding:1px 5px;border-radius:3px;background:var(--card);border:1px solid var(--rule)}
+.score span.H{background:var(--hotb);color:var(--onhot);border-color:var(--hotb)}
+.lnk{font-size:13.5px;font-weight:600;color:var(--ink);text-decoration-color:var(--g);text-underline-offset:3px;min-height:30px;text-decoration:underline}
+.wedge{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12.5px;font-weight:600;margin:6px 0}
+.wedge span{background:var(--card);border:1px solid var(--g);padding:3px 7px;border-radius:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin:14px 0 24px}
+.card{border:1px solid var(--rule);border-radius:6px;padding:14px 16px;background:var(--card)}
+.card h3{font-size:19px;margin:4px 0 6px}
+.tier{font-size:12px;font-weight:600;padding:2px 8px;border-radius:3px;display:inline-block}
+.tier.D{background:var(--ink);color:var(--bg)}.tier.E{border:1px solid var(--ink)}.tier.C{background:var(--pv);color:var(--pvb);border:1px solid var(--pvb)}.tier.N{border:1px dashed var(--mut);color:var(--mut)}.tier.W{background:var(--g);color:#04160d}.tier.R{border:1px dashed var(--ink)}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:8px 0 0;font-size:14px}
+.card dt{font-weight:600;color:var(--mut);font-size:12.5px;padding-top:2px}
+.card dd{margin:0}
+.ctx{background:var(--warm);border-radius:6px;padding:14px 16px;margin-top:16px}
+.ctx .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.ctx .nums b{display:block;font-family:"Space Grotesk",sans-serif;font-size:28px;line-height:1.05}
+.ctx .nums span{font-size:13px;color:var(--mut)}
+.conc{display:flex;height:28px;border-radius:4px;overflow:hidden;margin:6px 0 4px;font-size:12px;font-weight:600}
+.conc div{display:flex;align-items:center;padding:0 8px;white-space:nowrap}
+.ag{border:1px solid var(--rule);border-top:5px solid var(--g);border-radius:6px;padding:16px 18px;background:var(--card)}
+.ag .num{font-family:"Space Grotesk",sans-serif;font-size:34px;font-weight:600;color:var(--gd);line-height:1}
+.ag h3{font-size:20px;margin:6px 0 4px}
+.ag dl{display:grid;grid-template-columns:132px minmax(0,1fr);gap:6px 12px;margin:10px 0;font-size:14px}
+.ag dt{font-weight:600;font-size:12.5px;color:var(--mut);padding-top:2px}
+.ag dd{margin:0}
+.lede{max-width:82ch;font-size:15.5px;margin:16px 0 6px}
+.ah2{font-size:22px;margin:24px 0 4px}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:14px;margin:12px 0 8px}
+.split .card p.src{margin:0 0 4px}
+.wl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:9px}
+.wl li{border-top:1px solid var(--rule);padding-top:8px}
+.wl .sr{display:inline-block;width:1.15em;color:var(--hotb)}
+.wl .wt{display:flex;justify-content:space-between;gap:6px 10px;align-items:center;flex-wrap:wrap}
+.wl p{font-size:13.5px;margin:2px 0 0;color:var(--mut)}
+.wl p b{color:var(--ink);font-weight:600}
+.strip{display:inline-flex;gap:2px;flex:none}.strip i{width:14px;height:10px;border-radius:2px}
+ul.plain{font-size:14.5px;padding-left:18px;columns:2 360px}
+ul.plain li{margin:3px 0;break-inside:avoid}
+footer{padding:14px 0 30px;font-size:13px;color:var(--mut);border-top:1px solid var(--rule);margin-top:20px}footer .fli{color:var(--mut);margin-left:6px;text-underline-offset:2px}footer .fli:hover{color:var(--ink)}
+.hbs{flex-wrap:wrap;justify-content:flex-end}
+.story{padding:14px 0 8px}
+.story .kick{font-size:12.5px;font-weight:600;color:var(--gd);letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+.story .sh{font-size:clamp(22px,2.3vw,30px);max-width:46ch;margin:0 0 8px}
+.story .sp{max-width:84ch;font-size:15.5px;margin:0 0 12px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:0 0 18px}
+.sgrid .card h3{font-size:19px;margin:0 0 8px}
+.sgrid .card p{font-size:14.5px;margin:0 0 8px}
+.sgrid .card .big{font-family:"Space Grotesk",sans-serif;font-size:30px;font-weight:600;line-height:1.05;display:block;margin:2px 0 4px}
+.sgrid .gap{border-color:var(--o5);border-style:dashed}
+.flow{list-style:none;padding:0;margin:4px 0 10px;display:grid;gap:4px}
+.flow li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;font-size:14px;align-items:start}
+.flow li b{font-family:"Space Grotesk",sans-serif;color:var(--gd)}
+.flow li.hu b{color:var(--o5)}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;text-decoration:none}
+.go:hover{opacity:.9}
+.ph{font-size:18px;margin:14px 0 2px}
+.pcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0 6px}
+.pc{display:flex;flex-direction:column;gap:3px;border:1px solid var(--rule);border-radius:8px;padding:10px 14px;background:var(--card);min-height:44px}
+.pc:hover,.pc:focus-visible{border-color:var(--g);background:var(--mist)}
+.pc .pn{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:17px}
+.pc .pd{font-size:13.5px;color:var(--mut);line-height:1.35}
+.pc .pv{font-size:12.5px;font-weight:600;color:var(--gd)}
+.skip{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:4px 0 20px}
+.lk2{display:inline-flex;align-items:center;color:var(--ink);min-height:44px;font-size:14.5px;font-weight:600;text-decoration:underline;text-decoration-color:var(--g);text-underline-offset:3px}
+.pbn{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:8px 12px;margin:10px 0 0;border:1px solid var(--g);border-radius:6px;background:var(--mist);font-size:14px}
+.pbn[hidden]{display:none}
+.pbn button{min-height:36px;font-weight:600;font-size:13.5px;text-decoration:underline;text-decoration-color:var(--g);text-underline-offset:3px}
+nav a[hidden]{display:none}
+body[data-tab=start] header p.find{display:none}
+.pf{font-size:13.5px;color:var(--mut);margin:0 0 10px;padding:6px 10px;border-left:3px solid var(--g);background:var(--mist);border-radius:0 5px 5px 0;max-width:80ch}
+.pf b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:0 0 6px}
+.gi{display:inline-flex;width:20px;height:20px;margin-right:9px;vertical-align:-3px;color:var(--gd)}
+.gi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.L-opp .c.O3{background:var(--pw);border-left:5px solid var(--g)}
+.L-opp .c.O2{background:var(--mid);border-left:4px solid var(--midb)}
+.L-opp .c.O1 .tx{color:var(--mut)}
+.L-opp .rh.O3{border-left-color:var(--g)}
+.oppb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:13.5px;margin:4px 0}
+.oppb dt{font-weight:600}.oppb dd{margin:0}
+.slab{font-size:12px;color:var(--mut);margin:6px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hl{display:block;margin:6px 0 2px}
+.hl b{font-family:"Space Grotesk",sans-serif;font-size:24px;line-height:1.1;display:block}
+.hl span{font-size:13px;color:var(--mut)}
+.sgrp{font-size:17px;margin:18px 0 6px}
+ul.src2{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:14.5px}
+ul.src2 .m{display:block;font-size:12.5px;color:var(--mut)}
+ul.gaps1{font-size:14.5px;padding-left:18px;margin:0}
+ul.gaps1 li{margin:4px 0}
+
+#db li{list-style:disc;margin-left:18px}
+#db ul{display:block}
+#db li+li{margin-top:5px}
+@media(min-width:1201px) and (max-width:1440px){.lay{grid-template-columns:minmax(0,1fr) 320px}.grid{grid-template-columns:150px repeat(6,minmax(0,1fr))}}
+@media(max-width:1200px){.lay{grid-template-columns:minmax(0,1fr)}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(440px,92vw);max-height:none;z-index:30;border-radius:0;transform:translateX(105%);visibility:hidden;transition:transform .2s,visibility .2s;box-shadow:-12px 0 40px rgba(0,0,0,.3);padding-top:10px}
+aside.open{transform:none;visibility:visible}
+.dclose{display:block;position:sticky;top:0;z-index:2;margin:0 0 6px}
+.ovb{display:inline-flex}}
+@media(max-width:820px){.bar{position:static}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ch{display:none}.rh{grid-column:1/-1;margin-top:6px}.c::before{content:attr(data-st);font-size:10.5px;font-weight:600;color:var(--mut)}.ag dl{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.c,.tgl::before,.tgl::after,aside{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="hw">
+<div class="htop"><div>
+<div class="by">Bilaal Ahmed · December 2026</div>
+<h1>PEO Workflow Map</h1>
+<p class="find"><span id="fm"></span> of <span id="ft"></span> PEO service steps are still manual.</p>
+<p>An interactive map of the service work a PEO runs for its clients: 17 workflows across six stages, who owns each step, what is automated today, and where the next agent should go.</p>
+</div><div class="hbs"><button class="hbtn" id="hu" aria-haspopup="dialog">How to use</button><button class="hbtn" id="hk" aria-haspopup="dialog">Key</button><button class="hbtn" id="hb" aria-haspopup="dialog">How I built this</button></div></div>
+<nav aria-label="Sections"><a href="#start">Start</a><a href="#map">Map</a><a href="#agents">Agents</a><a href="#players">Players</a><a href="#sources">Sources</a></nav>
+</div></header>
+
+<main class="wrap">
+<section id="s-start" hidden>
+<div class="story">
+<p class="pf"><b>What this demonstrates:</b> discovery → workflow mapping → prioritization → agent spec, built from public sources.</p>
+<p class="kick">Start here</p>
+<h2 class="sh">Small businesses hand HR and payroll to a PEO. Much of that work still runs on email and rekeying.</h2>
+<p class="sp">A professional employer organization (PEO) runs payroll, benefits and HR for its client businesses. Clients send requests as emails, spreadsheets and scans, and PEO staff key them into the HR and payroll system. Below: where that work stands, the happy path, and the biggest gap.</p>
+<div class="cta"><a class="go" href="#map" id="gofull">Explore the map</a><button class="lk2" id="hb2" aria-haspopup="dialog">How I built this</button></div>
+<h3 class="ph">Or start from your seat</h3>
+<div class="pcs" id="pcs"></div>
+<p class="src">Each view sets the map’s colors and filters for that role and marks the tabs that matter to it. You can change view or see everything at any time.</p>
+<div class="sgrid" style="margin-top:16px">
+<div class="card"><h3>Where the work is today</h3>
+<span class="big"><span id="xm"></span> of <span id="xt"></span></span>
+<p>service steps on this map are still done by hand, and <b id="xh"></b> of them hand work between parties: client, PEO, carrier or agency.</p>
+<p>About 10% of Spirit HR’s clients emailed timesheets, each taking 1.5 to 2 hours to key. <span class="src">(<span data-cite="sp"></span>)</span></p>
+<p class="src">Across the US, 502 PEOs serve 233,000 businesses and 5.4M worksite employees. (<span data-cite="nap"></span>)</p></div>
+<div class="card"><h3>What the happy path looks like</h3>
+<ol class="flow"><li><b>1</b><span>A client request arrives, in any format.</span></li><li><b>2</b><span>An agent reads it and checks it against the employee record and the PEO’s procedures.</span></li><li><b>3</b><span>The change is staged in the HR and payroll system.</span></li><li class="hu"><b>4</b><span>A specialist approves it.</span></li><li><b>5</b><span>The client is told and the case is closed.</span></li></ol>
+<p>Parts of this already run. Xenium HR’s leave requests went from 60 to 70 minutes each to about 20, and Infiniti HR automated 34.5% of inquiries in its first four weeks. <span class="ev C">Vendor claim</span> <span class="src">(<span data-cite="lv"></span>; <span data-cite="inf"></span>)</span></p></div>
+<div class="card gap"><h3>The biggest gap <span class="ev J">Judgment</span></h3>
+<p>Agents are strongest where a request comes in: <b id="xi"></b> of 17 intake steps run on one today. After that, coverage thins. <b id="xe"></b> of 17 steps that update the system, and <b id="xc"></b> of 17 close-out steps, are still manual.</p>
+<p>The next gains are in that back half, where a request becomes a payroll change, a carrier correction or a tax filing. Those are the three starred targets on the map, and the three agents proposed under Agents.</p></div>
+</div>
+</div>
+</section>
+
+<section id="s-map">
+<div class="pbn" id="pbn" hidden><span id="pbt"></span><button id="pbc">Change view</button><button id="pba">Show everything</button></div>
+<div class="bar" role="group" aria-label="Map controls">
+<span class="cg"><span class="lab">Color by</span>
+<span class="seg"><button class="chip" data-l="auto" aria-pressed="false">Automation</button><button class="chip" data-l="pain" aria-pressed="false">Pain and volume</button><button class="chip" data-l="roles" aria-pressed="false">Roles and handoffs</button><button class="chip" data-l="opp" aria-pressed="false">Opportunity</button></span></span>
+<span class="cg"><button class="tgl" id="tp" aria-pressed="false">Show players on steps</button></span>
+<span class="cg"><span class="lab">Show only</span>
+<button class="chip" data-f="star" aria-pressed="false">★ Top targets</button>
+<button class="chip" data-f="M" aria-pressed="false">Still manual</button>
+<button class="chip" data-f="hand" aria-pressed="false">Cross-party handoff</button>
+<button class="chip" data-f="W" aria-pressed="false">Agent steps</button></span>
+<button class="chip ovb" id="ovb">Overview</button><button class="rst" id="rs">Reset</button>
+</div>
+<div class="key" id="key"></div>
+<div class="lay">
+<div class="grid L-auto" id="grid"></div>
+<aside id="side" aria-label="Detail"><button class="x dclose" id="dclose">Close</button><div id="panel" aria-live="polite"></div></aside><div class="scrim" id="scrim" hidden></div>
+</div>
+</section>
+
+<section id="s-players" hidden>
+<p class="lede">Who already works these steps. Tiers describe position in the PEO market, not product quality. Scale figures are as each source states them.</p>
+<div class="cards" id="pcards"></div>
+<div class="ctx" id="ctx"></div>
+</section>
+
+<section id="s-agents" hidden>
+<p class="lede">Where agents already run PEO work today, where the work is still open, and the next three agents to build.</p>
+<div id="aov"></div>
+<h2 class="ah2">The next three agents to build</h2>
+<p class="lede" style="margin-top:4px">Each one turns a starred gap on the map into a concrete proposal, each with its trigger, data in, action out, human checkpoint and success metric. These are the three where pain is highest, the work is still manual and the pattern Wayside has already proven carries over. Proposal <span class="ev J">Judgment</span>, grounded in the sources on each card.</p>
+<div class="cards" id="acards"></div>
+</section>
+
+<section id="s-sources" hidden>
+<p class="lede">Public sources behind the map. Vendor results are as each vendor reports them. Built from public sources with AI assistance, so treat it as a first draft to be refined through discovery with a PEO team.</p>
+<div id="srcs"></div>
+<h2 style="font-size:20px;margin:20px 0 6px">Not yet sourced</h2>
+<ul class="gaps1" id="gaps"></ul>
+</section>
+</main>
+<dialog id="du" aria-labelledby="dut">
+<button class="x" data-x>Close</button>
+<h2 id="dut">How to use this map</h2>
+<p>A map of the service work a professional employer organization (PEO) runs for its client businesses, built from public sources: vendor pages, case studies and NAPEO’s 2026 industry data. It shows where that work is still manual, who does each step, and where AI agents already run it, as a basis for deciding what to build next.</p>
+<p class="src">Built from public sources with AI assistance, so treat it as a first draft to be refined through discovery with a PEO team.</p>
+<h3>Reading the grid</h3><ul>
+<li class="hint"><span class="ar">↓</span><span><b>Rows</b> are workflows, grouped by client lifecycle: Onboard, Pay, Benefits, Employee events, Compliance, Retain.</span></li>
+<li class="hint"><span class="ar">→</span><span><b>Columns</b> are six stages every workflow shares, so one stage reads down the whole business.</span></li>
+<li class="hint"><span class="ar">★</span><span><b>Top targets</b> are starred. Each row names the step that is still open.</span></li>
+<li class="hint"><span class="ar">●</span><span><b>Click</b> a workflow or any step for detail, players, who does what and the math.</span></li></ul>
+<h3>Controls</h3><ul>
+<li class="hint"><span class="ar">1</span><span><b>Color by</b> starts on automation coverage and can switch to pain and volume, roles, or opportunity. Opportunity is a judgment score per workflow that combines pain, how much is still manual, and fit with the pattern of unstructured client input turned into a system action. Roles shows who does each step and, where an agent runs it, what the agent does and what the person does. Click the selected option again to clear the color.</span></li>
+<li class="hint"><span class="ar">2</span><span><b>Show players on steps</b> names the vendors working each step.</span></li>
+<li class="hint"><span class="ar">3</span><span><b>Show only</b> highlights top targets, manual steps, cross-party handoffs or agent steps.</span></li>
+<li class="hint"><span class="ar">4</span><span><b>Reset</b> returns to the default view.</span></li></ul>
+<h3>Other tabs</h3><p><b>Agents</b> turns the top targets into the next three agents to build. <b>Players</b> covers who already works these steps. <b>Sources</b> lists every public source.</p>
+</dialog>
+<dialog id="dk" aria-labelledby="dkt">
+<button class="x" data-x>Close</button>
+<h2 id="dkt">Key</h2>
+<h3>Automation</h3><ul id="k-auto"></ul>
+<h3>Pain and volume</h3><ul id="k-pain"></ul>
+<h3>Roles and handoffs</h3><ul id="k-roles"></ul>
+<h3>Opportunity</h3><ul id="k-opp"></ul>
+<p class="src">On agent steps, the person’s part comes from the vendor page or case study where it is stated, and is otherwise inferred from how the step works.</p>
+<h3>Other marks</h3><ul>
+<li><i style="background:transparent;border:2px solid var(--o5);border-radius:50%;width:11px;height:11px"></i>Cross-party handoff: work passes between the client, the PEO, a carrier or an agency. Errors and rework collect here.</li>
+<li><span style="color:var(--hotb);font-weight:600;margin-right:7px">★</span>Top target, scored on pain, value and how fixable it is in the workflow’s detail.</li></ul>
+<h3>Evidence tags</h3><ul>
+<li><span class="ev S">Sourced</span> backed by cited public data</li>
+<li><span class="ev X">Mechanics</span> how PEO and HRIS plumbing works</li>
+<li><span class="ev J">Judgment</span> product inference</li>
+<li><span class="ev C">Vendor claim</span> marketing figure, not independently verified</li></ul>
+</dialog>
+<dialog id="db" aria-labelledby="dbt">
+<button class="x" data-x>Close</button>
+<h2 id="dbt">How I built this</h2>
+<p>I built this map to answer one question: where in a PEO’s service work should the next agent go? The first version took an afternoon, using public sources and AI tools. It then went through eight rounds of review against primary sources, and each round changed what was on the page.</p>
+<h3>What I added</h3><ul>
+<li><b>Two fixed axes.</b> Seventeen workflows run down the side and six stages run across, so one stage reads down the whole business and the gaps line up.</li>
+<li><b>Evidence on every claim.</b> Each step is tagged as sourced, mechanics, judgment or vendor claim, and I checked vendor figures against the vendor’s own page.</li>
+<li><b>A roles view.</b> On each agent step it shows what the agent does and what the person still does, because automated rarely means nobody touches it.</li>
+<li><b>Three agent proposals,</b> each tied to a starred row, with a trigger, data in, action out, a human checkpoint and a metric.</li>
+<li><b>This start page and the role views,</b> after feedback that the full grid is a lot to take in cold.</li></ul>
+<h3>What I cut, and why</h3><ul>
+<li><b>A market forces section</b> on mergers, premiums and platform moves. It was interesting, but it didn’t help anyone decide what to build.</li>
+<li><b>Priority boxes on every row.</b> They repeated the star and made everything look urgent. Now a row has a star or not, plus one line on its gap.</li>
+<li><b>Figures I couldn’t confirm on a primary source,</b> including one platform’s market share and one specialist’s customer count. Where the source said something different, I used the source.</li>
+<li><b>A fourth top target.</b> Separations was starred. I unstarred it so the three stars match the three proposals, and it’s noted as a follow-on instead.</li>
+<li><b>A step I had wrongly marked as automated.</b> New-hire data entry turned out to be a customer’s stated next step, not a live agent.</li></ul>
+<h3>Building it: development trade-offs</h3><ul>
+<li><b>Breadth over depth.</b> Seventeen workflows at six steps each is enough to choose where to dig, not enough to build from. The next step would be mapping one starred workflow down to its fields and exceptions with a PEO team.</li>
+<li><b>Public sources only.</b> Without request volumes per workflow, pain is judged from how the work runs rather than measured. That is the first gap discovery would close.</li>
+<li><b>One page, no sign-in.</b> Anyone can open it on a phone, at the cost of anything live, like volumes from a real inbox.</li></ul>
+<h3>Using it: delivery trade-offs</h3><ul>
+<li><b>Judgment kept visible.</b> I tagged my own inferences instead of blending them in, so a reader can see which parts to challenge.</li>
+<li><b>A simple start, then the full grid.</b> The role views hide nothing. They pick colors and filters so a first look answers one question, and the whole map is one click away.</li>
+<li><b>It points at where, not how.</b> The map shows which workflows are worth an agent. Whether to build one depends on volume, integration effort and what customers will pay, which a public map can’t show.</li></ul>
+</dialog>
+<footer><div class="wrap">Draft by Bilaal Ahmed from public information with AI assistance, December 2026. A first draft to be refined through discovery with a PEO team. <a class="fli" href="https://linkedin.com/in/bilaal" target="_blank" rel="noopener">Bilaal Ahmed on LinkedIn</a></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={
+ws:['Wayside homepage (integrations, customers)','https://wayside.io'],ag:['Wayside agent library','https://wayside.io/agents'],
+inf:['Wayside case study: Infiniti HR','https://www.wayside.io/case-studies/infiniti-hr'],sp:['Wayside case study: Spirit HR','https://www.wayside.io/case-studies/spirit-hr'],
+te:['Wayside Time Entry agent (PEOPLEASE, Spirit HR results)','https://wayside.io/agents/time-entry-agent'],lv:['Wayside Leave agent (Xenium HR results)','https://www.wayside.io/agents/leave-agent'],
+ob:['Wayside Client Onboarding agent','https://www.wayside.io/agents/client-onboarding'],bg:['Wayside Benefits Guide agent','https://wayside.io/agents/benefits-guide'],
+sn:['Wayside Separation Notices agent','https://wayside.io/agents/separation-notices'],et:['Wayside Email Triage agent','https://wayside.io/agents/email-triage'],
+nap:['NAPEO, PEO Industry Footprint 2026 (end-2025 data)','https://napeo.org/wp-content/uploads/2026/10/PEOIndustryFootprint_WhitePaper2026.pdf'],
+prh:['PrismHR homepage','https://prismhr.com/'],pr:['PrismHR Pi and Prisma launch, Jun 2026','https://trainingindustry.com/press-release/onboarding/prismhr-unveils-its-ai-powered-intelligence-layer-prism-intelligence-pi-and-embedded-ai-assistant-prisma-to-transform-how-work-gets-done/'],
+nam:['Vensure, PrismHR and Namely combination, Sep 2022','https://namely.com/blog/namely-merges-vensure-prismhr/'],
+iso:['isolved autonomous agents, Jun 2026','https://www.accel-kkr.com/isolved-introduces-autonomous-ai-agents-built-to-own-hr-outcomes-brings-unified-hcm-platform-to-anthropics-claude-connectors-directory/'],
+adp:['ADP Assist agents','https://www.adp.com/what-we-offer/ai-solutions/ai-agents.aspx'],adpt:['ADP TotalSource: why switch','https://www.adp.com/what-we-offer/hr-outsourcing-and-peo/professional-employer-organization/why-switch.aspx'],
+ch:['Champ AI for PEOs','https://champ.ai/peo'],nay:['Nayya for PEOs','https://www.nayya.com/get-nayya-peo'],abs:['AbsenceSoft for PEOs','https://absencesoft.com/peos/'],
+exp:['Experian unemployment management for PEOs','https://www.experian.com/content/dam/marketing/na/employer-services/assets/product-briefs/evh-es-unemployment-management-peos.pdf'],
+sides:['NASWA: UI SIDES','https://www.naswa.org/uisides']};
+const cite=k=>{const s=S[k];return s?`<a href="${esc(s[1])}">${esc(s[0])}</a>`:''};
+document.querySelectorAll('[data-cite]').forEach(e=>{e.innerHTML=cite(e.dataset.cite)});
+const O={ee:['Employee','var(--o1)','c'],cl:['Client admin','var(--o2)','c'],rep:['PEO service rep','var(--o3)','p'],sp:['PEO specialist','var(--o4)','p'],ld:['PEO leadership','var(--o5)','p'],sys:['HRIS','var(--o6)',''],cr:['Carrier','var(--o7)','r'],gov:['Agency or court','var(--o8)','g']};
+const A={W:['Wayside agent live','var(--g)'],P:['Platform tool live','var(--ppb)'],V:['Specialist vendor or AI challenger','var(--pvb)'],A:['Announced, not yet live','var(--mut)'],M:['Manual today','var(--rule)']};
+const RO={ee:'emp',cl:'cli',rep:'peo',sp:'peo',ld:'peo',cr:'ext',gov:'ext',sys:'sys'};
+const RL={emp:['Employee','var(--o1)'],cli:['Client admin','var(--o2)'],peo:['PEO staff','var(--o3)'],agt:['Agent','var(--g)'],ext:['Carrier or agency','var(--o7)'],sys:['HRIS','var(--o6)']};
+const TOOL={P:'with a platform tool',V:'with a vendor',A:'by hand (agent announced)',M:'by hand'};
+// agent steps: 'row-stage': [what the agent does, human owner, what the person does]
+const AH={'0-1':['Reads uploaded files or the discovery form','cl','Uploads census and prior payroll'],'0-2':['Pre-fills rates, deductions and tax setup','sp','Reviews the template and summary'],'0-3':['Writes the client shell to the HRIS','sp','Approves before it is written'],
+'2-1':['Reads hours from CSV, PDF or scans','cl','Emails the timesheet'],'2-2':['Matches hours, flags overtime and errors','sp','Checks the flags'],'2-3':['Prepares the batch and exception list','sp','Reviews exceptions and approves'],
+'3-0':['Classifies and routes the request','cl','Emails the change'],'4-0':['Watches the shared inbox','cl','Emails a question or file'],'4-1':['Classifies, routes and opens the case','rep','Reviews low-confidence mail'],'4-2':['Finds the answer in HRIS data and SOPs','rep','Checks the source'],'4-3':['Drafts the reply','rep','Edits the draft'],'4-4':['Hands over the draft','rep','Sends every reply'],'4-5':['Reports volume and response time','ld','Reviews by client and tier'],
+'6-1':['Builds the guide from plan documents','sp','Supplies the plan documents'],
+'9-1':['Sets up the case record','sp','Opens the case with reason and dates'],'9-2':['Tests the three FMLA criteria','sp','Handles state leave rules'],'9-3':['Pre-fills the DOL forms','sp','Reviews and sends them'],'9-5':['Tracks remaining entitlement','sp','Manages the return to work'],
+'10-0':['Takes the report by email or portal','cl','Reports the termination'],'10-1':['Checks the state notice rule','sp','Confirms the requirement'],'10-2':['Fills the notice from HRIS data','sp','Reviews the notice'],'10-4':['Logs delivery status','sp','Sends through the PEO’s mail'],
+'16-1':['Pulls service data per client','ld','Uses it in the renewal']};
+const role=c=>c[3]==='W'?'agt':RO[c[1]];
+const EV={S:'Sourced',X:'Mechanics',J:'Judgment',C:'Vendor claim'};
+const PN={h:'High',m:'Moderate',l:'Light'};
+const ST=[['Trigger','what starts it'],['Intake','data comes in'],['Validate','rules applied'],['Execute','system updated'],['Notify','people told'],['Close-out','tracked to done']];
+// cell: [text, owner, pain, automation, evidence, note, players]
+// row: [group, name, sub, priority, gap, star|null, cells, detail]
+const R=[
+['Onboard','Client onboarding','New client to first payroll','H','carrier and comp setup',null,[
+['Service agreement signed','ld','l','M','X','Sales hands the new client to onboarding.',''],
+['Census, prior payroll and tax IDs collected','cl','h','W','S','Agent reads uploaded files or a hosted discovery form.','Wayside'],
+['Rates, deductions and tax setup checked','sp','m','W','S','Agent pre-fills settings; a person reviews the template and summary.','Wayside'],
+['Client shell built in the HRIS','sys','m','W','S','Written to the HRIS after approval. Three human checkpoints in total.','Wayside'],
+['Carriers and workers’ comp set up','cr','m','M','X','Outside Wayside’s published agent scope. Champ AI pitches carrier-portal work.','Champ AI'],
+['First payroll checked','sp','m','M','C','Wayside says the agent halves time to first payroll; no measured result published.','']],
+{why:'Every new client and every acquired book runs through it, and time to first payroll is the first thing a client judges.',cx:'High. Each client brings its own tax registrations, pay rules, deductions, plans and comp class codes, in whatever format the prior provider exported.',math:'',
+who:[['Wayside','Client Onboarding agent: extracts setup data, builds the client shell, three review points','ob','live'],['PrismHR Pi','Onboarding is one of Pi’s named surfaces','pr','live'],['Champ AI','Pitches onboarding work across carrier and HRIS portals','ch','vendor claim']],
+gap:'Carrier and workers’ comp setup, then a quality check on the first payroll. No one publicly covers the full path to a clean first payroll.',ws:'Client Onboarding agent. Integrates with PrismHR, PRO Software and isolved.',wsrc:'ob'}],
+['Onboard','New-hire onboarding','Employee added and enrolled','H','new-hire email intake',null,[
+['Client sends new-hire details','cl','m','M','X','Usually a spreadsheet or PDF emailed to the rep.',''],
+['I-9, W-4 and forms completed','ee','m','P','X','Employee self-service in the HRIS portal.','PrismHR, isolved'],
+['Eligibility and pay setup checked','sp','m','M','X','Against client pay rules and plan eligibility.',''],
+['Employee entered in the HRIS','sys','m','M','S','Spirit HR named new-hire data entry as its next automation.',''],
+['Enrollment window opened','ee','l','P','X','Triggered inside the platform.','PrismHR, isolved'],
+['Missing documents chased','rep','m','M','X','Rep follow-up by email.','']],
+{why:'The highest-volume event across a PEO’s book: every hire at every client lands here.',cx:'Medium. Standard steps, but data arrives in many formats and I-9 and enrollment deadlines are fixed.',math:'',
+who:[['PrismHR Pi','Onboarding is a named Pi surface','pr','live'],['isolved The Orchestrator','Onboarding across connected systems','iso','announced'],['Champ AI','Enrollment forms across carrier and HRIS portals','ch','vendor claim']],
+gap:'Platform onboarding assumes the employee self-serves in the portal. At a PEO the intake is a client admin emailing a spreadsheet.',ws:'Not live yet. Spirit HR named new-hire data entry as its next step, the same pattern as Time Entry.',wsrc:'sp'}],
+['Pay','Time and payroll inputs','Hours in, payroll ready','H','pre-close error review',null,[
+['Pay period cutoff','sys','l','M','X','Fixed calendar per client.',''],
+['Client emails hours: CSV, PDF, scans','cl','h','W','S','About 10% of Spirit HR’s clients emailed timesheets, 1.5 to 2 hours each to key.','Wayside'],
+['Hours matched to roster and earning codes','sp','h','W','S','Agent reconciles totals and flags overtime and entry errors.','Wayside'],
+['Batch entered and approved','sp','m','W','S','Specialist reviews the exception list and approves.','Wayside'],
+['Payroll processed and funded','sys','l','P','X','Core HRIS function.','PrismHR, isolved, PRO'],
+['Errors caught before close','sp','m','A','S','isolved The Guardian is announced. PrismHR Pi does not list payroll among its surfaces.','isolved (announced)']],
+{why:'Runs every pay period for every client, and these are the errors clients and employees notice first.',cx:'Medium. Formats vary by client, and one messy client can take an hour or more per period.',
+math:'Spirit HR: 15 hours a week of hand-keying cut in half; one multi-location client went from about 60 minutes per payroll to 90% less. PEOPLEASE (85,000 worksite employees): manual intake down 67%, about 15 minutes to 5 per large client.',
+who:[['Wayside','Time Entry agent: any timesheet format into the payroll batch, exception list for review','te','live'],['isolved The Guardian','Payroll error monitoring','iso','announced'],['ADP Assist','Payroll and time variance agent, built for employers; PEO use not stated','adp','live']],
+gap:'A pre-close review that catches errors across clients. Announced at isolved, not live, and absent from PrismHR Pi.',ws:'Time Entry agent: the clearest proof of the wedge, with results at two customers.',wsrc:'te'}],
+['Pay','Payroll changes and deductions','Bonuses, deductions, rate and status changes','H','deduction rule validation',{p:'H',v:'H',f:'H'},[
+['Client emails a one-off change','cl','m','W','S','Email Triage classifies and routes it.','Wayside'],
+['Request parsed: who, what, effective date','rep','m','M','X','Free text, often with attachments.',''],
+['Checked against plan and deduction rules','sp','h','M','S','Infiniti HR’s stated next step: bonus entries and deduction setup.',''],
+['Change keyed in the HRIS','sys','m','M','X','Earnings and deduction codes per client.',''],
+['Client confirms the change','rep','l','M','X','Email back-and-forth.',''],
+['Off-cycle correction if wrong','sp','h','M','J','The costly failure: rerun, reissue and an unhappy client.','']],
+{why:'Free-text requests that interrupt every pay cycle. A miss means an off-cycle run.',cx:'Medium to high. Each request is small, but rules differ by client, plan and deduction type.',math:'',
+who:[['Wayside','Email Triage routes the request today; Infiniti HR named bonus entries and deduction setup as the next step','inf','live'],['ADP Assist','Variance detection, built for employers','adp','live']],
+gap:'Validating a change against plan and deduction rules before it reaches payroll. A live Wayside customer has already asked for it.',ws:'Triage and routing are live. The validation and HRIS entry steps are the most direct expansion path.',wsrc:'inf'}],
+['Pay','Service inbox','Client and employee questions by email','H','request-to-transaction handoff',null,[
+['Email lands in a shared Outlook inbox','cl','m','W','S','Payroll questions, timesheets, vendor notices, spam.','Wayside'],
+['Classified, routed, CRM case created','rep','m','W','S','Low-confidence mail stays in the inbox for review.','Wayside'],
+['Answer found in HRIS data and SOPs','rep','m','W','S','Infiniti HR drafts draw on its SOPs and PrismHR data.','Wayside, Nayya'],
+['Reply drafted','rep','l','W','S','Agent drafts the reply.','Wayside'],
+['Rep reviews and sends','rep','l','W','S','A person sends every reply.','Wayside'],
+['Volume and response time reported','ld','l','W','S','Analytics by client, inbox and service tier.','Wayside']],
+{why:'Inquiry volume drives rep headcount, so this is the core of the pitch to PEO owners: grow the book without adding reps.',cx:'Low per message, high in volume. Answers need live employee data and the PEO’s own procedures.',
+math:'Infiniti HR (23,000+ worksite employees, 1,000+ clients): 34.5% of inquiries automated, responses 20% faster, 40+ hours saved in six weeks, live in four weeks.',
+who:[['Wayside','Email Triage plus drafting, human sends, analytics','inf','live'],['PrismHR Pi','Communication Hub is a named Pi surface','pr','live'],['isolved The Helper','Employee HR questions','iso','announced'],['ADP Assist','Policy and compliance Q&A, built for employers','adp','live'],['Nayya','Benefits questions for PEO worksite employees','nay','live']],
+gap:'When an email asks for a change rather than an answer, it still becomes manual keying. That handoff feeds the payroll changes row.',ws:'Email Triage and drafting, fully live on every step. Integrates with Outlook and syncs cases to ClientSpace or Salesforce.',wsrc:'et'}],
+['Pay','Garnishments and support orders','Order received to remittance','Md','order intake and setup',null,[
+['Order arrives from an agency or court','gov','m','M','X','Mailed or emailed to the employer of record.',''],
+['Order matched to employee and client','sp','m','M','X','Name, SSN and client lookup.',''],
+['Withholding limits and priority checked','sp','m','M','X','Federal and state limits; support orders come first.',''],
+['Deduction set up in the HRIS','sys','l','M','X','Deduction code and remittance details.',''],
+['Employee and agency answered','sp','l','M','X','Answer deadlines set by the order.',''],
+['Remittances tracked','sp','l','M','X','Until the order is released.','']],
+{why:'Low volume per client, but legal deadlines and liability sit with the employer of record.',cx:'Medium. Document-heavy, with state-by-state limits.',math:'',
+who:[],gap:'No agent or vendor coverage found in this research. Same document-to-HRIS pattern as Time Entry.',ws:'Not covered. A candidate once the intake pattern is generalized.',wsrc:''}],
+['Benefits','Enrollment and benefits guides','Open enrollment and life events','H','life-event changes by email',null,[
+['Open enrollment or life event','ee','l','M','X','Births, marriages, moves.',''],
+['Client benefits guide built from plan documents','sp','m','W','S','Elections, SBCs and plan documents into a branded client guide.','Wayside'],
+['Employee chooses a plan','ee','m','V','S','Decision support from Nayya; isolved The Advisor announced.','Nayya, isolved (announced)'],
+['Elections entered in the HRIS','sys','m','P','X','Portal enrollment; paper and email exceptions keyed.','PrismHR, isolved'],
+['Elections sent to carriers','cr','m','M','X','Carrier feeds; mismatches surface in billing.','Champ AI'],
+['Mid-year changes handled','sp','m','M','X','Life-event changes usually arrive by email.','']],
+{why:'Benefits is where PEO margin and client retention meet, and where employees ask the most questions.',cx:'High. Many carriers and plan designs per PEO, plus life events all year.',math:'',
+who:[['Wayside','Benefits Guide agent: client-ready guide from elections and plan documents','bg','live'],['Nayya','Benefits questions and decision support for PEOs','nay','live'],['isolved The Advisor','Enrollment guidance','iso','announced'],['Champ AI','Open enrollment, life events and carrier work across portals','ch','vendor claim']],
+gap:'Employee-facing Q&A is crowded. Life-event changes by email and carrier feeds have little coverage.',ws:'Benefits Guide is a back-office document generator, not employee Q&A. It shows the wedge reaches benefits documents.',wsrc:'bg'}],
+['Benefits','Carrier feeds and billing reconciliation','Monthly invoice against payroll deductions','H','carrier invoice vs HRIS deductions',{p:'H',v:'H',f:'M'},[
+['Carrier invoice arrives','cr','m','M','X','Monthly, per carrier, in the carrier’s own format.',''],
+['Invoices and enrollment pulled from portals','sp','m','V','C','Champ AI pitches carrier reconciliation across portals.','Champ AI'],
+['Invoice compared to HRIS deductions','sp','h','M','X','Line by line, carrier by carrier, client by client.',''],
+['Adds, terms and corrections sent','cr','m','M','X','Retro adds and terminations.',''],
+['Client billing adjusted','rep','m','M','X','Credits and back-charges to clients.',''],
+['Write-offs and recoveries tracked','ld','m','M','J','Unreconciled differences come out of PEO margin.','']],
+{why:'Every month, at every carrier. Differences between what the carrier bills and what payroll deducted are lost margin.',cx:'High. Carrier formats vary, timing lags payroll, and retro changes cross billing periods.',math:'',
+who:[['Champ AI','Carrier reconciliation across portals','ch','vendor claim']],
+gap:'The comparison itself. Only an AI challenger pitches it, through carrier portals rather than inside the HRIS.',ws:'Not covered. Same pattern: unstructured carrier invoice in, matched to HRIS data, human approves corrections.',wsrc:''}],
+['Benefits','COBRA administration','Qualifying event to coverage','Md','separation-to-COBRA handoff',null,[
+['Qualifying event occurs','cl','l','M','X','Termination or reduced hours.',''],
+['Event data pulled from the HRIS','sp','m','M','S','Wayside’s Separation Notices agent does not cover COBRA.',''],
+['Eligibility and dates confirmed','sp','m','M','X','Qualified beneficiaries and election windows.',''],
+['Election notice sent','sp','l','M','X','Often handled by a COBRA administrator.',''],
+['Elections and premiums tracked','sp','l','M','X','Grace periods and payments.',''],
+['Coverage reinstated with the carrier','cr','m','M','X','Retro reinstatement on election.','']],
+{why:'Notice deadlines carry penalties, and the trigger already flows through separations.',cx:'Medium. Rule-bound, with long election windows.',math:'',
+who:[],gap:'The handoff from a separation to COBRA. No agent coverage found in this research.',ws:'Not covered. A natural extension of Separation Notices.',wsrc:'sn'}],
+['Employee events','Leave of absence','Request to DOL paperwork','H','state paid leave in the same case',null,[
+['Leave need reported','ee','l','M','X','By email or phone, often via the client.',''],
+['Case opened with reason and dates','sp','l','W','S','Specialist opens it in the Wayside portal.','Wayside'],
+['Federal and state eligibility tested','sp','h','W','S','Agent tests FMLA’s three criteria; state leave not described.','Wayside, AbsenceSoft'],
+['DOL forms prepared','sp','m','W','S','WH-380-E/F, WH-381 and WH-382 pre-filled.','Wayside'],
+['Designation and notices sent','sp','m','M','S','A person makes the final designation.',''],
+['Entitlement and return tracked','sp','l','W','S','Remaining entitlement and audit log.','Wayside']],
+{why:'Legal exposure if it goes wrong, and slow by hand. A clear, measurable win for agents.',cx:'High. Federal FMLA plus 200+ state leave laws for multi-state clients.',
+math:'Xenium HR: 80 to 100 requests a month, 60 to 70 minutes each down to about 20; about 70% of manual leave work automated, roughly 60 hours a month saved.',
+who:[['Wayside','Leave agent: FMLA eligibility and DOL forms','lv','live'],['AbsenceSoft','Leave program for PEOs covering 200+ state leave laws','abs','live']],
+gap:'State paid leave in the same case. Today it sits in a separate system or with the specialist.',ws:'Leave agent, with the strongest published result.',wsrc:'lv'}],
+['Employee events','Separations','Termination to final obligations','H','final pay deadline and COBRA handoff',null,[
+['Client reports a termination','cl','m','W','S','By email, or started in the Wayside portal.','Wayside'],
+['State notice requirement checked','sp','m','W','S','Does the worksite state require a notice?','Wayside'],
+['Notice filled from HRIS data','sp','m','W','S','Reason mapped to state categories; final pay data pulled.','Wayside'],
+['Termination entered in the HRIS','sys','l','M','X','Status, final hours, last day.',''],
+['Notice delivered, status logged','sp','l','W','S','Through the PEO’s existing mail or email.','Wayside'],
+['Final pay deadline, COBRA and UI handoff','sp','h','M','S','Not in the agent’s published scope.','']],
+{why:'Lower volume, but state penalties for late final pay or missing notices fall on the employer of record.',cx:'Medium. Rules vary by state and by separation reason.',math:'Wayside: the notice agent replaces 10 to 20 minutes of manual work per notice.',
+who:[['Wayside','Separation Notices agent: state check, form fill, delivery and logging','sn','live']],
+gap:'The chain after the notice: final pay deadlines by state, the COBRA trigger and the unemployment claim that often follows.',ws:'Separation Notices agent is live. Extending it down the chain reuses data it already pulls.',wsrc:'sn'}],
+['Employee events','Unemployment claims','State claim to response','Md','separation facts to the SIDES response',null,[
+['State claim notice arrives','gov','m','V','S','Electronic through UI SIDES.','UI SIDES, Experian'],
+['Separation facts gathered from the client','cl','m','M','X','The slow step: chasing the client for facts.',''],
+['Contest or accept decided','sp','m','V','S','Analysts at a claims vendor.','Experian'],
+['Response filed by the deadline','sp','m','V','S','Through SIDES.','Experian'],
+['Hearing prep if appealed','sp','m','V','S','Vendor representation.','Experian'],
+['Benefit charges audited','ld','l','V','S','Charges drive the unemployment tax rate.','Experian']],
+{why:'Deadline-driven and tied to tax rates. Usually outsourced today.',cx:'Medium. The exchange is electronic; getting facts from the client in time is the hard part.',math:'',
+who:[['Experian','Claims processing, SIDES integration, hearings, charge audits for PEOs','exp','live'],['UI SIDES','Electronic exchange between states, employers and PEOs','sides','live']],
+gap:'Feeding separation facts the PEO already holds into the SIDES response. Served by outsourced analysts today, not agents.',ws:'Not covered. Separation data already passes through Wayside’s notice agent.',wsrc:''}],
+['Employee events','Workers’ comp','Injury to claim and audit','Md','class-code payroll audit',null,[
+['Injury reported','cl','m','M','X','By the client to the PEO.',''],
+['First report of injury filed','sp','m','V','C','Champ AI pitches first-report filing.','Champ AI'],
+['Claim followed with the carrier','cr','m','V','C','Follow-up across carrier and state systems.','Champ AI'],
+['Payroll audited by class code','sp','m','M','X','Premium audit against payroll by class code.',''],
+['Certificates of insurance issued','rep','l','M','X','Clients request COIs for their own customers.',''],
+['Experience mod tracked','ld','l','V','C','Champ AI pitches mod calculation.','Champ AI']],
+{why:'Many PEOs carry a master comp policy, so claims and audits hit PEO economics directly.',cx:'Medium. Carrier and state systems differ.',math:'',
+who:[['Champ AI','First reports, claim follow-up and experience mods across portals','ch','vendor claim']],
+gap:'The class-code payroll audit, which is pure HRIS data work.',ws:'Not covered.',wsrc:''}],
+['Compliance','State tax notices and registrations','Notice or new state to resolution','H','rate updates in the HRIS',{p:'H',v:'M',f:'M'},[
+['Agency notice lands, or client enters a new state','gov','m','V','C','Champ AI pulls notices from agency portals.','Champ AI'],
+['Notice matched to client and account','sp','h','V','C','Matching to client records.','Champ AI'],
+['Discrepancy investigated','sp','h','V','C','Rate, filing or payment mismatch.','Champ AI'],
+['Rates and registrations updated in the HRIS','sys','m','M','X','New SUTA rates each year; accounts per state.',''],
+['Response filed with the agency','sp','m','V','C','Champ AI pitches filing responses.','Champ AI'],
+['Resolution tracked to closure','sp','l','M','X','Until the agency confirms.','']],
+{why:'Notices arrive across every state and client, and missed ones turn into penalties.',cx:'High. Hundreds of agencies, each with its own notice formats and portals.',math:'',
+who:[['Champ AI','Pulls, matches, investigates and answers notices through agency portals; 80% average time saved per workflow','ch','vendor claim']],
+gap:'An AI challenger already pitches most steps. What is open is doing it inside the HRIS, with the rate change applied and approved.',ws:'Not covered. Fits the wedge: an unstructured notice in, HRIS action out, specialist approves.',wsrc:''}],
+['Compliance','Year-end filings','W-2s and ACA forms','Md','W-2 correction intake',null,[
+['Year-end cutoff','sys','l','M','X','Last payroll of the year.',''],
+['Client data corrections gathered','cl','m','M','X','Addresses, pay and benefit fixes before forms run.',''],
+['W-2 and ACA 1095-C data validated','sp','m','M','X','ACA offer codes depend on benefits data.',''],
+['Forms produced and filed','sys','l','P','X','The HRIS generates W-2 and 1094-C/1095-C.','PrismHR, isolved'],
+['Forms delivered to employees','ee','l','P','X','Portal and mail.',''],
+['W-2 questions and corrections','rep','m','M','X','A January spike in the service inbox.','Wayside']],
+{why:'A once-a-year peak that lands on the same reps as daily service.',cx:'Medium. Data quality problems from the whole year surface at once.',math:'',
+who:[],gap:'Correction requests by email in January. The inbox agent sees them; nothing turns them into fixes.',ws:'Email Triage already sees the January spike.',wsrc:'et'}],
+['Compliance','Multi-state policy changes','A law changes; every affected client follows','Md','roll-out across affected clients',null,[
+['A law changes in a state','gov','l','A','S','isolved The Watchdog tracks changes (announced).','isolved (announced)'],
+['Affected clients identified','sp','m','M','X','Which clients have staff in that state?',''],
+['Policy and payroll impact assessed','sp','m','P','S','PrismHR Pi: HR compliance guidance and alerts.','PrismHR Pi'],
+['Settings and handbooks updated','sys','m','M','X','Client by client.',''],
+['Clients notified','rep','l','M','X','Mass email, then questions.',''],
+['Audit trail kept','ld','l','M','X','Proof for regulators.','']],
+{why:'Compliance is a core reason small employers use a PEO, and each change has to land across many accounts.',cx:'High. Federal, state and local rules overlap.',math:'',
+who:[['PrismHR Pi','HR Compliance is a named Pi surface','pr','live'],['isolved The Watchdog','Regulatory change tracking','iso','announced']],
+gap:'Turning a flagged change into actions across every affected client.',ws:'Not covered.',wsrc:''}],
+['Retain','Client reporting and renewal','Where PEO revenue is kept','H','client risk from service data',null,[
+['Renewal or quarterly review due','ld','l','M','X','Calendar-driven.',''],
+['Service data pulled per client','ld','l','W','S','Wayside analytics by client, inbox and service tier.','Wayside'],
+['Churn risk and upsell spotted','ld','m','M','J','No tool reads service patterns for this.',''],
+['Renewal priced','ld','m','M','X','Admin fee plus benefits.',''],
+['Review held with the client','ld','l','M','X','Account manager meeting.',''],
+['Client adds services or headcount','cl','l','M','X','The PEO’s own expansion.','']],
+{why:'Retention is PEO revenue, and showing a client the service it received is the strongest renewal argument.',cx:'Medium. The data exists in the inbox and HRIS but isn’t connected to account management.',math:'',
+who:[['Wayside','Analytics dashboard by client and service tier; Spirit HR used it to find its next automation','sp','live'],['isolved The Signal','Retention risk, for an employer’s own staff rather than PEO clients','iso','announced']],
+gap:'Flagging at-risk PEO clients from service patterns: volume spikes, slow responses, escalations.',ws:'The analytics dashboard already holds this data.',wsrc:'sp'}]];
+
+const grid=document.getElementById('grid'),panel=document.getElementById('panel');
+const org=k=>O[k][2];
+R.forEach((r,i)=>{let prev='';r[6].forEach((c,j)=>{const o=org(c[1]);c.hand=!!(o&&prev&&o!==prev);if(o)prev=o;if(c[3]==='W')c.ah=AH[i+'-'+j]})});
+let lens='auto',filt=null,selEl=null;
+const EXT={cl:1,ee:1,cr:1,gov:1};
+R.forEach((r,i)=>{const cs=r[6],pain=cs.reduce((s,c)=>s+({h:2,m:1}[c[2]]||0),0),man=cs.filter(c=>c[3]==='M').length,fit=EXT[cs[1][1]]?(cs[3][3]==='M'||cs[3][3]==='A'?1:.5):0;
+r.opp={pain,man,fit,s:pain/12*.4+man/6*.4+fit*.2}});
+{const ss=R.map(r=>r.opp.s).sort((a,b)=>b-a),hi=ss[5],lo=ss[11];R.forEach(r=>{r.opp.t=r.opp.s>=hi?3:r.opp.s>=lo?2:1})}
+const OT={3:'High',2:'Medium',1:'Lower'};
+const isDash=(i,j)=>R[i][1]==='Client reporting and renewal'&&R[i][6][j][3]==='W';
+R.forEach((r,i)=>r[6].forEach((c,j)=>{c.dash=isDash(i,j)}));
+const rlh=c=>c.ah?`<span class="rl"><span class="ra">${c.dash?'Dashboard':'Agent'}</span>${esc(c.ah[0])}</span><span class="rl"><i style="background:${RL[RO[c.ah[1]]][1]}"></i><b>${esc(O[c.ah[1]][0])}:</b> ${esc(c.ah[2])}</span>`:`<span class="rl"><i style="background:${RL[RO[c[1]]][1]}"></i><b>${esc(O[c[1]][0])}</b> ${esc(TOOL[c[3]]||'')}</span>`;
+let h='<div class="ch ax">Workflow ↓ · Stage →</div>'+ST.map((s,i)=>`<div class="ch">${i+1}. ${esc(s[0])}<small>${esc(s[1])}</small></div>`).join('');
+const SV=d=>`<span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></span>`;
+const GI={Onboard:SV('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M19 8v6M16 11h6"/>'),
+Pay:SV('<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>'),
+Benefits:SV('<path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.3a4.1 4.1 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>'),
+'Employee events':SV('<circle cx="8.5" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M2.5 19.5c0-3.1 2.7-5.2 6-5.2s6 2.1 6 5.2"/><path d="M15 14.4c.5-.1 1-.1 1.5-.1 3.3 0 6 2.1 6 5.2"/>'),
+Compliance:SV('<path d="M12 3l7.5 3v5.2c0 4.6-3.1 8.2-7.5 9.8-4.4-1.6-7.5-5.2-7.5-9.8V6z"/><path d="M8.8 12l2.2 2.2 4.3-4.4"/>'),
+Retain:SV('<path d="M20 11a8 8 0 0 0-14.6-4.5"/><path d="M4.5 3v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5"/><path d="M19.5 21v-4h-4"/>')};
+let g='';R.forEach((r,i)=>{if(r[0]!==g){g=r[0];h+=`<div class="grp">${GI[g]||''}${esc(g)}</div>`}
+h+=`<button class="rh O${r.opp.t}${r[5]?' st':''}" data-r="${i}"><span class="n">${r[5]?'<span class="star">★ </span>':''}${esc(r[1])}</span><span class="s">${esc(r[2])}</span><span class="gp">Gap: ${esc(r[4])}</span></button>`;
+h+=r[6].map((c,j)=>`<button class="c ${c[3]} ${c[2]} O${r.opp.t}${c.hand?' hand':''}" style="--oc:${O[c[1]][1]};--rc:${RL[role(c)][1]}" data-r="${i}" data-j="${j}" data-st="${j+1}. ${esc(ST[j][0])}" aria-label="${esc(r[1])}, ${esc(ST[j][0])}: ${esc(c[0])}"><span class="tx">${esc(c[0])}</span>${c[6]?`<span class="pl">${esc(c[6])}</span>`:''}<span class="ow"><i style="background:${O[c[1]][1]}"></i>${esc(O[c[1]][0])}</span>${rlh(c)}</button>`).join('');
+});
+grid.innerHTML=h;
+const all=R.flatMap(r=>r[6]);
+const BH={x:R.filter(r=>r[6][3][3]==='M').length,c:R.filter(r=>r[6][5][3]==='M').length};
+const DA=(()=>{let a=0,d=0;R.forEach((r,i)=>r[6].forEach((c,j)=>{if(c[3]==='W')isDash(i,j)?d++:a++}));return{a,d}})();
+document.getElementById('fm').textContent=all.filter(c=>c[3]==='M').length;document.getElementById('ft').textContent=all.length;
+const ring='<span><i style="background:transparent;border:2px solid var(--o5);border-radius:50%;width:10px;height:10px"></i>Cross-party handoff</span>';
+const KEYS={plain:'<span>No coloring. Pick a view under Color by to color the steps, and click it again to clear.</span>',auto:Object.values(A).map(a=>`<span><i style="background:${a[1]}"></i>${esc(a[0])}</span>`).join(''),
+pain:'<span><i style="background:var(--hotb)"></i>High: frequent, slow and costly when wrong</span><span><i style="background:var(--midb)"></i>Moderate</span><span><i style="background:var(--rule)"></i>Light</span>',
+roles:Object.values(RL).map(o=>`<span><i style="background:${o[1]}"></i>${esc(o[0])}</span>`).join('')+'<span><span class="ra">Agent</span>step: the agent’s part, then the person’s</span>',
+opp:'<span><i style="background:var(--g)"></i>High opportunity</span><span><i style="background:var(--midb)"></i>Medium</span><span><i style="background:var(--rule)"></i>Lower</span><span>Per workflow: pain, share still manual, and intake fit</span> <span class="ev J">Judgment</span>'};
+const apply=()=>{const cellF=filt==='M'||filt==='hand'||filt==='W';grid.className='grid L-'+lens+(cellF?' dim':'')+(filt==='star'?' dim dimr':'')+(tp.getAttribute('aria-pressed')==='true'?' showp':'');
+document.getElementById('key').innerHTML=KEYS[lens]+ring;
+grid.querySelectorAll('.c').forEach(e=>{const r=R[e.dataset.r],c=r[6][e.dataset.j];let ok=true;if(filt==='M')ok=c[3]==='M';if(filt==='hand')ok=c.hand;if(filt==='W')ok=c[3]==='W'&&!c.dash;if(filt==='star')ok=!!r[5];e.classList.toggle('lit',ok)});
+grid.querySelectorAll('.rh').forEach(e=>e.classList.toggle('lit',!!R[e.dataset.r][5]))};
+const mark=e=>{selEl&&selEl.classList.remove('sel');selEl=e;e&&e.classList.add('sel')};
+const ev=k=>`<span class="ev ${k}">${EV[k]}</span>`;
+const score=s=>`<span class="score"><span class="${s.p}">Pain ${s.p}</span><span class="${s.v}">Value ${s.v}</span><span class="${s.f}">Fixable ${s.f}</span></span>`;
+const stat={live:'Live',announced:'Announced','vendor claim':'Vendor claim'};
+const lane=cs=>{const ord=['emp','cli','peo','agt','ext','sys'];const used=ord.filter(k=>cs.some(c=>role(c)===k||(c.ah&&RO[c.ah[1]]===k)));
+const L=96,W=340,cw=(W-L)/6,lh=24,top=18,y=k=>top+used.indexOf(k)*lh+lh/2,x=j=>L+cw*j+cw/2;
+let v=`<svg class="lane" viewBox="0 0 ${W} ${top+used.length*lh+4}" role="img" aria-label="Who does each of the six steps">`;
+v+=ST.map((s,j)=>`<text x="${x(j)}" y="12" text-anchor="middle">${j+1}</text>`).join('');
+v+=used.map(k=>`<line class="gl" x1="${L-4}" x2="${W}" y1="${y(k)}" y2="${y(k)}"/><text x="0" y="${y(k)+4}">${esc(RL[k][0])}</text>`).join('');
+const pts=cs.map((c,j)=>[x(j),y(role(c))]);
+v+=`<polyline class="ln" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+cs.forEach((c,j)=>{if(c.ah)v+=`<line class="lk" x1="${x(j)}" x2="${x(j)}" y1="${y('agt')}" y2="${y(RO[c.ah[1]])}"/><circle cx="${x(j)}" cy="${y(RO[c.ah[1]])}" r="4.5" fill="${RL[RO[c.ah[1]]][1]}"/>`});
+cs.forEach((c,j)=>{v+=`<circle cx="${x(j)}" cy="${y(role(c))}" r="${role(c)==='agt'?6:5}" fill="${RL[role(c)][1]}"${c.hand?' stroke="var(--o5)" stroke-width="2.5"':''}/>`});
+return v+'</svg><p class="src">The line follows the work step by step. Green dashes join an agent to the person it works with.</p>'};
+const showRow=i=>{const r=R[i],d=r[7],cs=r[6];mark(grid.querySelector(`.rh[data-r="${i}"]`));
+const n=k=>cs.filter(c=>c[3]===k).length;
+panel.innerHTML=`<div class="k">${esc(r[0])} · workflow</div><h2>${r[5]?'★ ':''}${esc(r[1])}</h2>
+<div class="tags"><span class="tag">${cs.filter((c,j)=>c[3]==='W'&&!isDash(i,j)).length} of 6 steps with a Wayside agent${cs.some((c,j)=>isDash(i,j))?', 1 on its analytics dashboard':''}</span><span class="tag">${n('M')} manual</span><span class="tag">${cs.filter(c=>c.hand).length} handoff${cs.filter(c=>c.hand).length===1?'':'s'}</span></div>
+<h3>Opportunity: ${OT[r.opp.t]} ${ev('J')}</h3><dl class="oppb"><dt>Pain</dt><dd>${r.opp.pain} of 12 (high-pain steps count double)</dd><dt>Still manual</dt><dd>${r.opp.man} of 6 steps</dd><dt>Pattern fit</dt><dd>${r.opp.fit===1?'Request comes in from outside and the system update is still manual':r.opp.fit?'Request comes in from outside; the system update is already covered':'Starts inside the PEO or its system'}</dd></dl>
+<h3>Who does each step</h3>${lane(cs)}
+${r[5]?`<p>${score(r[5])} ${ev('J')}</p>`:''}
+<h3>Why it matters now</h3><p>${esc(d.why)}</p>
+<h3>Complexity</h3><p>${esc(d.cx)}</p>
+${d.math?`<h3>Measured pain and results</h3><div class="math"><p>${esc(d.math)}</p></div>`:''}
+<h3>Who handles it today</h3>${d.who.length?`<ul>${d.who.map(w=>`<li><b>${esc(w[0])}</b> <span class="tag">${stat[w[3]]}</span> ${esc(w[1])} <span class="src">(${cite(w[2])})</span></li>`).join('')}</ul>`:'<p>No agent or vendor coverage found in public sources.</p>'}
+<h3>Gap: ${esc(r[4])}</h3><p>${esc(d.gap)}</p>
+<h3>Wayside today</h3><div class="ws"><p>${esc(d.ws)}</p>${d.wsrc?`<p class="src">${cite(d.wsrc)}</p>`:''}</div>`};
+const showCell=(i,j)=>{const r=R[i],c=r[6][j];mark(grid.querySelector(`.c[data-r="${i}"][data-j="${j}"]`));
+panel.innerHTML=`<div class="k">${esc(r[1])} · stage ${j+1} of 6: ${esc(ST[j][0])}</div><h2>${esc(c[0])}</h2>
+<div class="tags"><span class="tag">Owner: ${esc(O[c[1]][0])}</span><span class="tag">Pain: ${PN[c[2]]}</span><span class="tag">${isDash(i,j)?'Wayside analytics dashboard, live':esc(A[c[3]][0])}</span>${ev(c[4])}${c.hand?'<span class="tag">Cross-party handoff</span>':''}</div>
+<h3>Who does it</h3>${c.ah?`<dl class="duo"><dt><span class="ra">Agent</span></dt><dd>${esc(c.ah[0])}</dd><dt>${esc(O[c.ah[1]][0])}</dt><dd>${esc(c.ah[2])}</dd></dl>`:`<p>${esc(O[c[1]][0])}, ${esc(TOOL[c[3]])}.</p>`}
+<h3>Detail</h3><p>${esc(c[5])}</p>${c[6]?`<h3>Players on this step</h3><p>${esc(c[6])}</p>`:''}
+${r[7].math&&c[2]==='h'?`<h3>The math</h3><div class="math"><p>${esc(r[7].math)}</p></div>`:''}
+<p style="margin-top:14px"><button class="lnk" data-go="${i}">Open the whole ${esc(r[1].toLowerCase())} workflow</button></p>`};
+const overview=()=>{mark(null);const n=k=>all.filter(c=>c[3]===k).length,e=k=>all.filter(c=>c[4]===k).length;
+panel.innerHTML=`<div class="k">Overview</div><h2>${R.length} workflows, ${all.length} steps</h2>
+<div class="stats"><div style="grid-column:1/-1"><b>${BH.x} of 17 and ${BH.c} of 17</b><span>Execute and Close-out steps still manual: the back half is where the work is open</span></div><div><b>${DA.a}</b><span>steps run by a Wayside agent, plus ${DA.d} on its analytics dashboard</span></div><div><b>${n('V')+n('P')}</b><span>platform tools or specialist vendors</span></div></div>
+<p class="src">${n('M')} steps are manual, and ${all.filter(c=>c.hand).length} across the map pass work between parties.</p>
+<h3>The repeatable wedge Wayside has proven</h3>
+<div class="wedge"><span>Unstructured client input</span>→<span>HRIS or portal action</span>→<span>Human approval</span></div>
+<p>It is live in time entry, leave, separations, client onboarding, benefits guides and the inbox. The open steps on this map are where the same pattern goes next.</p>
+<h3>Top targets</h3><ul>${R.map((r,i)=>r[5]?`<li><button class="lnk" data-go="${i}">★ ${esc(r[1])}</button></li>`:'').join('')}</ul>
+<h3>Evidence quality</h3><p>${ev('S')} ${e('S')} steps &nbsp; ${ev('X')} ${e('X')} &nbsp; ${ev('J')} ${e('J')} &nbsp; ${ev('C')} ${e('C')}</p>
+<p class="src">Scores for each top target are in its workflow detail. <b>How to use</b> and <b>Key</b> at the top explain every control and mark.</p>`};
+const side=document.getElementById('side'),scrim=document.getElementById('scrim');let lastF=null;
+const narrow=()=>innerWidth<=1200;
+const openD=()=>{if(!narrow())return;lastF=document.activeElement;side.classList.add('open');scrim.hidden=false;document.getElementById('dclose').focus()};
+const closeD=()=>{if(!side.classList.contains('open'))return;side.classList.remove('open');scrim.hidden=true;lastF&&lastF.focus&&lastF.focus()};
+document.getElementById('dclose').addEventListener('click',closeD);scrim.addEventListener('click',closeD);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+addEventListener('resize',()=>{if(!narrow()){side.classList.remove('open');scrim.hidden=true}});
+grid.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('rh'))showRow(+b.dataset.r);else showCell(+b.dataset.r,+b.dataset.j);openD()});
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){showRow(+b.dataset.go);side.scrollTop=0}});
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{lens=lens===b.dataset.l?'plain':b.dataset.l;document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===lens));apply()}));
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{filt=filt===b.dataset.f?null:b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filt));apply()}));
+const tp=document.getElementById('tp');tp.addEventListener('click',()=>{tp.setAttribute('aria-pressed',tp.getAttribute('aria-pressed')!=='true');apply()});
+document.getElementById('rs').addEventListener('click',()=>{lens='auto';filt=null;tp.setAttribute('aria-pressed','false');document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===lens));document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed','false'));apply();overview()});
+document.getElementById('ovb').addEventListener('click',()=>{overview();openD()});
+const li=(c,t)=>`<li><i style="background:${c}"></i>${esc(t)}</li>`;
+document.getElementById('k-auto').innerHTML=Object.values(A).map(a=>li(a[1],a[0])).join('');
+document.getElementById('k-pain').innerHTML=li('var(--hotb)','High: frequent, slow and costly when wrong')+li('var(--midb)','Moderate')+li('var(--rule)','Light');
+document.getElementById('k-opp').innerHTML=li('var(--g)','High opportunity')+li('var(--midb)','Medium')+li('var(--rule)','Lower')+'<li>Scored per workflow from data on this map: pain (40%, high-pain steps count double), share of the six steps still manual (40%), and fit (20%) when the request comes in from a client, employee, carrier or agency and the system update is still manual. Workflows are ranked and split into thirds. <span class="ev J">Judgment</span></li>';
+document.getElementById('k-roles').innerHTML=Object.values(RL).map(o=>li(o[1],o[0])).join('')+'<li><span class="ra">Agent</span>On an agent step, the first line is the agent’s part and the second is the person it works with.</li>';
+const op=d=>{d.showModal?d.showModal():d.setAttribute('open','')},cl=d=>{d.close?d.close():d.removeAttribute('open')};
+[['hu','du'],['hk','dk']].forEach(([b,d])=>{const D=document.getElementById(d);document.getElementById(b).addEventListener('click',()=>op(D));D.querySelector('[data-x]').addEventListener('click',()=>cl(D));D.addEventListener('click',e=>{if(e.target===D)cl(D)})});
+
+const P=[
+['Wayside','W','Direct AI challenger, PEO-only','Six live agents: Client Onboarding, Time Entry, Email Triage, Benefits Guide, Leave, Separation Notices.','Integrates with PrismHR, PRO Software and isolved, Outlook, and ClientSpace or Salesforce. Logos under “Trusted by top PEOs” include Spirit HR, PEOPLEASE, Xenium, Syndeo, Engage PEO and Worksmart, and Infiniti HR and Spirit HR have published case studies.','ws'],
+['PrismHR (Pi, Prisma)','D','Dominant PEO platform','PrismHR says 60% of the industry uses its technology. Pi’s named surfaces: Communication Hub, HR Compliance, ATS, Onboarding, Performance, Report Center. Payroll processing is not among them.','Combined with Vensure, itself a large PEO, in 2022. Independent PEOs run on software tied to a competing PEO.','prh'],
+['ADP TotalSource and ADP Assist','D','Dominant PEO and platform','ADP calls TotalSource the nation’s largest PEO and cites 732,000 employees in its benefits pool.','ADP Assist agents (payroll and time variance, policy Q&A, insights) are described for employers, with no PEO mention.','adpt'],
+['isolved','E','Established platform','Serves 200,000+ employers and 9 million employees. Six agents (Guardian, Advisor, Signal, Orchestrator, Watchdog, Helper) announced June 2026, arriving in phases through 2026 and 2027.','No individual agent is marked live. The release does not mention PEOs. Wayside integrates with isolved.','iso'],
+['Champ AI','C','Direct AI challenger','PEO pitch covers employee onboarding, tax notice resolution, benefits administration with carrier reconciliation, and workers’ comp, all through carrier and agency portals.','Claims 80% average time saved per workflow, with no method given and no named customers.','ch'],
+['AbsenceSoft','E','Established specialist','Leave and accommodations for PEO clients across 200+ state leave laws.','Its PEO page says the program is updated for 200+ state leave laws.','abs'],
+['Experian Employer Services','E','Established specialist','Unemployment claims for PEOs: processing, SIDES integration, hearings, benefit charge audits, tax rate consulting.','Its PEO brief gives no scale figures.','exp'],
+['Nayya','N','Niche specialist','Benefits questions and decision support for PEO worksite employees, aimed at Tier 1 tickets.','No PEO customers or integrations named on its page.','nay'],
+['Workday','R','Reference point, not a PEO platform','Enterprise HCM sold to large employers that run HR in-house. PEO back offices run on PrismHR, isolved, ADP, PRO Software and similar systems, so Workday sits outside this map’s workflows.','Its HR agents still set the bar buyers compare against, which is why it is listed here.',''],
+['UI SIDES','N','Public infrastructure','Electronic claim exchange between states, employers, TPAs and PEOs, built with the US Department of Labor.','The rails every unemployment claims vendor uses.','sides']];
+const TN={W:'Subject',D:'Dominant',E:'Established',C:'Direct AI challenger',N:'Niche'};
+const HL={Wayside:['6 live agents','for PEO service work'],'PrismHR (Pi, Prisma)':['60% of the industry','uses its technology, per PrismHR'],'ADP TotalSource and ADP Assist':['732,000 employees','in its benefits pool'],isolved:['200,000+ employers','served, 9 million employees'],'Champ AI':['80% time saved','per workflow, its own claim with no method given'],AbsenceSoft:['200+ state leave laws','in its PEO leave program'],'Experian Employer Services':['No scale given','unemployment claims, from filing to hearings'],Nayya:['Tier 1 tickets','benefits questions from worksite employees'],Workday:['Reference point','enterprise HCM, not a PEO platform'],'UI SIDES':['Public rails','for unemployment claims, built with the US Department of Labor']};
+const TO={D:0,E:1,W:2,C:3,N:4,R:5};
+document.getElementById('pcards').innerHTML=[...P].sort((a,b)=>TO[a[1]]-TO[b[1]]).map(p=>{const h=HL[p[0]];return `<div class="card"><span class="tier ${p[1]==='W'?'C':p[1]}">${esc(p[1]==='W'?'Direct AI challenger':p[2])}</span>${p[1]==='W'?' <span class="tier W">Subject of this map</span>':''}<h3>${esc(p[0])}</h3>${h?`<p class="hl"><b>${esc(h[0])}</b><span>${esc(h[1])}</span></p>`:''}<dl><dt>Covers</dt><dd>${esc(p[3])}</dd><dt>Note</dt><dd>${esc(p[4])}</dd><dt>Source</dt><dd class="src">${p[5]?cite(p[5]):'Judgment, no single source'}</dd></dl></div>`}).join('');
+document.getElementById('ctx').innerHTML=`<h3 style="font-size:19px">The PEO market these players serve</h3>
+<div class="nums"><div><b>502</b><span>PEOs in the US</span></div><div><b>5.4M</b><span>worksite employees</span></div><div><b>233,000</b><span>client businesses, 23.2 employees on average</span></div><div><b>~14%</b><span>of US businesses with 20 to 499 employees use a PEO</span></div></div>
+<p style="font-size:14px;margin:10px 0 0">Share of worksite employees</p>
+<div class="conc"><div style="width:37%;background:var(--ink);color:var(--bg)">Top 5: 37%</div><div style="width:27%;background:var(--mut);color:var(--bg)">Next 25: 27%</div><div style="width:36%;background:var(--g);color:#04160d">Other 472: 36%</div></div>
+<p class="src">End-2025 data. ${cite('nap')}. Wayside’s named customers sit outside the top five, in the independent and mid-market base ${ev('J')}.</p>`;
+
+const AG=[
+['Payroll Changes and Deduction Validation','Payroll changes and deductions',
+'Client email asking for a bonus, deduction, rate or status change, already classified by Email Triage.',
+'The email and attachments, the employee’s record and deduction and plan setup from the HRIS, the PEO’s SOPs.',
+'A staged earning or deduction in the HRIS, with a pass or fail against plan limits and effective dates.',
+'Specialist approves each staged change; anything that fails a rule goes to an exception queue.',
+'Share of change requests entered without rekeying; off-cycle corrections per 1,000 changes.',
+'Infiniti HR named bonus entries and deduction setup as its next step.','inf'],
+['Carrier Feed and Benefits Billing Reconciliation','Carrier feeds and billing reconciliation',
+'Monthly carrier invoice posted to a portal or emailed.',
+'Carrier invoices (PDF or export), HRIS benefit deductions and enrollment by client.',
+'Line-level variance report by client and carrier, drafted add and term corrections for carriers, client billing adjustments.',
+'Benefits specialist approves corrections before they reach carriers or clients.',
+'Unreconciled dollars per month; days to close each billing cycle.',
+'Recurs monthly with direct margin impact. Champ AI already pitches a portal-based version.','ch'],
+['State Tax Notice and Registration Handler','State tax notices and registrations',
+'Notice arrives by mail scan, email or agency portal, or a client adds staff in a new state.',
+'The notice, the client’s tax accounts and filing history in the HRIS.',
+'Notice matched to client and account, discrepancy finding, drafted response, rate or registration change staged in the HRIS.',
+'Tax specialist approves the response and the HRIS change.',
+'Notices closed before the agency deadline; penalties and interest avoided.',
+'High-pain matching and investigation steps, and Champ AI already pitches notice retrieval and filing to PEOs. A strong follow-on, though not a starred target: extending Separation Notices into final pay, COBRA and the unemployment claim.','ch']];
+document.getElementById('acards').innerHTML=AG.map((a,i)=>`<div class="ag"><div class="num">${i+1}</div><h3>${esc(a[0])}</h3><p class="src">Map row: ${esc(a[1])}</p><dl><dt>Trigger</dt><dd>${esc(a[2])}</dd><dt>Data in</dt><dd>${esc(a[3])}</dd><dt>Action out</dt><dd>${esc(a[4])}</dd><dt>Human checkpoint</dt><dd>${esc(a[5])}</dd><dt>Success metric</dt><dd>${esc(a[6])}</dd><dt>Grounded in</dt><dd>${esc(a[7])} <span class="src">(${cite(a[8])})</span></dd></dl></div>`).join('');
+
+{const AGN={0:'Client Onboarding agent',2:'Time Entry agent',3:'Email Triage agent',4:'Email Triage agent',6:'Benefits Guide agent',9:'Leave agent',10:'Separation Notices agent',16:'Analytics dashboard'};
+const wn=r=>r[6].filter(c=>c[3]==='W').length,mn=r=>r[6].filter(c=>c[3]==='M').length;
+const strip=cs=>`<span class="strip" title="Six steps, coloured by automation">${cs.map(c=>`<i style="background:${A[c[3]][1]}"></i>`).join('')}</span>`;
+const rows=R.map((r,i)=>[r,i]);
+const isLive=([r,i])=>wn(r)&&!r[5]&&AGN[i]!=='Analytics dashboard';
+const live=rows.filter(isLive).sort((a,b)=>wn(b[0])-wn(a[0]));
+const open=rows.filter(x=>!isLive(x)).sort((a,b)=>(!!b[0][5])-(!!a[0][5])||mn(b[0])-mn(a[0]));
+const item=([r,i],t)=>`<li><div class="wt"><button class="lnk" data-map="${i}"><span class="sr">${r[5]?'★':''}</span>${esc(r[1])}</button>${strip(r[6])}</div><p>${t}</p></li>`;
+const aov=document.getElementById('aov');
+aov.innerHTML=`<div class="ctx" style="margin-top:8px"><div class="nums"><div><b>${live.length} of ${R.length}</b><span>workflows already run by agents</span></div><div><b>${DA.a} of ${all.length}</b><span>steps run by an agent today, plus ${DA.d} on Wayside’s analytics dashboard</span></div><div><b>${BH.x} and ${BH.c} of 17</b><span>Execute and Close-out steps still manual</span></div><div><b>${R.filter(r=>r[5]).length}</b><span>top targets, starred</span></div></div></div>
+<div class="key" style="margin:12px 0 0">${Object.values(A).map(a=>`<span><i style="background:${a[1]}"></i>${esc(a[0])}</span>`).join('')}</div>
+<div class="split"><div class="card"><h3>Already run by agents</h3><p class="src">Live today, with what each agent covers and what it still leaves open.</p><p class="slab">Squares: steps 1 to 6, Trigger to Close-out, colored by automation</p><ul class="wl">${live.map(x=>item(x,`<b>${esc(AGN[x[1]]||'Wayside agent')}</b> runs ${wn(x[0])} of 6 steps. Still open: ${esc(x[0][4])}.`)).join('')}</ul></div>
+<div class="card"><h3>Opportunities for an agent</h3><p class="src">Top targets first, then workflows with no agent yet. Payroll changes has one step routed by Email Triage, and client reporting uses Wayside’s analytics dashboard rather than an agent, so its one covered step is not counted as an agent step.</p><p class="slab">Squares: steps 1 to 6, Trigger to Close-out, colored by automation</p><ul class="wl">${open.map(x=>item(x,`<b>${mn(x[0])} of 6 steps manual.</b> Gap: ${esc(x[0][4])}.`)).join('')}</ul></div></div>`;
+aov.addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(!b)return;location.hash='#map';const i=+b.dataset.map;setTimeout(()=>{showRow(i);const el=grid.querySelector(`.rh[data-r="${i}"]`);el&&el.scrollIntoView({block:'center'});openD()},0)})}
+
+{const SG=[['Wayside',['ws','ag','inf','sp','te','lv','ob','bg','sn','et']],['Market data',['nap']],['Platforms',['prh','pr','nam','iso','adp','adpt']],['Specialists and challengers',['ch','nay','abs','exp']],['Public infrastructure',['sides']]];
+const SD={nap:'2026 edition, end-2025 data',pr:'June 2026',nam:'September 2022',iso:'June 2026'};
+const use=k=>{const w=R.filter(r=>r[7].wsrc===k||r[7].who.some(x=>x[2]===k)).length,u=[];if(w)u.push(`${w} workflow${w===1?'':'s'}`);[['players','Players'],['agents','Agents'],['start','Start']].forEach(([s,n])=>{if([...document.querySelectorAll(`#s-${s} a`)].some(x=>x.getAttribute('href')===S[k][1]))u.push(n)});return u.length?'Used in: '+u.join(', '):'Background reading'};
+document.getElementById('srcs').innerHTML=SG.map(([g,ks])=>`<h3 class="sgrp">${esc(g)}</h3><ul class="src2">${ks.map(k=>`<li>${cite(k)}<span class="m">${esc(SD[k]||'Undated page, read December 2026')} · ${esc(use(k))}</span></li>`).join('')}</ul>`).join('')}
+document.getElementById('gaps').innerHTML=['Volume per workflow (requests per worksite employee per month), which would size each target.','Players for garnishments, COBRA and year-end filings.','PRO Software’s AI roadmap.','Whether ADP Assist agents run inside ADP TotalSource operations.','Pricing for PEO automation tools, including Champ AI.'].map(x=>`<li>${esc(x)}</li>`).join('');
+
+const PER={
+lead:['PEO leader','Where cost and risk sit, and the three agents worth building next.','pain','star',false,['map','agents'],'colored by pain and volume, top targets only'],
+ops:['Service operations','Who does each step, and where work passes between the client, the PEO, carriers and agencies.','roles','hand',false,['map','players'],'colored by roles, cross-party handoffs only'],
+prod:['Product and engineering','What is automated today and by whom, what is still manual, and the build proposals.','auto',null,true,['map','agents','sources'],'colored by automation, with players named on each step']};
+document.getElementById('pcs').innerHTML=Object.entries(PER).map(([k,p])=>`<button class="pc" data-p="${k}"><span class="pn">${esc(p[0])}</span><span class="pd">${esc(p[1])}</span><span class="pv">Opens the map ${esc(p[6])}</span></button>`).join('');
+{const n=(j,k)=>R.filter(r=>r[6][j][3]===k).length;
+document.getElementById('xm').textContent=all.filter(c=>c[3]==='M').length;document.getElementById('xt').textContent=all.length;
+document.getElementById('xh').textContent=all.filter(c=>c.hand&&c[3]==='M').length;
+document.getElementById('xi').textContent=n(1,'W');document.getElementById('xe').textContent=n(3,'M');document.getElementById('xc').textContent=n(5,'M');}
+const pbn=document.getElementById('pbn');
+const setView=(l,f,t)=>{lens=l;filt=f;tp.setAttribute('aria-pressed',String(!!t));document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===lens));document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filt));apply();overview()};
+const clearPer=()=>{pbn.hidden=true;document.querySelectorAll('nav a').forEach(a=>{a.classList.remove('rec');a.removeAttribute('title')})};
+const usePer=k=>{const p=PER[k];setView(p[2],p[3],p[4]);document.getElementById('pbt').innerHTML=`Viewing as <b>${esc(p[0])}</b>: ${esc(p[6])}. Suggested tabs are marked with a dot.`;pbn.hidden=false;
+document.querySelectorAll('nav a').forEach(a=>{const h=a.getAttribute('href').slice(1),on=h!=='map'&&p[5].includes(h);a.classList.toggle('rec',on);on?a.setAttribute('title','Suggested for this view'):a.removeAttribute('title')});location.hash='#map';scrollTo(0,0)};
+document.getElementById('pcs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)usePer(b.dataset.p)});
+const full=()=>{clearPer();setView('auto',null,false)};
+document.getElementById('gofull').addEventListener('click',full);
+document.getElementById('pba').addEventListener('click',full);
+document.getElementById('pbc').addEventListener('click',()=>{location.hash='#start';scrollTo(0,0)});
+document.getElementById('rs').addEventListener('click',clearPer);
+{const D=document.getElementById('db');['hb','hb2'].forEach(b=>document.getElementById(b).addEventListener('click',()=>op(D)));D.querySelector('[data-x]').addEventListener('click',()=>cl(D));D.addEventListener('click',e=>{if(e.target===D)cl(D)})}
+
+const tabs=['start','map','players','agents','sources'];
+const route=()=>{let hs=location.hash.slice(1);if(hs==='build')hs='agents';const t=tabs.includes(hs)?hs:(hs?'map':'start');document.body.dataset.tab=t;tabs.forEach(x=>{document.getElementById('s-'+x).hidden=x!==t;const a=document.querySelector(`nav a[href="#${x}"]`);x===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})};
+addEventListener('hashchange',()=>{route();closeD()});route();
+{const bar=document.querySelector('.bar'),sb=()=>document.documentElement.style.setProperty('--bh',(document.getElementById('s-map').hidden||getComputedStyle(bar).position!=='sticky'?0:bar.offsetHeight)+'px');sb();addEventListener('resize',sb);addEventListener('hashchange',sb);if(window.ResizeObserver)new ResizeObserver(sb).observe(bar)}
+document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===lens));
+apply();overview();
+}
+</script>
+</body>
+</html>
