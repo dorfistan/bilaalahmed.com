@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PEO Workflow Map</title>
-<meta name="claude:search" content="PEO Workflow Map: an interactive map of the service work a professional employer organization runs for its clients. Seventeen workflows by six stages (trigger, intake, validate, execute, notify, close-out), with owners, cross-party handoffs, pain, automation coverage by Wayside, PrismHR, isolved, ADP and specialist vendors, evidence tags, top targets and a roles showing what agents do and what people do on each step, and the next three agents to build. Opens on a short story of where PEO service work is today, the happy path and the biggest gap, with a role picker (PEO leader, service operations, product and engineering) that sets a simpler view, and a How I built this panel on what was added, cut and traded off.">
+<meta name="claude:search" content="PEO Workflow Map: an interactive map of the service work a professional employer organization runs for its clients. Seventeen workflows by six stages (trigger, intake, validate, execute, notify, close-out), with owners, cross-party handoffs, pain, automation coverage by Wayside, PrismHR, isolved, ADP and specialist vendors, evidence tags, top targets, a roles view showing what agents do and what people do on each step, and the next three agents to build. Opens on a short story of where PEO service work is today, the happy path and the biggest gap, with a role picker (PEO leader, service operations, product and engineering) that sets a simpler view, and a How I built this panel on what was added, cut and traded off.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
@@ -194,7 +194,7 @@ aside li{margin:3px 0}
 .strip{display:inline-flex;gap:2px;flex:none}.strip i{width:14px;height:10px;border-radius:2px}
 ul.plain{font-size:14.5px;padding-left:18px;columns:2 360px}
 ul.plain li{margin:3px 0;break-inside:avoid}
-footer{padding:14px 0 30px;font-size:13px;color:var(--mut);border-top:1px solid var(--rule);margin-top:20px}footer .fli{color:var(--mut);margin-left:6px;text-underline-offset:2px}footer .fli:hover{color:var(--ink)}
+footer{padding:14px 0 30px;font-size:13px;color:var(--mut);border-top:1px solid var(--rule);margin-top:20px}footer .fli{color:inherit;text-underline-offset:2px}footer .fli:hover{color:var(--ink)}
 .hbs{flex-wrap:wrap;justify-content:flex-end}
 .story{padding:14px 0 8px}
 .story .kick{font-size:12.5px;font-weight:600;color:var(--gd);letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
@@ -273,14 +273,14 @@ aside.open{transform:none;visibility:visible}
 <main class="wrap">
 <section id="s-start" hidden>
 <div class="story">
-<p class="pf"><b>What this demonstrates:</b> discovery → workflow mapping → prioritization → agent spec, built from public sources.</p>
+<p class="pf"><b>What this shows:</b> how I go from discovery to a workflow map, then to priorities and an agent spec, using public sources.</p>
 <p class="kick">Start here</p>
 <h2 class="sh">Small businesses hand HR and payroll to a PEO. Much of that work still runs on email and rekeying.</h2>
-<p class="sp">A professional employer organization (PEO) runs payroll, benefits and HR for its client businesses. Clients send requests as emails, spreadsheets and scans, and PEO staff key them into the HR and payroll system. Below: where that work stands, the happy path, and the biggest gap.</p>
+<p class="sp">A professional employer organization (PEO) runs payroll, benefits and HR for its client businesses. Clients send requests as emails, spreadsheets and scans, and PEO staff key them into the HR and payroll system. Below is where that work stands today, what the happy path looks like, and where the biggest gap is.</p>
 <div class="cta"><a class="go" href="#map" id="gofull">Explore the map</a><button class="lk2" id="hb2" aria-haspopup="dialog">How I built this</button></div>
 <h3 class="ph">Or start from your seat</h3>
 <div class="pcs" id="pcs"></div>
-<p class="src">Each view sets the map’s colors and filters for that role and marks the tabs that matter to it. You can change view or see everything at any time.</p>
+<p class="src">Each view sets the map’s colors and filters for that role and marks the tabs worth reading. You can switch views or see everything at any time.</p>
 <div class="sgrid" style="margin-top:16px">
 <div class="card"><h3>Where the work is today</h3>
 <span class="big"><span id="xm"></span> of <span id="xt"></span></span>
@@ -291,8 +291,8 @@ aside.open{transform:none;visibility:visible}
 <ol class="flow"><li><b>1</b><span>A client request arrives, in any format.</span></li><li><b>2</b><span>An agent reads it and checks it against the employee record and the PEO’s procedures.</span></li><li><b>3</b><span>The change is staged in the HR and payroll system.</span></li><li class="hu"><b>4</b><span>A specialist approves it.</span></li><li><b>5</b><span>The client is told and the case is closed.</span></li></ol>
 <p>Parts of this already run. Xenium HR’s leave requests went from 60 to 70 minutes each to about 20, and Infiniti HR automated 34.5% of inquiries in its first four weeks. <span class="ev C">Vendor claim</span> <span class="src">(<span data-cite="lv"></span>; <span data-cite="inf"></span>)</span></p></div>
 <div class="card gap"><h3>The biggest gap <span class="ev J">Judgment</span></h3>
-<p>Agents are strongest where a request comes in: <b id="xi"></b> of 17 intake steps run on one today. After that, coverage thins. <b id="xe"></b> of 17 steps that update the system, and <b id="xc"></b> of 17 close-out steps, are still manual.</p>
-<p>The next gains are in that back half, where a request becomes a payroll change, a carrier correction or a tax filing. Those are the three starred targets on the map, and the three agents proposed under Agents.</p></div>
+<p>Agents already handle intake: <b id="xi"></b> of 17 intake steps run on one today. Most of the work after intake is still manual, including <b id="xe"></b> of 17 steps that update the system and <b id="xc"></b> of 17 close-out steps.</p>
+<p>The next agents belong there, where a request turns into a payroll change, a carrier correction or a tax filing. Those are the three starred rows on the map and the three agents proposed under Agents.</p></div>
 </div>
 </div>
 </section>
@@ -318,7 +318,7 @@ aside.open{transform:none;visibility:visible}
 </section>
 
 <section id="s-players" hidden>
-<p class="lede">Who already works these steps. Tiers describe position in the PEO market, not product quality. Scale figures are as each source states them.</p>
+<p class="lede">Who already works these steps. Tiers show each company’s position in the PEO market. Scale figures are as each source states them.</p>
 <div class="cards" id="pcards"></div>
 <div class="ctx" id="ctx"></div>
 </section>
@@ -327,12 +327,12 @@ aside.open{transform:none;visibility:visible}
 <p class="lede">Where agents already run PEO work today, where the work is still open, and the next three agents to build.</p>
 <div id="aov"></div>
 <h2 class="ah2">The next three agents to build</h2>
-<p class="lede" style="margin-top:4px">Each one turns a starred gap on the map into a concrete proposal, each with its trigger, data in, action out, human checkpoint and success metric. These are the three where pain is highest, the work is still manual and the pattern Wayside has already proven carries over. Proposal <span class="ev J">Judgment</span>, grounded in the sources on each card.</p>
+<p class="lede" style="margin-top:4px">Each card takes a starred row on the map and specs an agent for it: trigger, data in, action out, human checkpoint and success metric. I picked these three because pain is highest, the work is still manual, and the pattern Wayside has proven (a client request comes in, the system gets updated, a person approves) applies. They are my proposals, backed by the sources on each card. <span class="ev J">Judgment</span></p>
 <div class="cards" id="acards"></div>
 </section>
 
 <section id="s-sources" hidden>
-<p class="lede">Public sources behind the map. Vendor results are as each vendor reports them. Built from public sources with AI assistance, so treat it as a first draft to be refined through discovery with a PEO team.</p>
+<p class="lede">Public sources behind the map. Vendor results are as each vendor reports them.</p>
 <div id="srcs"></div>
 <h2 style="font-size:20px;margin:20px 0 6px">Not yet sourced</h2>
 <ul class="gaps1" id="gaps"></ul>
@@ -341,15 +341,14 @@ aside.open{transform:none;visibility:visible}
 <dialog id="du" aria-labelledby="dut">
 <button class="x" data-x>Close</button>
 <h2 id="dut">How to use this map</h2>
-<p>A map of the service work a professional employer organization (PEO) runs for its client businesses, built from public sources: vendor pages, case studies and NAPEO’s 2026 industry data. It shows where that work is still manual, who does each step, and where AI agents already run it, as a basis for deciding what to build next.</p>
-<p class="src">Built from public sources with AI assistance, so treat it as a first draft to be refined through discovery with a PEO team.</p>
+<p>A map of the service work a professional employer organization (PEO) runs for its client businesses, built from public sources: vendor pages, case studies and NAPEO’s 2026 industry data. It shows who does each step, where the work is still manual and where AI agents already run it, so you can decide what to build next.</p>
 <h3>Reading the grid</h3><ul>
 <li class="hint"><span class="ar">↓</span><span><b>Rows</b> are workflows, grouped by client lifecycle: Onboard, Pay, Benefits, Employee events, Compliance, Retain.</span></li>
 <li class="hint"><span class="ar">→</span><span><b>Columns</b> are six stages every workflow shares, so one stage reads down the whole business.</span></li>
-<li class="hint"><span class="ar">★</span><span><b>Top targets</b> are starred. Each row names the step that is still open.</span></li>
+<li class="hint"><span class="ar">★</span><span><b>Top targets</b> are starred. Each row names its open gap.</span></li>
 <li class="hint"><span class="ar">●</span><span><b>Click</b> a workflow or any step for detail, players, who does what and the math.</span></li></ul>
 <h3>Controls</h3><ul>
-<li class="hint"><span class="ar">1</span><span><b>Color by</b> starts on automation coverage and can switch to pain and volume, roles, or opportunity. Opportunity is a judgment score per workflow that combines pain, how much is still manual, and fit with the pattern of unstructured client input turned into a system action. Roles shows who does each step and, where an agent runs it, what the agent does and what the person does. Click the selected option again to clear the color.</span></li>
+<li class="hint"><span class="ar">1</span><span><b>Color by</b> starts on automation. You can switch to pain and volume, roles, or opportunity. Opportunity is my judgment score for each workflow, combining pain, how much is still manual, and whether an outside request turns into a system update. Roles shows who does each step, and on agent steps, what the agent does and what the person does. Click the selected option again to clear the color.</span></li>
 <li class="hint"><span class="ar">2</span><span><b>Show players on steps</b> names the vendors working each step.</span></li>
 <li class="hint"><span class="ar">3</span><span><b>Show only</b> highlights top targets, manual steps, cross-party handoffs or agent steps.</span></li>
 <li class="hint"><span class="ar">4</span><span><b>Reset</b> returns to the default view.</span></li></ul>
@@ -362,42 +361,41 @@ aside.open{transform:none;visibility:visible}
 <h3>Pain and volume</h3><ul id="k-pain"></ul>
 <h3>Roles and handoffs</h3><ul id="k-roles"></ul>
 <h3>Opportunity</h3><ul id="k-opp"></ul>
-<p class="src">On agent steps, the person’s part comes from the vendor page or case study where it is stated, and is otherwise inferred from how the step works.</p>
+<p class="src">On agent steps, the person’s part comes from the vendor page or case study when it’s stated there. Otherwise I inferred it from how the step works.</p>
 <h3>Other marks</h3><ul>
 <li><i style="background:transparent;border:2px solid var(--o5);border-radius:50%;width:11px;height:11px"></i>Cross-party handoff: work passes between the client, the PEO, a carrier or an agency. Errors and rework collect here.</li>
-<li><span style="color:var(--hotb);font-weight:600;margin-right:7px">★</span>Top target, scored on pain, value and how fixable it is in the workflow’s detail.</li></ul>
+<li><span style="color:var(--hotb);font-weight:600;margin-right:7px">★</span>Top target. Its pain, value and fixability scores are in the workflow detail.</li></ul>
 <h3>Evidence tags</h3><ul>
 <li><span class="ev S">Sourced</span> backed by cited public data</li>
-<li><span class="ev X">Mechanics</span> how PEO and HRIS plumbing works</li>
+<li><span class="ev X">Mechanics</span> how PEO and HRIS systems work</li>
 <li><span class="ev J">Judgment</span> product inference</li>
-<li><span class="ev C">Vendor claim</span> marketing figure, not independently verified</li></ul>
+<li><span class="ev C">Vendor claim</span> the vendor’s own figure, unverified</li></ul>
 </dialog>
 <dialog id="db" aria-labelledby="dbt">
 <button class="x" data-x>Close</button>
 <h2 id="dbt">How I built this</h2>
-<p>I built this map to answer one question: where in a PEO’s service work should the next agent go? The first version took an afternoon, using public sources and AI tools. It then went through eight rounds of review against primary sources, and each round changed what was on the page.</p>
+<p>I built this map to answer one question: where in a PEO’s service work should the next agent go? I made the first version in an afternoon from public sources with AI tools, then checked it against primary sources over eight rounds of review. Each round changed what is on the page.</p>
 <h3>What I added</h3><ul>
-<li><b>Two fixed axes.</b> Seventeen workflows run down the side and six stages run across, so one stage reads down the whole business and the gaps line up.</li>
-<li><b>Evidence on every claim.</b> Each step is tagged as sourced, mechanics, judgment or vendor claim, and I checked vendor figures against the vendor’s own page.</li>
-<li><b>A roles view.</b> On each agent step it shows what the agent does and what the person still does, because automated rarely means nobody touches it.</li>
-<li><b>Three agent proposals,</b> each tied to a starred row, with a trigger, data in, action out, a human checkpoint and a metric.</li>
-<li><b>This start page and the role views,</b> after feedback that the full grid is a lot to take in cold.</li></ul>
+<li><b>The same six stages on every row.</b> I put 17 workflows down the side and six stages across the top, so you can read one stage across the whole business and see where the gaps line up.</li>
+<li><b>An evidence tag on every step.</b> I marked each step as sourced, mechanics, judgment or vendor claim so you know what to trust, and I checked each vendor figure against the vendor’s own page.</li>
+<li><b>A roles view.</b> I added it so you can see who does what. On agent steps it shows the agent’s part and the person’s part, because most automated steps still have a person in them.</li>
+<li><b>Three agent specs.</b> I wrote one for each starred row, with a trigger, data in, action out, a human checkpoint and a metric, so the map ends in something you could build.</li>
+<li><b>This start page and the role views.</b> I added them after a reviewer said the full grid was too much to take in cold.</li></ul>
 <h3>What I cut, and why</h3><ul>
-<li><b>A market forces section</b> on mergers, premiums and platform moves. It was interesting, but it didn’t help anyone decide what to build.</li>
-<li><b>Priority boxes on every row.</b> They repeated the star and made everything look urgent. Now a row has a star or not, plus one line on its gap.</li>
-<li><b>Figures I couldn’t confirm on a primary source,</b> including one platform’s market share and one specialist’s customer count. Where the source said something different, I used the source.</li>
-<li><b>A fourth top target.</b> Separations was starred. I unstarred it so the three stars match the three proposals, and it’s noted as a follow-on instead.</li>
-<li><b>A step I had wrongly marked as automated.</b> New-hire data entry turned out to be a customer’s stated next step, not a live agent.</li></ul>
-<h3>Building it: development trade-offs</h3><ul>
-<li><b>Breadth over depth.</b> Seventeen workflows at six steps each is enough to choose where to dig, not enough to build from. The next step would be mapping one starred workflow down to its fields and exceptions with a PEO team.</li>
-<li><b>Public sources only.</b> Without request volumes per workflow, pain is judged from how the work runs rather than measured. That is the first gap discovery would close.</li>
-<li><b>One page, no sign-in.</b> Anyone can open it on a phone, at the cost of anything live, like volumes from a real inbox.</li></ul>
-<h3>Using it: delivery trade-offs</h3><ul>
-<li><b>Judgment kept visible.</b> I tagged my own inferences instead of blending them in, so a reader can see which parts to challenge.</li>
-<li><b>A simple start, then the full grid.</b> The role views hide nothing. They pick colors and filters so a first look answers one question, and the whole map is one click away.</li>
-<li><b>It points at where, not how.</b> The map shows which workflows are worth an agent. Whether to build one depends on volume, integration effort and what customers will pay, which a public map can’t show.</li></ul>
+<li><b>A section on market forces.</b> It covered mergers, premiums and platform moves. None of it helped anyone decide what to build.</li>
+<li><b>Priority boxes on every row.</b> They repeated the star and made every row look urgent. Now a row has a star or it doesn’t, plus one line naming its gap.</li>
+<li><b>Figures I couldn’t confirm on a primary source,</b> including one platform’s market share and one specialist’s customer count. Where a source gave a different number, I used the source.</li>
+<li><b>A fourth star.</b> I unstarred Separations so the three stars match the three agent specs. It’s listed as the next one after them.</li>
+<li><b>A wrong label.</b> I had marked new-hire data entry as automated. Spirit HR named it as its next automation, so it’s now marked manual.</li></ul>
+<h3>Trade-offs in what I built</h3><ul>
+<li><b>Coverage for detail.</b> I mapped all 17 workflows at six steps each so I could compare them and pick where to dig. The cost is that none of them is detailed enough to build from yet. Next I’d map one starred workflow down to its fields and exceptions with a PEO team.</li>
+<li><b>Public sources for real volumes.</b> I used only public sources so I could build this without a PEO’s data. That means pain is my estimate from how each workflow runs. Request volumes per workflow are the first thing I’d ask a PEO for.</li></ul>
+<h3>Trade-offs in how it reads</h3><ul>
+<li><b>My judgment, tagged.</b> I tagged my own inferences so you can see which parts to challenge, at the cost of a busier page.</li>
+<li><b>A short start before the full grid.</b> I open on a story and a role picker so a first look answers one question. The role views hide nothing. They set colors and filters, and the whole map is one click away.</li>
+<li><b>Which workflows, before whether to build.</b> The map shows which workflows are worth an agent. Whether to build one depends on volume, integration effort and what customers will pay, and I can’t see those from public data.</li></ul>
 </dialog>
-<footer><div class="wrap">Draft by Bilaal Ahmed from public information with AI assistance, December 2026. A first draft to be refined through discovery with a PEO team. <a class="fli" href="https://linkedin.com/in/bilaal" target="_blank" rel="noopener">Bilaal Ahmed on LinkedIn</a></div></footer>
+<footer><div class="wrap">Draft by <a class="fli" href="https://linkedin.com/in/bilaal" target="_blank" rel="noopener">Bilaal Ahmed</a> from public information with AI assistance, December 2026.</div></footer>
 
 <script>
 {
@@ -468,7 +466,7 @@ gap:'Platform onboarding assumes the employee self-serves in the portal. At a PE
 {why:'Runs every pay period for every client, and these are the errors clients and employees notice first.',cx:'Medium. Formats vary by client, and one messy client can take an hour or more per period.',
 math:'Spirit HR: 15 hours a week of hand-keying cut in half; one multi-location client went from about 60 minutes per payroll to 90% less. PEOPLEASE (85,000 worksite employees): manual intake down 67%, about 15 minutes to 5 per large client.',
 who:[['Wayside','Time Entry agent: any timesheet format into the payroll batch, exception list for review','te','live'],['isolved The Guardian','Payroll error monitoring','iso','announced'],['ADP Assist','Payroll and time variance agent, built for employers; PEO use not stated','adp','live']],
-gap:'A pre-close review that catches errors across clients. Announced at isolved, not live, and absent from PrismHR Pi.',ws:'Time Entry agent: the clearest proof of the wedge, with results at two customers.',wsrc:'te'}],
+gap:'A pre-close review that catches errors across clients. isolved has announced one that isn’t live yet, and PrismHR Pi doesn’t list it.',ws:'Time Entry agent, with published results at two customers. It is the clearest proof of the pattern.',wsrc:'te'}],
 ['Pay','Payroll changes and deductions','Bonuses, deductions, rate and status changes','H','deduction rule validation',{p:'H',v:'H',f:'H'},[
 ['Client emails a one-off change','cl','m','W','S','Email Triage classifies and routes it.','Wayside'],
 ['Request parsed: who, what, effective date','rep','m','M','X','Free text, often with attachments.',''],
@@ -478,7 +476,7 @@ gap:'A pre-close review that catches errors across clients. Announced at isolved
 ['Off-cycle correction if wrong','sp','h','M','J','The costly failure: rerun, reissue and an unhappy client.','']],
 {why:'Free-text requests that interrupt every pay cycle. A miss means an off-cycle run.',cx:'Medium to high. Each request is small, but rules differ by client, plan and deduction type.',math:'',
 who:[['Wayside','Email Triage routes the request today; Infiniti HR named bonus entries and deduction setup as the next step','inf','live'],['ADP Assist','Variance detection, built for employers','adp','live']],
-gap:'Validating a change against plan and deduction rules before it reaches payroll. A live Wayside customer has already asked for it.',ws:'Triage and routing are live. The validation and HRIS entry steps are the most direct expansion path.',wsrc:'inf'}],
+gap:'Validating a change against plan and deduction rules before it reaches payroll. A live Wayside customer has already asked for it.',ws:'Triage and routing are live. Adding validation and HRIS entry is the most direct next step.',wsrc:'inf'}],
 ['Pay','Service inbox','Client and employee questions by email','H','request-to-transaction handoff',null,[
 ['Email lands in a shared Outlook inbox','cl','m','W','S','Payroll questions, timesheets, vendor notices, spam.','Wayside'],
 ['Classified, routed, CRM case created','rep','m','W','S','Low-confidence mail stays in the inbox for review.','Wayside'],
@@ -489,7 +487,7 @@ gap:'Validating a change against plan and deduction rules before it reaches payr
 {why:'Inquiry volume drives rep headcount, so this is the core of the pitch to PEO owners: grow the book without adding reps.',cx:'Low per message, high in volume. Answers need live employee data and the PEO’s own procedures.',
 math:'Infiniti HR (23,000+ worksite employees, 1,000+ clients): 34.5% of inquiries automated, responses 20% faster, 40+ hours saved in six weeks, live in four weeks.',
 who:[['Wayside','Email Triage plus drafting, human sends, analytics','inf','live'],['PrismHR Pi','Communication Hub is a named Pi surface','pr','live'],['isolved The Helper','Employee HR questions','iso','announced'],['ADP Assist','Policy and compliance Q&A, built for employers','adp','live'],['Nayya','Benefits questions for PEO worksite employees','nay','live']],
-gap:'When an email asks for a change rather than an answer, it still becomes manual keying. That handoff feeds the payroll changes row.',ws:'Email Triage and drafting, fully live on every step. Integrates with Outlook and syncs cases to ClientSpace or Salesforce.',wsrc:'et'}],
+gap:'When an email asks for a change, someone still keys it by hand. That handoff feeds the payroll changes row.',ws:'Email Triage and drafting, fully live on every step. Integrates with Outlook and syncs cases to ClientSpace or Salesforce.',wsrc:'et'}],
 ['Pay','Garnishments and support orders','Order received to remittance','Md','order intake and setup',null,[
 ['Order arrives from an agency or court','gov','m','M','X','Mailed or emailed to the employer of record.',''],
 ['Order matched to employee and client','sp','m','M','X','Name, SSN and client lookup.',''],
@@ -508,7 +506,7 @@ who:[],gap:'No agent or vendor coverage found in this research. Same document-to
 ['Mid-year changes handled','sp','m','M','X','Life-event changes usually arrive by email.','']],
 {why:'Benefits is where PEO margin and client retention meet, and where employees ask the most questions.',cx:'High. Many carriers and plan designs per PEO, plus life events all year.',math:'',
 who:[['Wayside','Benefits Guide agent: client-ready guide from elections and plan documents','bg','live'],['Nayya','Benefits questions and decision support for PEOs','nay','live'],['isolved The Advisor','Enrollment guidance','iso','announced'],['Champ AI','Open enrollment, life events and carrier work across portals','ch','vendor claim']],
-gap:'Employee-facing Q&A is crowded. Life-event changes by email and carrier feeds have little coverage.',ws:'Benefits Guide is a back-office document generator, not employee Q&A. It shows the wedge reaches benefits documents.',wsrc:'bg'}],
+gap:'Employee-facing Q&A is crowded. Life-event changes by email and carrier feeds have little coverage.',ws:'Benefits Guide builds client benefits guides for the back office. It doesn’t answer employee questions. It shows the pattern reaches benefits documents.',wsrc:'bg'}],
 ['Benefits','Carrier feeds and billing reconciliation','Monthly invoice against payroll deductions','H','carrier invoice vs HRIS deductions',{p:'H',v:'H',f:'M'},[
 ['Carrier invoice arrives','cr','m','M','X','Monthly, per carrier, in the carrier’s own format.',''],
 ['Invoices and enrollment pulled from portals','sp','m','V','C','Champ AI pitches carrier reconciliation across portals.','Champ AI'],
@@ -518,7 +516,7 @@ gap:'Employee-facing Q&A is crowded. Life-event changes by email and carrier fee
 ['Write-offs and recoveries tracked','ld','m','M','J','Unreconciled differences come out of PEO margin.','']],
 {why:'Every month, at every carrier. Differences between what the carrier bills and what payroll deducted are lost margin.',cx:'High. Carrier formats vary, timing lags payroll, and retro changes cross billing periods.',math:'',
 who:[['Champ AI','Carrier reconciliation across portals','ch','vendor claim']],
-gap:'The comparison itself. Only an AI challenger pitches it, through carrier portals rather than inside the HRIS.',ws:'Not covered. Same pattern: unstructured carrier invoice in, matched to HRIS data, human approves corrections.',wsrc:''}],
+gap:'The comparison itself. Only Champ AI pitches it, and it works through carrier portals, outside the HRIS.',ws:'Not covered. Same pattern: a carrier invoice comes in, it’s matched to HRIS data, and a person approves the corrections.',wsrc:''}],
 ['Benefits','COBRA administration','Qualifying event to coverage','Md','separation-to-COBRA handoff',null,[
 ['Qualifying event occurs','cl','l','M','X','Termination or reduced hours.',''],
 ['Event data pulled from the HRIS','sp','m','M','S','Wayside’s Separation Notices agent does not cover COBRA.',''],
@@ -558,7 +556,7 @@ gap:'The chain after the notice: final pay deadlines by state, the COBRA trigger
 ['Benefit charges audited','ld','l','V','S','Charges drive the unemployment tax rate.','Experian']],
 {why:'Deadline-driven and tied to tax rates. Usually outsourced today.',cx:'Medium. The exchange is electronic; getting facts from the client in time is the hard part.',math:'',
 who:[['Experian','Claims processing, SIDES integration, hearings, charge audits for PEOs','exp','live'],['UI SIDES','Electronic exchange between states, employers and PEOs','sides','live']],
-gap:'Feeding separation facts the PEO already holds into the SIDES response. Served by outsourced analysts today, not agents.',ws:'Not covered. Separation data already passes through Wayside’s notice agent.',wsrc:''}],
+gap:'Feeding separation facts the PEO already holds into the SIDES response. Outsourced analysts do this today.',ws:'Not covered. Separation data already passes through Wayside’s notice agent.',wsrc:''}],
 ['Employee events','Workers’ comp','Injury to claim and audit','Md','class-code payroll audit',null,[
 ['Injury reported','cl','m','M','X','By the client to the PEO.',''],
 ['First report of injury filed','sp','m','V','C','Champ AI pitches first-report filing.','Champ AI'],
@@ -578,7 +576,7 @@ gap:'The class-code payroll audit, which is pure HRIS data work.',ws:'Not covere
 ['Resolution tracked to closure','sp','l','M','X','Until the agency confirms.','']],
 {why:'Notices arrive across every state and client, and missed ones turn into penalties.',cx:'High. Hundreds of agencies, each with its own notice formats and portals.',math:'',
 who:[['Champ AI','Pulls, matches, investigates and answers notices through agency portals; 80% average time saved per workflow','ch','vendor claim']],
-gap:'An AI challenger already pitches most steps. What is open is doing it inside the HRIS, with the rate change applied and approved.',ws:'Not covered. Fits the wedge: an unstructured notice in, HRIS action out, specialist approves.',wsrc:''}],
+gap:'Champ AI already pitches most steps. What is open is doing the work inside the HRIS, with the rate change applied and approved.',ws:'Not covered. Fits the pattern: a notice comes in, the HRIS gets updated, a specialist approves.',wsrc:''}],
 ['Compliance','Year-end filings','W-2s and ACA forms','Md','W-2 correction intake',null,[
 ['Year-end cutoff','sys','l','M','X','Last payroll of the year.',''],
 ['Client data corrections gathered','cl','m','M','X','Addresses, pay and benefit fixes before forms run.',''],
@@ -606,7 +604,7 @@ gap:'Turning a flagged change into actions across every affected client.',ws:'No
 ['Review held with the client','ld','l','M','X','Account manager meeting.',''],
 ['Client adds services or headcount','cl','l','M','X','The PEO’s own expansion.','']],
 {why:'Retention is PEO revenue, and showing a client the service it received is the strongest renewal argument.',cx:'Medium. The data exists in the inbox and HRIS but isn’t connected to account management.',math:'',
-who:[['Wayside','Analytics dashboard by client and service tier; Spirit HR used it to find its next automation','sp','live'],['isolved The Signal','Retention risk, for an employer’s own staff rather than PEO clients','iso','announced']],
+who:[['Wayside','Analytics dashboard by client and service tier; Spirit HR used it to find its next automation','sp','live'],['isolved The Signal','Retention risk for an employer’s own staff. It doesn’t cover PEO clients.','iso','announced']],
 gap:'Flagging at-risk PEO clients from service patterns: volume spikes, slow responses, escalations.',ws:'The analytics dashboard already holds this data.',wsrc:'sp'}]];
 
 const grid=document.getElementById('grid'),panel=document.getElementById('panel');
@@ -683,11 +681,11 @@ ${r[7].math&&c[2]==='h'?`<h3>The math</h3><div class="math"><p>${esc(r[7].math)}
 <p style="margin-top:14px"><button class="lnk" data-go="${i}">Open the whole ${esc(r[1].toLowerCase())} workflow</button></p>`};
 const overview=()=>{mark(null);const n=k=>all.filter(c=>c[3]===k).length,e=k=>all.filter(c=>c[4]===k).length;
 panel.innerHTML=`<div class="k">Overview</div><h2>${R.length} workflows, ${all.length} steps</h2>
-<div class="stats"><div style="grid-column:1/-1"><b>${BH.x} of 17 and ${BH.c} of 17</b><span>Execute and Close-out steps still manual: the back half is where the work is open</span></div><div><b>${DA.a}</b><span>steps run by a Wayside agent, plus ${DA.d} on its analytics dashboard</span></div><div><b>${n('V')+n('P')}</b><span>platform tools or specialist vendors</span></div></div>
+<div class="stats"><div style="grid-column:1/-1"><b>${BH.x} of 17 and ${BH.c} of 17</b><span>Execute and Close-out steps still manual. Most open work is in the back half.</span></div><div><b>${DA.a}</b><span>steps run by a Wayside agent, plus ${DA.d} on its analytics dashboard</span></div><div><b>${n('V')+n('P')}</b><span>platform tools or specialist vendors</span></div></div>
 <p class="src">${n('M')} steps are manual, and ${all.filter(c=>c.hand).length} across the map pass work between parties.</p>
-<h3>The repeatable wedge Wayside has proven</h3>
-<div class="wedge"><span>Unstructured client input</span>→<span>HRIS or portal action</span>→<span>Human approval</span></div>
-<p>It is live in time entry, leave, separations, client onboarding, benefits guides and the inbox. The open steps on this map are where the same pattern goes next.</p>
+<h3>The pattern Wayside has proven</h3>
+<div class="wedge"><span>Client request in any format</span>→<span>HRIS or portal update</span>→<span>A person approves</span></div>
+<p>Wayside runs it live in time entry, leave, separations, client onboarding, benefits guides and the inbox. The open steps on this map are where it can go next.</p>
 <h3>Top targets</h3><ul>${R.map((r,i)=>r[5]?`<li><button class="lnk" data-go="${i}">★ ${esc(r[1])}</button></li>`:'').join('')}</ul>
 <h3>Evidence quality</h3><p>${ev('S')} ${e('S')} steps &nbsp; ${ev('X')} ${e('X')} &nbsp; ${ev('J')} ${e('J')} &nbsp; ${ev('C')} ${e('C')}</p>
 <p class="src">Scores for each top target are in its workflow detail. <b>How to use</b> and <b>Key</b> at the top explain every control and mark.</p>`};
@@ -722,10 +720,10 @@ const P=[
 ['AbsenceSoft','E','Established specialist','Leave and accommodations for PEO clients across 200+ state leave laws.','Its PEO page says the program is updated for 200+ state leave laws.','abs'],
 ['Experian Employer Services','E','Established specialist','Unemployment claims for PEOs: processing, SIDES integration, hearings, benefit charge audits, tax rate consulting.','Its PEO brief gives no scale figures.','exp'],
 ['Nayya','N','Niche specialist','Benefits questions and decision support for PEO worksite employees, aimed at Tier 1 tickets.','No PEO customers or integrations named on its page.','nay'],
-['Workday','R','Reference point, not a PEO platform','Enterprise HCM sold to large employers that run HR in-house. PEO back offices run on PrismHR, isolved, ADP, PRO Software and similar systems, so Workday sits outside this map’s workflows.','Its HR agents still set the bar buyers compare against, which is why it is listed here.',''],
+['Workday','R','Reference point','Enterprise HCM sold to large employers that run HR in-house. PEO back offices run on PrismHR, isolved, ADP, PRO Software and similar systems, so Workday sits outside this map’s workflows.','It’s listed because buyers compare other HR agents against Workday’s.',''],
 ['UI SIDES','N','Public infrastructure','Electronic claim exchange between states, employers, TPAs and PEOs, built with the US Department of Labor.','The rails every unemployment claims vendor uses.','sides']];
 const TN={W:'Subject',D:'Dominant',E:'Established',C:'Direct AI challenger',N:'Niche'};
-const HL={Wayside:['6 live agents','for PEO service work'],'PrismHR (Pi, Prisma)':['60% of the industry','uses its technology, per PrismHR'],'ADP TotalSource and ADP Assist':['732,000 employees','in its benefits pool'],isolved:['200,000+ employers','served, 9 million employees'],'Champ AI':['80% time saved','per workflow, its own claim with no method given'],AbsenceSoft:['200+ state leave laws','in its PEO leave program'],'Experian Employer Services':['No scale given','unemployment claims, from filing to hearings'],Nayya:['Tier 1 tickets','benefits questions from worksite employees'],Workday:['Reference point','enterprise HCM, not a PEO platform'],'UI SIDES':['Public rails','for unemployment claims, built with the US Department of Labor']};
+const HL={Wayside:['6 live agents','for PEO service work'],'PrismHR (Pi, Prisma)':['60% of the industry','uses its technology, per PrismHR'],'ADP TotalSource and ADP Assist':['732,000 employees','in its benefits pool'],isolved:['200,000+ employers','served, 9 million employees'],'Champ AI':['80% time saved','per workflow, its own claim with no method given'],AbsenceSoft:['200+ state leave laws','in its PEO leave program'],'Experian Employer Services':['No scale given','unemployment claims, from filing to hearings'],Nayya:['Tier 1 tickets','benefits questions from worksite employees'],Workday:['Reference point','enterprise HCM that buyers compare against'],'UI SIDES':['Public rails','for unemployment claims, built with the US Department of Labor']};
 const TO={D:0,E:1,W:2,C:3,N:4,R:5};
 document.getElementById('pcards').innerHTML=[...P].sort((a,b)=>TO[a[1]]-TO[b[1]]).map(p=>{const h=HL[p[0]];return `<div class="card"><span class="tier ${p[1]==='W'?'C':p[1]}">${esc(p[1]==='W'?'Direct AI challenger':p[2])}</span>${p[1]==='W'?' <span class="tier W">Subject of this map</span>':''}<h3>${esc(p[0])}</h3>${h?`<p class="hl"><b>${esc(h[0])}</b><span>${esc(h[1])}</span></p>`:''}<dl><dt>Covers</dt><dd>${esc(p[3])}</dd><dt>Note</dt><dd>${esc(p[4])}</dd><dt>Source</dt><dd class="src">${p[5]?cite(p[5]):'Judgment, no single source'}</dd></dl></div>`}).join('');
 document.getElementById('ctx').innerHTML=`<h3 style="font-size:19px">The PEO market these players serve</h3>
@@ -748,14 +746,14 @@ const AG=[
 'Line-level variance report by client and carrier, drafted add and term corrections for carriers, client billing adjustments.',
 'Benefits specialist approves corrections before they reach carriers or clients.',
 'Unreconciled dollars per month; days to close each billing cycle.',
-'Recurs monthly with direct margin impact. Champ AI already pitches a portal-based version.','ch'],
+'It recurs every month, and unreconciled differences come out of PEO margin. Champ AI already pitches a version that works through carrier portals.','ch'],
 ['State Tax Notice and Registration Handler','State tax notices and registrations',
 'Notice arrives by mail scan, email or agency portal, or a client adds staff in a new state.',
 'The notice, the client’s tax accounts and filing history in the HRIS.',
 'Notice matched to client and account, discrepancy finding, drafted response, rate or registration change staged in the HRIS.',
 'Tax specialist approves the response and the HRIS change.',
 'Notices closed before the agency deadline; penalties and interest avoided.',
-'High-pain matching and investigation steps, and Champ AI already pitches notice retrieval and filing to PEOs. A strong follow-on, though not a starred target: extending Separation Notices into final pay, COBRA and the unemployment claim.','ch']];
+'Matching and investigation are high-pain steps, and Champ AI already pitches notice retrieval and filing to PEOs. Next after these three: extending Separation Notices into final pay, COBRA and the unemployment claim.','ch']];
 document.getElementById('acards').innerHTML=AG.map((a,i)=>`<div class="ag"><div class="num">${i+1}</div><h3>${esc(a[0])}</h3><p class="src">Map row: ${esc(a[1])}</p><dl><dt>Trigger</dt><dd>${esc(a[2])}</dd><dt>Data in</dt><dd>${esc(a[3])}</dd><dt>Action out</dt><dd>${esc(a[4])}</dd><dt>Human checkpoint</dt><dd>${esc(a[5])}</dd><dt>Success metric</dt><dd>${esc(a[6])}</dd><dt>Grounded in</dt><dd>${esc(a[7])} <span class="src">(${cite(a[8])})</span></dd></dl></div>`).join('');
 
 {const AGN={0:'Client Onboarding agent',2:'Time Entry agent',3:'Email Triage agent',4:'Email Triage agent',6:'Benefits Guide agent',9:'Leave agent',10:'Separation Notices agent',16:'Analytics dashboard'};
@@ -770,7 +768,7 @@ const aov=document.getElementById('aov');
 aov.innerHTML=`<div class="ctx" style="margin-top:8px"><div class="nums"><div><b>${live.length} of ${R.length}</b><span>workflows already run by agents</span></div><div><b>${DA.a} of ${all.length}</b><span>steps run by an agent today, plus ${DA.d} on Wayside’s analytics dashboard</span></div><div><b>${BH.x} and ${BH.c} of 17</b><span>Execute and Close-out steps still manual</span></div><div><b>${R.filter(r=>r[5]).length}</b><span>top targets, starred</span></div></div></div>
 <div class="key" style="margin:12px 0 0">${Object.values(A).map(a=>`<span><i style="background:${a[1]}"></i>${esc(a[0])}</span>`).join('')}</div>
 <div class="split"><div class="card"><h3>Already run by agents</h3><p class="src">Live today, with what each agent covers and what it still leaves open.</p><p class="slab">Squares: steps 1 to 6, Trigger to Close-out, colored by automation</p><ul class="wl">${live.map(x=>item(x,`<b>${esc(AGN[x[1]]||'Wayside agent')}</b> runs ${wn(x[0])} of 6 steps. Still open: ${esc(x[0][4])}.`)).join('')}</ul></div>
-<div class="card"><h3>Opportunities for an agent</h3><p class="src">Top targets first, then workflows with no agent yet. Payroll changes has one step routed by Email Triage, and client reporting uses Wayside’s analytics dashboard rather than an agent, so its one covered step is not counted as an agent step.</p><p class="slab">Squares: steps 1 to 6, Trigger to Close-out, colored by automation</p><ul class="wl">${open.map(x=>item(x,`<b>${mn(x[0])} of 6 steps manual.</b> Gap: ${esc(x[0][4])}.`)).join('')}</ul></div></div>`;
+<div class="card"><h3>Opportunities for an agent</h3><p class="src">Top targets first, then workflows with no agent yet. In payroll changes, Email Triage routes one step. In client reporting, one step runs on Wayside’s analytics dashboard, which I don’t count as an agent step.</p><p class="slab">Squares: steps 1 to 6, Trigger to Close-out, colored by automation</p><ul class="wl">${open.map(x=>item(x,`<b>${mn(x[0])} of 6 steps manual.</b> Gap: ${esc(x[0][4])}.`)).join('')}</ul></div></div>`;
 aov.addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(!b)return;location.hash='#map';const i=+b.dataset.map;setTimeout(()=>{showRow(i);const el=grid.querySelector(`.rh[data-r="${i}"]`);el&&el.scrollIntoView({block:'center'});openD()},0)})}
 
 {const SG=[['Wayside',['ws','ag','inf','sp','te','lv','ob','bg','sn','et']],['Market data',['nap']],['Platforms',['prh','pr','nam','iso','adp','adpt']],['Specialists and challengers',['ch','nay','abs','exp']],['Public infrastructure',['sides']]];
