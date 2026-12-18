@@ -531,7 +531,7 @@ details.more[open]>summary{margin-bottom:6px}
 .top .tools{margin-left:auto}
 .thbtn span{font-size:14px}
 .intro{border-bottom:1px solid var(--rule);background:var(--bg)}
-.inw{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;padding:16px 56px 18px 20px;max-width:1600px}
+.inw{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;padding:16px 20px 18px 20px;max-width:1600px}
 .ilab{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
 .ilede{font-size:17px;line-height:1.45;margin:0 0 4px;max-width:62ch}
 .ifor{font-size:14px;color:var(--mut);margin:0 0 12px}
@@ -636,19 +636,26 @@ ol.isteps{flex-direction:column;gap:7px;font-size:14px}
 
 /* round 3: collapsible intro, key in the side panel, hand-off tooltips, selected step lift */
 .intro{position:relative}
-.itog{position:absolute;top:10px;right:12px;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.ilab .itog{display:inline-grid;place-items:center;vertical-align:middle;width:24px;height:24px;margin:-4px 0 0 6px;padding:0;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.ilab .itog svg{width:14px;height:14px}
 .itog:hover,.itog:focus-visible{border-color:var(--ink)}
-.ibar{display:none;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:9px 20px;background:none;border:0;text-align:left;min-height:42px}
+.ibar{display:none;width:100%;align-items:center;justify-content:flex-start;gap:6px;padding:9px 20px;background:none;border:0;text-align:left;min-height:42px}
+.ibx{display:inline-grid!important;place-items:center;width:24px;height:24px;border:1px solid var(--rule);background:var(--card)}
+.ibx svg{width:14px;height:14px}
+.ibar:hover .ibx,.ibar:focus-visible .ibx{border-color:var(--ink)}
 .ibar .ilab{margin:0}
 .ibx{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
 .ibx svg{transform:rotate(180deg)}
-.ibar:hover .ibx{text-decoration:underline;text-underline-offset:3px}
 .intro.col .inw{display:none}
 .intro.col .ibar{display:flex}
-.fbar .oqb{min-height:32px;padding:0 10px;font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--rule);background:var(--card);margin-left:6px}
-.fbar .reset[hidden]+.oqb{margin-left:auto}
-.fbar .oqb:hover{border-color:var(--ink)}
-.fbar .oqb[aria-pressed=true]{border-color:var(--ink);background:var(--panel)}
+.fbar .oqsep{margin:4px 4px 4px 10px}
+.fbar .reset[hidden]+.oqsep{margin-left:auto}
+.fbar .oqb{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 4px;font-size:13px;font-weight:500;color:var(--ink);border:0;background:none}
+.fbar .oqb span{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.fbar .oqb:hover span,.fbar .oqb:focus-visible span{text-decoration-color:var(--ink)}
+.fbar .oqb[aria-pressed=true] span{font-weight:600;text-decoration-color:var(--ink)}
+.kbtn{display:inline-flex;align-items:center;gap:6px}
+.kbtn .kic{flex:none}
 .srch small{font-family:Inter,sans-serif;font-size:12px;font-weight:400;color:var(--mut);margin-left:8px;letter-spacing:0}
 .helpbtn{gap:6px}
 /* key in the side panel: one icon column, one label column, same in every section */
@@ -673,27 +680,26 @@ ol.isteps{flex-direction:column;gap:7px;font-size:14px}
 .grid[data-gh=gk] .tile.gk,.grid[data-gh=ho] .cell.ho .tile,
 .grid[data-gh=w3] .tile.w3,.grid[data-gh=w2] .tile.w2,.grid[data-gh=w1] .tile.w1,
 .grid[data-gh=ev-s] .tile.ev-s,.grid[data-gh=ev-j] .tile.ev-j{opacity:1!important;box-shadow:0 0 0 2px var(--ink)!important}
-.grid[data-gh=ho] .hod::before{transform:scale(1.7)}
+.grid[data-gh=ho] .hod::before{transform:scale(1.6)}
 /* hand-off dot with tooltip */
 .cell.ho::before{display:none}
-.hod{position:absolute;left:-14px;top:50%;width:16px;height:16px;margin-top:-8px;padding:0;border:0;background:none;z-index:4;cursor:help}
-.hod::before{content:"";position:absolute;left:4px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--red);transition:transform .12s}
-.hod:hover::before,.hod:focus-visible::before,.hod.on::before{transform:scale(1.5)}
-.hot{display:none;position:absolute;left:50%;top:20px;transform:translateX(-50%);width:max-content;max-width:240px;padding:8px 10px;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.35;text-align:left;box-shadow:0 8px 20px rgb(0 0 0/.25);pointer-events:none}
+.hod{position:absolute;left:-14px;top:50%;width:16px;height:16px;margin-top:-8px;padding:0;border:0;background:none;z-index:4;cursor:pointer}
+.hod::before{content:"";position:absolute;left:4px;top:4px;width:8px;height:8px;border-radius:50%;background-color:var(--red);background-repeat:no-repeat;background-position:center;background-size:10px 10px;transition:left .12s,top .12s,width .12s,height .12s}
+.hod:hover::before,.hod:focus-visible::before,.hod.on::before{left:-1px;top:-1px;width:18px;height:18px;box-shadow:0 0 0 2px var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5h6.5M5.5 2.2L8.3 5 5.5 7.8' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.hot{display:none;position:absolute;left:50%;top:22px;opacity:1;isolation:isolate;transform:translateX(-50%);width:max-content;max-width:240px;padding:8px 10px;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.35;text-align:left;box-shadow:0 8px 20px rgb(0 0 0/.25);pointer-events:none}
 .hot b{display:block;font-weight:600;margin-bottom:3px}
-.hot span{display:block;opacity:.85}
-.hot i{font-style:normal;font-weight:600;opacity:.75;margin-right:4px}
+.hot span{display:block;color:color-mix(in srgb,var(--bg) 85%,var(--ink))}
+.hot i{font-style:normal;font-weight:600;color:color-mix(in srgb,var(--bg) 70%,var(--ink));margin-right:4px}
 .hod:hover .hot,.hod:focus-visible .hot,.hod.on .hot{display:block}
-.hod:hover,.hod:focus-visible,.hod.on{z-index:8}
+.hod:hover,.hod:focus-visible,.hod.on{z-index:50}
+.cell:has(.hod:hover),.cell:has(.hod:focus-visible),.cell:has(.hod.on){z-index:50}
 /* selected step lifts; the rest fade a little */
 .tile.sel{box-shadow:0 10px 22px -6px rgb(0 0 0/.38),0 0 0 1px color-mix(in srgb,var(--ink) 60%,transparent)!important;border-color:color-mix(in srgb,var(--ink) 60%,transparent);transform:translateY(-3px);opacity:1!important;z-index:3}
 .tile{transition:opacity .15s,transform .12s ease-out,box-shadow .12s ease-out}
-.grid.hasel .cell{opacity:.62;transition:opacity .12s}
-.grid.hasel .cell.selc{opacity:1}
+.grid.hasel .cell:not(.selc)>.tile{filter:opacity(.62)}
 :root[data-theme=dark] .tile.sel{box-shadow:0 12px 26px -6px rgb(0 0 0/.75),0 0 0 1px color-mix(in srgb,var(--ink) 70%,transparent)!important}
 @media (prefers-reduced-motion:reduce){.tile,.hod::before{transition:none}.tile.sel{transform:none}}
 @media (max-width:760px){
- .itog{top:8px;right:8px}
  .ibar{padding:9px 14px}
  .hod{left:2px}
  .hot{left:0;transform:none;max-width:min(260px,80vw)}
@@ -708,7 +714,7 @@ ol.isteps{flex-direction:column;gap:7px;font-size:14px}
 <div class="brand"><h1>Accessing Alternatives<span class="h1s">Processes &amp; Players</span></h1></div>
 <div class="tools">
 <button class="tbtn thbtn" id="thbtn" data-themet="1" aria-pressed="false"><span aria-hidden="true">&#9790;</span> Dark</button>
-<button class="tbtn helpbtn" id="helpbtn" data-help="1" aria-expanded="false" aria-controls="drawer" title="What the colors and marks mean"><span aria-hidden="true">?</span>Key</button>
+<button class="tbtn kbtn" id="helpbtn" data-help="1" aria-expanded="false" aria-controls="drawer" title="What the colors and marks mean"><svg class="kic" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.5" y="2" width="5" height="3" fill="var(--red)"/><rect x="1.5" y="6.5" width="5" height="3" fill="var(--slate)"/><rect x="1.5" y="11" width="5" height="3" fill="none" stroke="var(--mut)" stroke-dasharray="1.5 1"/><path d="M8.5 3.5h6M8.5 8h6M8.5 12.5h6" stroke="currentColor" stroke-width="1.3"/></svg>Key</button>
 </div>
 </header>
 <section class="intro" id="intro" aria-labelledby="introl"></section>
@@ -1188,11 +1194,11 @@ function barHTML(){
 <div class="fo"><button class="fopt" data-cb="weight" aria-pressed="false"><span class="fl">Pain weight</span><small>How many pain points a step carries and how severe they are. Heavy, moderate, light or none.</small></button></div>
 <div class="fo"><button class="fopt" data-cb="evidence" aria-pressed="false"><span class="fl">Evidence</span><small>Green if a pain point has a dated public source, hatched grey if it rests on judgment alone.</small></button></div>
 <p class="note">Weight counts 3 for a high pain point and 1 for a medium one. It reflects my judgment of severity. How often each problem happens hasn't been measured.</p>`,{nocl:1})
-   +`<span class="fstat" id="fstat"></span><button class="reset" id="resetb" data-reset="1">Reset</button><button class="oqb" data-view="gaps" aria-pressed="false">Open questions</button>`;
+   +`<span class="fstat" id="fstat"></span><button class="reset" id="resetb" data-reset="1">Reset</button><span class="fsep oqsep" aria-hidden="true"></span><button class="oqb" data-view="gaps" aria-pressed="false"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="2.5" y="1.5" width="11" height="13" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 5h6M5 8h6M5 11h3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Open questions</span></button>`;
 }
 function introHTML(){
   return `<div class="inw"><div class="inl">
-<p class="ilab" id="introl">How to use this map</p>
+<p class="ilab" id="introl">How to use this map<button class="itog" data-introt="1" aria-expanded="true" aria-controls="intro" aria-label="Collapse the intro" title="Collapse the intro"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 10l4.5-4.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>
 <p class="ilede">Follow a private market deal from start to finish, and see who does each step, which tools serve it, where it gets stuck, and where no tool serves it yet.</p>
 <p class="ifor">It's for advisors, fund managers and the people who build tools for them.</p>
 <ol class="vsteps isteps"><li>Read each row left to right, from the first step to the last.</li><li>Click a step to see who owns it and where it gets stuck.</li><li>Use the filters below to narrow the map, and Reset to clear them.</li><li>Turn on Pain points to see where each kind of problem shows up, with its steps lit on the map.</li></ol>
@@ -1200,8 +1206,8 @@ function introHTML(){
 <div class="ient"><p class="ih">View by role</p><div class="irole">${Object.entries(PER).map(([k,p])=>`<button class="rcard" data-per="${k}" aria-pressed="false"><span class="pn">${esc(p.n)}</span><span class="pd">${esc(p.d)}</span></button>`).join("")}</div></div>
 <div class="ient two"><div><p class="ih">Filter by fund type</p><button class="ipick" data-dd2="str">Drawdown, evergreen, direct or tokenised <span aria-hidden="true">&#9662;</span></button></div>
 <div><p class="ih">Who's buying</p><button class="ipick" data-dd2="chan">Wirehouse, independent RIA, family office or angel group <span aria-hidden="true">&#9662;</span></button></div></div>
-</div><button class="itog" data-introt="1" aria-expanded="true" aria-controls="intro" aria-label="Collapse the intro" title="Collapse the intro"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 10l4.5-4.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-<button class="ibar" data-introt="1" aria-expanded="false" aria-controls="intro"><span class="ilab">How to use this map</span><span class="ibx">Expand <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 10l4.5-4.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`;
+</div></div>
+<button class="ibar" data-introt="1" aria-expanded="false" aria-controls="intro" aria-label="Expand the intro: How to use this map" title="Expand the intro"><span class="ilab">How to use this map</span><span class="ibx"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 10l4.5-4.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`;
 }
 const FOOT=`<footer class="foot">Built by <a class="fli" href="https://linkedin.com/in/bilaal" target="_blank" rel="noopener">Bilaal Ahmed</a> from public information with AI assistance, December 2026. <button class="fbuilt" data-built="1" aria-haspopup="dialog">How I built this</button> <span aria-hidden="true">&middot;</span> <button class="fbuilt" data-view="sources">Sources</button></footer>`;
 /* role views: each sets highlights on the process map */
