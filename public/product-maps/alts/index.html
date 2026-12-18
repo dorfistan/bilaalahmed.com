@@ -709,6 +709,16 @@ ol.isteps{flex-direction:column;gap:7px;font-size:14px}
 /* row end cap: same gray as the start bar on the process label */
 .ecap{position:absolute;top:0;bottom:0;right:-7px;width:3px;background:var(--rule);pointer-events:none}
 @media (max-width:760px){.ecap{display:none}}
+
+/* step panel: arrows beside the title, process name as link */
+.sth{display:flex;align-items:flex-start;gap:10px}
+.sth h2{flex:1;min-width:0}
+.snav{display:flex;gap:4px;flex:none;margin-top:2px}
+.snav button{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:16px;line-height:1;padding:0;cursor:pointer}
+.snav button:hover:not([disabled]){border-color:var(--ink)}
+.snav button[disabled]{opacity:.35;cursor:default}
+.klink{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px;cursor:pointer}
+.klink:hover{color:var(--ink);text-decoration-color:currentColor}
 </style>
 </head>
 <body>
@@ -1293,7 +1303,7 @@ function ppHTML(){
 function gapsHTML(pr){return pr.g.map(x=>`<div class="gap">${esc(x)}</div>`).join("")}
 function vTile(pi,si){
   const pr=P[pi],st=pr.st[si],prev=si>0?pr.st[si-1]:null,next=si<pr.st.length-1?pr.st[si+1]:null;
-  let h=`<div class="kick">${esc(pr.n)} &middot; step ${si+1} of ${pr.st.length}</div><h2>${esc(st.t)}</h2>
+  let h=`<div class="kick"><button class="klink" data-proc="${pi}" title="See the whole process">${esc(pr.n)}</button> &middot; step ${si+1} of ${pr.st.length}</div><div class="sth"><h2>${esc(st.t)}</h2><span class="snav"><button data-tile="${pi}-${si-1}" ${prev?`aria-label="Previous step: ${esc(prev.t)}" title="Previous step: ${esc(prev.t)}"`:"disabled aria-label=\"No previous step\""}>&larr;</button><button data-tile="${pi}-${si+1}" ${next?`aria-label="Next step: ${esc(next.t)}" title="Next step: ${esc(next.t)}"`:"disabled aria-label=\"No next step\""}>&rarr;</button></span></div>
 <span class="ptag"><i style="background:${pcol(st.l)}"></i>${esc(L[st.l][0])} owns this step</span>
 <div class="evb"><div><b>Pain weight</b><span class="big">${WTN[wTier(wOf(st))]}</span><small>Score ${wOf(st)}</small></div><div><b>Evidence</b><span class="big">${st.p.length?`${nSrc(st)} of ${st.p.length}`:"None"}</span><small>${st.p.length?"pain points with a dated public source":"no pain logged"}</small></div></div>
 <p>${esc(st.d)}</p>`;
@@ -1309,8 +1319,7 @@ function vTile(pi,si){
   const ps=playersAt(pi,si,false);
   h+=`<h3>Players on this step (${ps.length})</h3>`+(ps.length?`<ul class="lk">${ps.map(p=>`<li><button class="lkb" data-player="${PL.indexOf(p)}"><span class="pc ${p.t}" style="--b:var(--p${p.b})">${esc(p.s)}</span> ${TN[p.t]}<small>Sells to ${BN[p.b]}. ${ON[p.o]}.</small></button></li>`).join("")}</ul>`:`<div class="gap">No platform or service provider found covering this step. Either the work is manual or a player exists that this map hasn't found.</div>`);
   h+=`<h3>Who solves it today (whole process)</h3><p>${esc(W[pr.id])}</p><p class="note">Named from market knowledge. Tiers and dated facts carry a source in each player's view.</p>
-<h3>Known gaps for this process</h3>${gapsHTML(pr)}
-<div class="navrow"><button data-tile="${pi}-${si-1}" ${prev?"":"disabled"}>&larr; Previous step</button><button data-tile="${pi}-${si+1}" ${next?"":"disabled"}>Next step &rarr;</button><button data-proc="${pi}">Whole process</button></div>`;
+<h3>Known gaps for this process</h3>${gapsHTML(pr)}`;
   return h;
 }
 function vProc(pi){
