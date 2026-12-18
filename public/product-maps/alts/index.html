@@ -738,6 +738,7 @@ ol.isteps{flex-direction:column;gap:7px;font-size:14px}
 <div class="hbox bbox">
 <button class="hx" data-ovx="1" aria-label="Close How I built this">&times;</button>
 <h2 id="builtt">How I built this</h2>
+<p>This map is a Lagematrix, my format for a one-screen picture of how work actually runs in a market. Lage is German for the situation as it actually stands. Workflows run down the rows and steps across, and layers on top (roles, pain points, players) change how you read the facts without changing them. Think of it as the next step for the PRD: the problem and the current process, turned into one view that product teams and clients can both point at.</p>
 <p>I built this map to answer one question: when an advisor's client invests in a private fund, where does the work break down, and who already sells a fix for each step? I made it in December 2026 from public sources with AI tools, then reworked it over more than ten rounds of review. Each round changed what is on the page.</p>
 <h3>What I added</h3><ul>
 <li><b>Nine processes as rows of steps.</b> I laid out each process, from finding a deal to exiting it, as one row, with the owner of each step and a mark where work passes to another party, so you can compare processes side by side and see where the hand-offs pile up.</li>
@@ -1265,7 +1266,7 @@ function lensTileHTML(key){
 function matchHTML(m){
   return `<h3>Right investor, right deal</h3><div class="mtch"><div class="side"><b>Investor side</b>${m.inv.map(x=>`<div><i>${esc(x[0])}</i>${esc(x[1])}</div>`).join("")}</div><div class="side"><b>Deal side</b>${m.deal.map(x=>`<div><i>${esc(x[0])}</i>${esc(x[1])}</div>`).join("")}</div></div>
 <h3>Where they don't line up today</h3><ul class="mm">${m.meet.map(x=>`<li><span class="pair">${esc(x[0])} <span aria-hidden="true">&harr;</span> ${esc(x[1])}</span><span class="gp">Gap</span> ${esc(x[2])} ${x[3].map(c=>`<button class="mini" data-cat="${c}">${c}. ${esc(SHORT[c])}</button>`).join("")}</li>`).join("")}</ul>
-${m.gaps.map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}`;
+${m.gaps.map(x=>`<div class="gap">${esc(x)}</div>`).join("")}`;
 }
 function vLens(){
   let h=`<div class="kick">Lens</div>`;
@@ -1273,11 +1274,11 @@ function vLens(){
   if(lensS!==null){const s=STR[lensS];const list=(o,x)=>Object.keys(o).map(k=>{const[id,si]=k.split(":");const pi=P.findIndex(p=>p.id===id);return `<li><button class="lkb" data-tile="${pi}-${si}"><span class="sb ${x}">${x==="up"?"&#9650;":"&#9660;"}</span> ${esc(P[pi].st[+si].t)}<small>${esc(P[pi].n)}. ${esc(o[k])}</small></button></li>`}).join("");
     h+=`<h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><p><b>Asset classes:</b> ${esc(s.a)}.</p><p>${esc(s.note)}</p>
 ${Object.keys(s.up).length?`<h3>Heavier</h3><ul class="lk">${list(s.up,"up")}</ul>`:""}${Object.keys(s.dn).length?`<h3>Lighter</h3><ul class="lk">${list(s.dn,"dn")}</ul>`:""}
-${s.gap?`<div class="gap"><b>Gap.</b> ${esc(s.gap)}</div>`:""}<p class="note">Faded steps don't apply to this structure. Pain colors stay as on the base map. Marks are judgment unless a source is shown on the step.</p>`}
+${s.gap?`<div class="gap">${esc(s.gap)}</div>`:""}<p class="note">Faded steps don't apply to this structure. Pain colors stay as on the base map. Marks are judgment unless a source is shown on the step.</p>`}
   if(lensC!==null){const c=CH[lensC];
     h+=`<h2>${esc(c.n)}</h2><p>${esc(c.d)}</p>${c.claim?`<div class="tens"><b>Claim, not shown</b>${esc(c.claim)}</div>`:""}
 <h3>How sourcing and access read</h3><ul class="lk">${Object.keys(c.t).map(k=>{const[id,si]=k.split(":");const pi=P.findIndex(p=>p.id===id);return `<li><button class="lkb" data-tile="${pi}-${si}">${esc(P[pi].st[+si].t)}<small>${esc(c.t[k])}</small></button></li>`}).join("")}</ul>
-<div class="gap"><b>Gap.</b> ${esc(LENSGAP)}</div>`}
+<div class="gap">${esc(LENSGAP)}</div>`}
   return h;
 }
 function ppHTML(){
@@ -1289,7 +1290,7 @@ function ppHTML(){
 <div class="ppc">${rows.map(r=>`<button class="ppcard" data-ppc="${r.k}" aria-pressed="false"><span class="ppn"><b>${r.k}</b> ${esc(SHORT[r.k])}</span><span class="ppm">${r.tot} pain points in ${r.np} ${r.np===1?"process":"processes"}</span><span class="pps" aria-hidden="true">${r.per.map((n,pi)=>`<i class="c${Math.min(n,4)}" title="${esc(P[pi].n)}: ${n}">${n||""}</i>`).join("")}</span></button>`).join("")}</div>
 <p class="note">Each row of squares follows the map's nine processes, top to bottom, with the number of pain points in each. One pain point can belong to more than one problem area, so the counts add up to ${nt} tags across ${np} pain points. Counts show where a problem area is logged, not how bad it is, and a low count can mean untested rather than absent.</p>`;
 }
-function gapsHTML(pr){return pr.g.map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}
+function gapsHTML(pr){return pr.g.map(x=>`<div class="gap">${esc(x)}</div>`).join("")}
 function vTile(pi,si){
   const pr=P[pi],st=pr.st[si],prev=si>0?pr.st[si-1]:null,next=si<pr.st.length-1?pr.st[si+1]:null;
   let h=`<div class="kick">${esc(pr.n)} &middot; step ${si+1} of ${pr.st.length}</div><h2>${esc(st.t)}</h2>
@@ -1306,7 +1307,7 @@ function vTile(pi,si){
   st.p.forEach((p,i)=>{h+=`<details class="pain"${i===0?" open":""}><summary><span class="sev ${p.s}">${SEVN[p.s]}</span><span>${esc(p.t)}</span></summary><div class="body"><p>${esc(p.w)}</p><div>${p.c.map(c=>`<button class="mini" data-cat="${c}">${c}. ${esc(SHORT[c])}</button>`).join("")}</div><div class="ev">${evid(p.e)}</div></div></details>`});
   if(st.match)h+=matchHTML(st.match);
   const ps=playersAt(pi,si,false);
-  h+=`<h3>Players on this step (${ps.length})</h3>`+(ps.length?`<ul class="lk">${ps.map(p=>`<li><button class="lkb" data-player="${PL.indexOf(p)}"><span class="pc ${p.t}" style="--b:var(--p${p.b})">${esc(p.s)}</span> ${TN[p.t]}<small>Sells to ${BN[p.b]}. ${ON[p.o]}.</small></button></li>`).join("")}</ul>`:`<div class="gap"><b>Gap.</b> No platform or service provider found covering this step. Either the work is manual or a player exists that this map hasn't found.</div>`);
+  h+=`<h3>Players on this step (${ps.length})</h3>`+(ps.length?`<ul class="lk">${ps.map(p=>`<li><button class="lkb" data-player="${PL.indexOf(p)}"><span class="pc ${p.t}" style="--b:var(--p${p.b})">${esc(p.s)}</span> ${TN[p.t]}<small>Sells to ${BN[p.b]}. ${ON[p.o]}.</small></button></li>`).join("")}</ul>`:`<div class="gap">No platform or service provider found covering this step. Either the work is manual or a player exists that this map hasn't found.</div>`);
   h+=`<h3>Who solves it today (whole process)</h3><p>${esc(W[pr.id])}</p><p class="note">Named from market knowledge. Tiers and dated facts carry a source in each player's view.</p>
 <h3>Known gaps for this process</h3>${gapsHTML(pr)}
 <div class="navrow"><button data-tile="${pi}-${si-1}" ${prev?"":"disabled"}>&larr; Previous step</button><button data-tile="${pi}-${si+1}" ${next?"":"disabled"}>Next step &rarr;</button><button data-proc="${pi}">Whole process</button></div>`;
@@ -1358,7 +1359,7 @@ function vParty(l){
     return `<div class="kick">Party &middot; overlay</div><h2>Gatekeepers</h2><p class="note">${esc(GK.d)}. Placement agents and consultants also appear as players, which is about who sells the service. Here they're a party, which is about the role they play.</p>
 ${profHTML(4)}<h3>What it touches</h3>${touchHTML(steps)}
 <h3>Where they sit, step by step</h3><ul class="lk">${steps.map(([pi,si])=>{const g=GK.t[P[pi].id+":"+si];return `<li><button class="lkb" data-tile="${pi}-${si}">${esc(g[0])}<small>${esc(P[pi].n)}, step ${si+1}: ${esc(P[pi].st[si].t)}. Works for the ${esc(g[2])}. ${esc(g[1])}</small></button></li>`}).join("")}</ul>
-<h3>Known gaps</h3>${pf.gaps.map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}`;
+<h3>Known gaps</h3>${pf.gaps.map(x=>`<div class="gap">${esc(x)}</div>`).join("")}`;
   }
   let rows="";const steps=[];
   P.forEach((pr,pi)=>{const mine=pr.st.map((s,si)=>[s,si]).filter(([s])=>s.l===l);if(!mine.length)return;mine.forEach(([s,si])=>steps.push([pi,si]));
@@ -1367,7 +1368,7 @@ ${profHTML(4)}<h3>What it touches</h3>${touchHTML(steps)}
   return `<div class="kick">Party &middot; ${esc(L[l][1])}</div><h2>${esc(L[l][0])}</h2>
 ${profHTML(l)}<h3>What it touches</h3>${touchHTML(steps)}
 <h3>Steps and hand-offs by process</h3><p class="note">Lit tiles are the steps it owns. Dashed tiles are where work changes hands.</p><ul class="lk">${rows}</ul>
-<h3>Known gaps</h3>${pf.gaps.map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}
+<h3>Known gaps</h3>${pf.gaps.map(x=>`<div class="gap">${esc(x)}</div>`).join("")}
 <p class="note">Profile written from public information and market knowledge. Treat it as a hypothesis to test with people in the role.</p>`;
 }
 const DEPS=[
@@ -1378,9 +1379,9 @@ const DEPS=[
 ["Valuation before billing","advisory fees on alts need a current value, so billing waits on the sponsor's valuation."],
 ["K-1s before tax filing","the investor's taxes wait on the fund's K-1s."]];
 function vGaps(){
-  return `<div class="kick">Open questions</div><h2>What isn't known yet</h2><p>Each one stays open until someone in the market can answer it. I didn't fill any of them with a guess.</p>
-<h3>Across the map</h3>${GAPS.map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}
-<h3>Lenses</h3>${[LENSGAP,STR[3].gap,CH[0].claim].map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}
+  return `<div class="kick">Open questions</div><h2>What isn't known yet</h2><p>Each stays open until someone in the field answers it.</p>
+<h3>Across the map</h3>${GAPS.map(x=>`<div class="gap">${esc(x)}</div>`).join("")}
+<h3>Lenses</h3>${[LENSGAP,STR[3].gap,CH[0].claim].map(x=>`<div class="gap">${esc(x)}</div>`).join("")}
 <h3>Dependencies to map</h3><p class="note">These are links between steps that the map doesn't show yet. All six are my judgment, with no direct source.</p>${DEPS.map(([a,b])=>`<div class="gap"><b>${esc(a)}:</b> ${esc(b)}</div>`).join("")}
 ${P.map((pr,pi)=>`<h3><button class="mini" data-proc="${pi}" style="font-size:12px">${esc(pr.n)}</button></h3>${gapsHTML(pr)}`).join("")}`;
 }
@@ -1392,7 +1393,7 @@ function vPlayer(i){
   return `<div class="kick">Player &middot; sells to ${BN[p.b]}</div><h2>${esc(p.n)}</h2>
 <p><span class="pc ${p.t}" style="--b:var(--p${p.b})">${TN[p.t]}</span> &nbsp;<span class="note">${ON[p.o]}</span></p>
 <p>${esc(p.what)}</p>
-<h3>What the tier rests on</h3>${p.t==="g"?`<div class="gap"><b>Gap.</b> ${esc(p.why)}</div>`:`<p>${esc(p.why)}</p>`}
+<h3>What the tier rests on</h3>${p.t==="g"?`<div class="gap">${esc(p.why)}</div>`:`<p>${esc(p.why)}</p>`}
 ${p.e.length?`<ol class="src">${p.e.map(e=>`<li><a href="${esc(S[e][1])}" target="_blank" rel="noopener">${esc(S[e][0])}</a></li>`).join("")}</ol>`:""}
 <h3>Steps it covers (${steps.length})</h3><ul class="lk">${steps.map(([pi,si])=>`<li><button class="lkb" data-tile="${pi}-${si}">${esc(P[pi].st[si].t)}<small>${esc(P[pi].n)}, step ${si+1}</small></button></li>`).join("")}</ul>
 <p class="note">Tiers compare public scale figures (assets on platform, client counts, funding, acquisitions). Real market share is private, so a tier is a reading of public facts, not a measured share.</p>`;
