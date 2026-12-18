@@ -1,3 +1,6 @@
 {
-  "framework": "astro"
+  "framework": "astro",
+  "redirects": [
+    { "source": "/product-maps/:path*", "destination": "/lagematrix/:path*", "permanent": true }
+  ]
 }
