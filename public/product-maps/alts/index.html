@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessing Alternatives: Processes &amp; Players | Bilaal Ahmed</title>
+<meta name="description" content="An interactive map of how private investments reach advisors' clients, family offices and angel investors: 9 processes and 55 steps, who owns each step, where the pain is, and which providers serve it.">
+<link rel="canonical" href="https://bilaalahmed.com/product-maps/alts">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Accessing Alternatives: Processes &amp; Players | Bilaal Ahmed">
+<meta property="og:description" content="An interactive map of how private investments reach advisors' clients, family offices and angel investors: 9 processes and 55 steps, who owns each step, where the pain is, and which providers serve it.">
+<meta property="og:url" content="https://bilaalahmed.com/product-maps/alts">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Accessing Alternatives: Processes &amp; Players | Bilaal Ahmed">
+<meta name="twitter:description" content="An interactive map of how private investments reach advisors' clients, family offices and angel investors: 9 processes and 55 steps, who owns each step, where the pain is, and which providers serve it.">
+<meta name="claude:search" content="A one-screen interactive map of how alternative investments move between investors, RIAs, sponsors and custodians. A grid shows nine processes, from finding a deal to exit, as rows of steps colored by pain, with hand-offs between parties marked. Click a problem category or market force to light up every step it touches, click a party to see the steps it owns and where it hands off, and click any step to read its pain points, evidence, who solves it today and the known gaps in a side panel. Process map, problem heat map and drill-down explorer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e8edf0);--mut:light-dark(#4f5a61,#9fb0ba);
+--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#1a2830);
+--rule:light-dark(#c9d3d9,#2b3b44);--card:light-dark(#ffffff,#14222a);--redbg:light-dark(#fde8e7,#3a1a1a);--slbg:light-dark(#e3ecf0,#18303d);
+--p0:light-dark(#9c4a8c,#d68ac6);--p1:light-dark(#2e6f8e,#7fb6d1);--p2:light-dark(#121212,#e8edf0);--p3:light-dark(#8a6d1f,#d6b35a);--p4:light-dark(#1f7a6b,#5fc4b0);--lens:light-dark(#5b3fd0,#a996ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+a{color:var(--slate)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+p{margin:.35em 0}
+.app{height:100vh;display:grid;grid-template-columns:190px minmax(0,1fr) clamp(320px,23vw,420px);grid-template-rows:auto minmax(0,1fr);
+grid-template-areas:"brand chips chips" "rail grid panel"}
+/* brand */
+.brand{grid-area:brand;padding:10px 14px 8px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
+.brand .tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:11px;padding:2px 7px;margin-bottom:6px}
+.brand h1{font-size:18px}
+/* chips */
+.chips{grid-area:chips;padding:8px 14px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 10px;align-items:start}
+.chips .lab{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);padding-top:5px}
+.row{display:flex;flex-wrap:wrap;gap:4px}
+.chip{border:1px solid var(--rule);background:var(--card);font-size:12px;padding:3px 8px;min-height:26px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip b{font-weight:600}
+.chip .st{color:var(--red);font-weight:600}
+.chip.force{border-style:dashed}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] .st{color:inherit}
+.chip:hover{border-color:var(--ink)}
+/* rail */
+.rail{grid-area:rail;border-right:1px solid var(--rule);padding:10px 12px;display:flex;flex-direction:column;gap:5px;overflow-y:auto}
+.rail>*{flex-shrink:0}
+.rail h2{font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:4px 0 2px}
+.party{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--rule);background:var(--card);padding:6px 8px;min-height:40px}
+.party .sq{flex:none;width:12px;height:12px;margin-top:3px}
+.party span{display:block}
+.party .nm{font-weight:600}
+.party .ds{font-size:11px;color:var(--mut);line-height:1.3}
+.party[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.party[aria-pressed=true] .ds{color:inherit;opacity:.8}
+.clear{border:1px solid var(--rule);padding:6px 9px;font-size:12.5px;min-height:32px}
+.clear[disabled]{opacity:.45;cursor:default}
+.lit-note{font-size:11.5px;color:var(--ink);font-weight:500}
+.leg{font-size:11.5px;display:grid;gap:3px}
+.leg i{display:inline-block;width:14px;height:12px;vertical-align:-1px;margin-right:6px;border:1px solid var(--rule)}
+.leg .hi{background:var(--redbg);border-left:3px solid var(--red)}
+.leg .me{background:var(--slbg);border-left:3px solid var(--slate)}
+.leg .no{background:var(--card);border-style:dashed}
+.leg .dot{width:8px;height:8px;border-radius:50%;background:var(--red);border:0;margin:0 9px 0 3px}
+.nav{border:1px solid var(--rule);padding:4px 9px;font-size:12.5px;min-height:28px}
+.nav[aria-pressed=true]{background:var(--panel);border-color:var(--ink)}
+.spacer{flex:1 1 0;min-height:4px}
+/* grid */
+.grid{grid-area:grid;display:grid;grid-template-columns:140px repeat(8,minmax(0,1fr));grid-template-rows:auto repeat(9,minmax(0,1fr));gap:5px 12px;padding:8px 14px 10px;overflow:hidden}
+.ghead{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11.5px;color:var(--mut);min-height:22px}
+.plab{display:flex;flex-direction:column;justify-content:center;border-left:3px solid var(--rule);padding:2px 8px;overflow:hidden}
+.plab .pn{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:14px;line-height:1.15}
+.plab .pk{font-size:11px;color:var(--mut)}
+.plab[aria-pressed=true]{border-left-color:var(--ink);background:var(--panel)}
+.plab.lit{border-left-color:var(--red)}
+.tile{position:relative;display:flex;flex-direction:column;gap:3px;border:1px solid var(--rule);background:var(--card);padding:5px 7px;overflow:hidden;transition:opacity .15s}
+.tile.h{background:var(--redbg);border-left:4px solid var(--red)}
+.tile.m{background:var(--slbg);border-left:4px solid var(--slate)}
+.tile.n{border-style:dashed}
+.tile .tg{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--mut);line-height:1.1}
+.tile .tg i{width:8px;height:8px;flex:none}
+.tile .tt{font-size:12px;line-height:1.2;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile:hover{border-color:var(--ink)}
+.cell{position:relative;display:flex;min-height:0}
+.cell>.tile{flex:1}
+.cell.ho::before{content:"";position:absolute;left:-10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--red);z-index:1}
+.cell.fl::after{content:"";position:absolute;left:-9px;top:50%;width:6px;border-top:1px solid var(--rule)}
+.cell.ho.fl::after{display:none}
+.grid.hl .tile{opacity:.2}
+.grid.hl .tile.lit{opacity:1;box-shadow:0 0 0 2px var(--ink)}
+.grid.hl .tile.edge{opacity:.65;box-shadow:0 0 0 2px var(--ink);outline:2px dashed var(--bg);outline-offset:-4px}
+.tile.sel{box-shadow:0 0 0 3px var(--red)!important;opacity:1!important;z-index:2}
+.tile.sel .tt{font-weight:600}
+.tile.lead{justify-content:flex-start}
+.endm{align-self:center;font-size:11px;color:var(--mut);padding-left:2px}
+.grid.cov{display:block;overflow:auto}
+.cov h2{font-size:22px;margin:2px 0 4px}
+table.mx{border-collapse:collapse;width:100%;margin-top:10px;font-size:13px}
+table.mx th,table.mx td{border:1px solid var(--rule);padding:0}
+table.mx thead th{font-weight:600;font-size:12px;padding:6px 6px;vertical-align:bottom;text-align:left;background:var(--panel)}
+table.mx tbody th{text-align:left;font-weight:500;padding:4px 8px;white-space:nowrap}
+table.mx td button{display:block;width:100%;min-height:38px;text-align:center;font-weight:600}
+table.mx td.z{color:var(--mut);text-align:center}
+table.mx td.t{text-align:center;font-weight:600;background:var(--panel)}
+.c1{background:var(--slbg)}.c2{background:light-dark(#b9d2de,#23485a)}.c3{background:var(--redbg)}.c4{background:light-dark(#f6b3ae,#6a2522)}
+table.mx td button:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.plrow{display:none}.app.pm .plrow{display:flex}.app.pm span.plab0{display:block}
+.chips .lab.plrow{padding-top:6px}.app.pm .chips .lab.plrow{display:block}
+.pc{display:inline-flex;align-items:center;white-space:nowrap;line-height:1.15;border:1px solid var(--b);color:var(--ink);background:var(--card)}
+.pc.d{background:var(--b);color:var(--bg);border-color:var(--b);font-weight:600;font-size:11.5px;padding:2px 6px}
+.pc.e{border-width:2px;font-weight:600;font-size:10.5px;padding:1px 5px}
+.pc.n{font-size:10px;padding:1px 4px}
+.pc.g{border-style:dashed;border-color:var(--mut);color:var(--mut);font-size:10px;padding:1px 4px}
+.chip.pc{min-height:28px}.chip.pc.d{font-size:12.5px;padding:4px 9px}.chip.pc.e{font-size:12px;padding:3px 8px}.chip.pc.n,.chip.pc.g{font-size:11.5px;padding:3px 8px}
+.chip.pc[aria-pressed=true]{outline:3px solid var(--red);outline-offset:1px}
+.tile .pls{display:flex;flex-wrap:nowrap;gap:3px;align-items:center;margin-top:auto;padding-top:2px}
+.tile .pls .pc{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.grid.players .tile .tt{font-size:11.5px}
+.tile .nop{font-size:11px;font-style:italic;font-weight:600;color:var(--red)}
+.tile .more{flex:none;font-size:10.5px;font-weight:600;color:var(--ink);border:1px solid var(--rule);padding:0 4px;background:var(--card)}
+.gh-r{display:flex;gap:10px;align-items:center}
+.offt{border:1px solid var(--rule);background:var(--card);padding:2px 8px;font-size:11.5px;color:var(--ink)}
+.offt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pkey{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:11px;color:var(--mut)}
+.pkey .pc{color:var(--ink)}
+.party.gk{border-style:dashed}
+.gkq{transform:rotate(45deg) scale(.85)}
+.tile .gkm{margin-left:auto;width:9px;height:9px;flex:none;background:var(--p4);transform:rotate(45deg)}
+.gkl{border-left-color:var(--p4)}
+.tens{background:var(--card);border-left:3px solid var(--red);padding:8px 10px;margin:8px 0;font-size:13.5px}
+.tens b{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.pgrid h3{margin-top:10px!important}
+ul.pl{margin:0;padding-left:16px}ul.pl li{font-size:13px;margin:2px 0}
+.se .big{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:600}
+/* popover */
+/* overview */
+.bd{font-size:10.5px;font-weight:600;padding:1px 5px;border:1px solid var(--rule);color:var(--mut)}
+.bd.H{background:var(--red);border-color:var(--red);color:#fff}
+ul.how{list-style:none;padding:0;margin:0}
+ul.how li{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--rule);font-size:13px}
+ul.how li b{font-size:12px}
+/* panel */
+.panel{grid-area:panel;border-left:1px solid var(--rule);background:var(--panel);overflow-y:auto;padding:16px 18px 24px}
+.panel .kick{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.panel h2{font-size:23px;margin:4px 0 8px}
+.panel h3{font-family:Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px}
+.panel p,.panel li{font-size:14px}
+.ptag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;margin-right:10px}
+.ptag i{width:10px;height:10px}
+.ho-line{font-size:13px;margin:6px 0;padding:6px 9px;background:var(--card);border-left:3px solid var(--red)}
+details.pain{border:1px solid var(--rule);background:var(--card);margin:8px 0}
+details.pain summary{padding:9px 11px;cursor:pointer;font-weight:500;list-style:none;display:flex;gap:8px;align-items:flex-start;min-height:40px}
+details.pain summary::-webkit-details-marker{display:none}
+details.pain summary::after{content:"+";margin-left:auto;font-weight:600;color:var(--mut)}
+details.pain[open] summary::after{content:"\2212"}
+details.pain .body{padding:0 11px 11px;font-size:13.5px}
+.sev{flex:none;font-size:10.5px;font-weight:600;padding:2px 6px;margin-top:1px}
+.sev.h{background:var(--red);color:#fff}.sev.m{background:var(--slate);color:#fff}
+.mini{display:inline-flex;align-items:center;font-size:12px;border:1px solid var(--rule);background:var(--panel);padding:2px 7px;margin:3px 4px 0 0}
+.mini:hover{border-color:var(--ink)}
+.ev{font-size:12.5px;color:var(--mut);margin-top:6px}
+.gap{background:var(--card);border-left:3px solid var(--red);padding:7px 10px;margin:6px 0;font-size:13.5px}
+.gap b{color:var(--red)}
+.se{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:8px 0}
+.se div{background:var(--card);padding:8px 10px;font-size:13px}
+.se b{display:block;font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:8px 0}
+.rate div{background:var(--card);padding:8px 10px;font-size:12px;color:var(--mut)}
+.rate b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:22px;color:var(--ink)}
+.rate b.H{color:var(--red)}
+ul.lk{list-style:none;padding:0;margin:0}
+ul.lk li{margin:4px 0}
+.lkb{display:block;width:100%;border:1px solid var(--rule);background:var(--card);padding:6px 9px;font-size:13px}
+.lkb:hover{border-color:var(--ink)}
+.lkb small{display:block;color:var(--mut);font-size:11.5px}
+.navrow{display:flex;gap:6px;margin-top:14px}
+.navrow button{border:1px solid var(--rule);background:var(--card);padding:6px 10px;font-size:13px;min-height:34px}
+.navrow button[disabled]{opacity:.4;cursor:default}
+.note{font-size:12.5px;color:var(--mut)}
+ol.src{padding-left:20px}ol.src li{font-size:13px;margin:5px 0}
+@media (max-width:1150px),(max-height:620px){.app{height:auto;min-height:100vh}.grid{overflow:visible;grid-template-rows:auto repeat(9,minmax(84px,auto))}.panel{max-height:none}}
+/* lenses */
+.lensrow{align-items:stretch}
+.lgrp{font-size:10.5px;font-weight:600;color:var(--mut);align-self:center;margin:0 2px 0 6px}.lgrp:first-child{margin-left:0}
+.lp{border:1px solid var(--rule);background:var(--card);font-size:12px;padding:2px 8px;min-height:26px;display:inline-flex;flex-direction:column;justify-content:center;line-height:1.1;text-align:left;border-radius:13px}
+.lp b{font-weight:600}.lp small{font-size:10px;color:var(--mut)}
+.lp:hover{border-color:var(--ink)}
+.lp[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.lp[aria-pressed=true] small{color:inherit;opacity:.8}
+.lp.ch[aria-pressed=true]{background:var(--lens);border-color:var(--lens);color:#fff}
+.tile.na{opacity:.22;border-style:dashed}
+.grid.hl .tile.na.lit{opacity:.5}
+.sb{font-size:10px;line-height:1;font-weight:700}
+.sb.up{color:var(--red)}.sb.dn{color:var(--p1)}
+.tile .sb{position:absolute;top:3px;right:4px;font-size:11px}
+.tile.chm{outline:2px solid var(--lens);outline-offset:-2px}
+.tile .mtag{margin-left:auto;margin-right:12px;font-size:9px;font-weight:700;letter-spacing:.03em;color:var(--red);border:1px solid var(--red);padding:0 3px;line-height:12px}
+.ghead{flex-wrap:wrap}
+.ln b{font-weight:600}
+.claim{border:1px dashed var(--red);color:var(--red);padding:0 5px;font-size:10.5px;font-weight:600}
+.lensl{border-left:3px solid var(--ink);background:var(--panel);padding:5px 8px;margin:6px 0;font-size:12.5px}
+.lensl.ch{border-left-color:var(--p1)}
+.lensl .note{display:inline}
+.mtch{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px}
+.mtch .side{border:1px solid var(--rule);padding:6px 8px;background:var(--card)}
+.mtch .side>b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin-bottom:3px}
+.mtch .side div{margin:3px 0}.mtch i{font-style:normal;font-weight:600;display:block}
+ul.mm{list-style:none;padding:0;margin:4px 0;font-size:12.5px}
+ul.mm li{border-bottom:1px solid var(--rule);padding:5px 0}
+ul.mm .pair{display:block;font-weight:600}
+.gp,.sev.gp{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;border:1px dashed var(--red);color:var(--red);padding:0 4px;margin-right:4px}
+/* state bar, help */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.brand .tab{margin-bottom:0}
+.helpbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);padding:3px 9px 3px 4px;font-size:12px;font-weight:600;min-height:26px}
+.helpbtn span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:11px}
+.helpbtn:hover{background:var(--panel)}
+.helpbtn.pulse{box-shadow:0 0 0 3px var(--slbg)}
+.ghead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.state{display:flex;flex-wrap:wrap;align-items:center;gap:4px;flex:1 1 auto}
+.stl{font-size:11px;font-weight:600;color:var(--mut);margin-right:2px}
+.hint{font-size:11.5px;color:var(--mut)}
+.sp{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--ink);background:var(--card);font-size:11.5px;font-weight:500;padding:1px 7px;min-height:22px}
+.sp.lz.ch{border-color:var(--lens);color:var(--lens)}
+.sp:hover{background:var(--panel)}
+.reset{font-size:11.5px;font-weight:600;color:var(--red);padding:1px 6px;min-height:22px;text-decoration:underline;text-underline-offset:2px}
+.lensnote{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:3px 12px;align-items:center;font-size:11.5px;color:var(--ink)}
+.lensnote:empty{display:none}
+.lensnote .mini{margin:0;font-size:11px;padding:0 6px}
+.guide{border:1px solid var(--ink);padding:6px 10px;font-size:13px;font-weight:600;margin-top:8px}
+.guide:hover{background:var(--card)}
+.help{position:fixed;inset:0;z-index:40;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:24px}
+.help[hidden]{display:none}
+.hbox{position:relative;width:min(980px,100%);max-height:calc(100vh - 48px);overflow-y:auto;background:var(--bg);border:1px solid var(--ink);box-shadow:0 20px 50px rgb(0 0 0/.35);padding:20px 24px 18px}
+.hbox h2{font-size:24px;margin:0 0 2px}
+.hbox .sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+.hx{position:absolute;top:10px;right:12px;font-size:22px;line-height:1;padding:4px 8px;color:var(--mut)}
+.hx:hover{color:var(--ink)}
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hc{border:1px solid var(--rule);background:var(--card);padding:10px 12px}
+.hc h3{font-family:Inter,sans-serif;font-size:12.5px;font-weight:600;margin:0 0 6px;display:flex;align-items:center;gap:7px}
+.hc h3 .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:10.5px;flex:none}
+.hc p{font-size:12.5px;margin:4px 0 0;color:var(--ink)}
+.hv{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11px}
+.hv .t{display:inline-block;border:1px solid var(--rule);background:var(--card);padding:3px 6px;font-size:10.5px;font-weight:500}
+.hv .t.h{background:var(--redbg);border-left:4px solid var(--red)}.hv .t.m{background:var(--slbg);border-left:4px solid var(--slate)}.hv .t.n{border-style:dashed}
+.hv .t.na{opacity:.3;border-style:dashed}.hv .t.ol{outline:2px solid var(--lens);outline-offset:-2px}.hv .t.lt{box-shadow:0 0 0 2px var(--ink)}.hv .t.ed{box-shadow:0 0 0 2px var(--ink);outline:2px dashed var(--bg);outline-offset:-4px;opacity:.75}
+.hv .dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.hv .dia{width:9px;height:9px;background:var(--p4);transform:rotate(45deg)}
+.hv .lab{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;padding:0 4px}
+.hv .lab.gp{border:1px dashed var(--red);color:var(--red)}.hv .lab.jd{border:1px solid var(--rule);color:var(--mut)}.hv .lab.cl{border:1px dashed var(--red);color:var(--red)}
+.hv kbd,.hfoot kbd{font:600 10.5px Inter,sans-serif;border:1px solid var(--rule);border-bottom-width:2px;padding:0 4px;background:var(--card)}
+.hfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:12.5px;color:var(--mut)}
+.hfoot .ok{background:var(--ink);color:var(--bg);font-weight:600;padding:7px 16px;min-height:34px}
+@media (max-width:900px){.hgrid{grid-template-columns:1fr 1fr}}
+/* navigation */
+[hidden]{display:none!important}
+.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:none}
+.top{display:flex;align-items:center;gap:18px;padding:8px 16px;border-bottom:1px solid var(--rule);background:var(--bg)}
+.top .brand{grid-area:auto;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0;border:0}
+.top .brand h1{font-size:19px;white-space:nowrap}
+.tabs{display:flex;gap:2px;align-self:stretch;margin:-8px 0}
+.tabs [role=tab]{padding:0 14px;font-size:13.5px;font-weight:500;color:var(--mut);border-bottom:3px solid transparent;min-height:44px}
+.tabs [role=tab]:hover{color:var(--ink)}
+.tabs [role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--red)}
+.tools{margin-left:auto;display:flex;gap:6px;align-items:center}
+.tbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--card);padding:4px 10px;font-size:12.5px;font-weight:600;min-height:32px}
+.tbtn:hover{border-color:var(--ink)}
+.tbtn[aria-expanded=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tbtn .cnt,.cntk{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:10.5px;padding:0 5px}
+.helpbtn{border-color:var(--rule);padding:4px 10px 4px 5px}
+.bar2{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:5px 16px;min-height:34px;border-bottom:1px solid var(--rule);font-size:12px;background:var(--bg)}
+.bar2 .hint{color:var(--mut);font-size:12px}
+.fchip{display:inline-flex;align-items:stretch;border:1px solid var(--ink);background:var(--card);font-size:12px}
+.fchip>button{padding:1px 4px 1px 8px;min-height:24px}
+.fchip>button+button{padding:0 7px;border-left:1px solid var(--rule);font-size:14px;line-height:1}
+.fchip>button:hover{background:var(--panel)}
+.fchip.lz{border-color:var(--lens)}.fchip.lz>button:first-child{color:var(--lens);font-weight:600}
+.bar2 .lit-note{margin-left:6px}
+.bar2 .lensnote{flex:1 1 auto;font-size:11.5px}
+.bar2 .reset{margin-left:auto}
+.main{position:relative;min-height:0;display:flex;flex-direction:column}
+.main>*{flex:1 1 auto;min-height:0}
+.grid{grid-area:auto;grid-template-columns:170px repeat(8,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));padding:10px 16px 12px}
+.ov{grid-area:auto;border:0;background:var(--bg);padding:22px 28px 30px;overflow-y:auto}
+.ovg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;max-width:1400px}
+.ov h2{font-size:30px}
+.ov .lede{font-size:16px;max-width:62ch}
+.ovcta{display:flex;gap:8px;margin:12px 0 6px}
+.ovcta button{border:1px solid var(--ink);padding:7px 14px;font-weight:600;font-size:13.5px;min-height:36px}
+.ovcta .pri{background:var(--ink);color:var(--bg)}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.pcard{border:1px solid var(--rule);background:var(--card);padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.pcard .nm{font-weight:600;display:flex;align-items:center;gap:7px}.pcard .nm i{width:11px;height:11px;flex:none}
+.pcard .ds{font-size:12.5px;color:var(--mut)}
+.pcard .ac{display:flex;gap:6px;margin-top:auto;padding-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{border:1px solid var(--rule);background:var(--card);padding:8px 10px;font-size:12px;color:var(--mut)}
+.stats b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:24px;color:var(--ink);line-height:1.1}
+.drawer{position:fixed;top:var(--top,90px);right:0;bottom:0;width:clamp(360px,31vw,500px);z-index:30;border-left:1px solid var(--ink);box-shadow:-14px 0 34px rgb(0 0 0/.22);animation:din .18s ease-out}
+@keyframes din{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}
+.dh{position:sticky;top:-16px;margin:-16px -18px 8px;padding:8px 10px 6px 18px;background:var(--panel);display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--rule);z-index:1}
+.dh .kick{flex:1}
+.dx{font-size:22px;line-height:1;padding:2px 8px;color:var(--mut)}.dx:hover{color:var(--ink)}
+.fmenu{position:fixed;top:var(--top,90px);right:12px;z-index:35;width:min(1080px,calc(100vw - 24px));max-height:calc(100vh - var(--top,90px) - 12px);overflow-y:auto;background:var(--bg);border:1px solid var(--ink);box-shadow:0 18px 44px rgb(0 0 0/.3);padding:14px 18px 16px}
+.fhead{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.fhead h2{font-size:20px}.fhead .note{flex:1;margin:0;font-size:12.5px;color:var(--mut)}
+.fdone{background:var(--ink);color:var(--bg);font-weight:600;padding:5px 14px;min-height:30px}
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fcols h3{font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:12px 0 5px}
+.fcols section>h3:first-child{margin-top:2px}
+.fo{display:flex;align-items:stretch;gap:2px;margin:2px 0}
+.fopt{flex:1;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--rule);background:var(--card);padding:3px 9px;min-height:30px;font-size:12.5px}
+.fopt .fl{display:flex;align-items:center;gap:6px}
+.fopt small{font-size:10.5px;color:var(--mut)}
+.fopt:hover{border-color:var(--ink)}
+.fopt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.fopt[aria-pressed=true] small{color:inherit;opacity:.8}
+.fopt.lz[aria-pressed=true]{background:var(--lens);border-color:var(--lens);color:#fff}
+.fopt .sq{width:10px;height:10px;flex:none}
+.fab{border:1px solid var(--rule);background:var(--panel);font-size:11px;padding:0 8px;color:var(--mut)}
+.fab:hover{border-color:var(--ink);color:var(--ink)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:1px solid var(--rule);background:var(--card);padding:5px 9px;margin:2px 0;min-height:32px;font-size:12.5px;font-weight:500}
+.sw .tk{width:30px;height:16px;border-radius:8px;background:var(--rule);position:relative;flex:none}
+.sw .tk::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--bg);transition:left .12s}
+.sw[aria-pressed=true] .tk{background:var(--red)}.sw[aria-pressed=true] .tk::after{left:16px}
+.kbox{width:min(860px,100%)}
+.kgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:10px}
+.kgrid h3{font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.kl{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:5px 0}
+.kl .t{display:inline-block;border:1px solid var(--rule);background:var(--card);padding:2px 6px;font-size:10.5px;min-width:40px;text-align:center}
+.kl .t.h{background:var(--redbg);border-left:4px solid var(--red)}.kl .t.m{background:var(--slbg);border-left:4px solid var(--slate)}.kl .t.n{border-style:dashed}
+.kl .t.na{opacity:.3;border-style:dashed}.kl .t.ol{outline:2px solid var(--lens);outline-offset:-2px}.kl .t.lt{box-shadow:0 0 0 2px var(--ink)}.kl .t.ed{box-shadow:0 0 0 2px var(--ink);outline:2px dashed var(--bg);outline-offset:-4px;opacity:.75}
+.kl .sq{display:inline-block;width:11px;height:11px}
+.kl .dot{width:8px;height:8px;border-radius:50%;background:var(--red);margin:0 16px}
+.kl .dia{width:10px;height:10px;background:var(--p4);transform:rotate(45deg);margin:0 15px}
+.kl .lab{display:inline-block;font-size:10px;font-weight:700;padding:0 4px}
+.kl .lab.mt{color:var(--red);border:1px solid var(--red)}.kl .lab.gp{border:1px dashed var(--red);color:var(--red);text-transform:uppercase}
+.hv .t.lt{box-shadow:0 0 0 2px var(--ink)}
+@media (max-width:1150px),(max-height:620px){.grid{overflow:visible;grid-template-rows:repeat(9,minmax(84px,auto))}.ovg{grid-template-columns:1fr}.fcols{grid-template-columns:1fr 1fr}.kgrid{grid-template-columns:1fr 1fr}.top{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* filter row with one dropdown per group, side peek detail */
+.fbar{gap:6px;padding:6px 16px;position:relative;z-index:20}
+.fbar .flab{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-right:2px}
+.dd{position:relative;display:inline-flex}
+.ddb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--card);padding:3px 10px;min-height:30px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.ddb:hover{border-color:var(--ink)}
+.ddb .cv{font-size:10px;opacity:.6}
+.ddb .v{font-weight:500;max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd.on .ddb{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dd.on.lz .ddb{background:var(--lens);border-color:var(--lens);color:#fff}
+.dd.on .ddb .v::before{content:": "}
+.ddx{display:none;border:1px solid var(--ink);border-left:0;background:var(--ink);color:var(--bg);padding:0 8px;font-size:15px;line-height:1}
+.dd.on .ddx{display:inline-block}.dd.on.lz .ddx{background:var(--lens);border-color:var(--lens);color:#fff}
+.dd.on .ddx:hover{opacity:.8}
+.ddb[aria-expanded=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.ddm{position:absolute;top:calc(100% + 6px);left:0;z-index:40;width:330px;max-height:calc(100vh - var(--top,90px) - 24px);overflow-y:auto;background:var(--bg);border:1px solid var(--ink);box-shadow:0 14px 36px rgb(0 0 0/.28);padding:10px 12px 12px}
+.ddm.wide{width:440px}
+.ddm .mh{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.ddm .mh b{font-size:13px}
+.ddm .mh .clr{margin-left:auto;font-size:11.5px;color:var(--mut);text-decoration:underline;padding:0 2px}
+.ddm .mh .clr:hover{color:var(--ink)}
+.ddm .note{font-size:11.5px;color:var(--mut);margin:0 0 6px}
+.ddm h4{font-family:Inter,sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:10px 0 4px}
+.fbar .fstat{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;flex:1 1 260px;margin-left:8px;font-size:12px}
+.fbar .fstat .lensnote{font-size:11.5px}
+.fbar .reset{margin-left:auto}
+.main{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr)}
+.main>#ov,.main>#grid,.main>#cov{grid-column:1;grid-row:1;min-height:0}
+.drawer{position:relative;top:auto;right:auto;bottom:auto;grid-column:2;grid-row:1;width:clamp(340px,28vw,460px);min-height:0;overflow-y:auto;z-index:auto;border-left:1px solid var(--ink);box-shadow:none;animation:din .16s ease-out}
+.fab{width:28px;flex:none;display:grid;place-items:center;border:0;background:transparent;padding:0;color:var(--mut);font-size:15px;line-height:1}
+.fab:hover,.fab:focus-visible{color:var(--ink);background:var(--panel)}
+@media (max-width:1150px){.main{grid-template-columns:minmax(0,1fr)}.drawer{position:fixed;top:var(--top,90px);right:0;bottom:0;z-index:30;box-shadow:-14px 0 34px rgb(0 0 0/.22)}}
+
+/* plain title, view descriptions, overview cards */
+.app{grid-template-rows:auto auto auto minmax(0,1fr)}
+.top .brand{align-items:baseline}
+.top .brand h1{font-size:19px}
+.top .brand .h1s{font-weight:400;color:var(--mut)}
+.vdesc{margin:0;padding:6px 16px 5px;font-size:12.5px;color:var(--mut);border-bottom:1px solid var(--rule);background:var(--bg)}
+.vdesc b{color:var(--ink);font-weight:600}
+.ov h2{font-size:27px;max-width:30ch;line-height:1.2}
+.ov .lede{font-size:15.5px;max-width:66ch;margin:10px 0 0}
+.ov h3{margin-top:22px}
+@media (max-width:1150px){}
+
+/* color by weight or evidence, evidence block */
+:root{--evbg:light-dark(#dcefe9,#163a33)}
+.grid.cb-weight .tile{background:var(--card);border-left:4px solid var(--rule)}
+.grid.cb-weight .tile.w3{background:var(--red);border-left-color:var(--red);color:#fff}
+.grid.cb-weight .tile.w3 .tg{color:#fff}
+.grid.cb-weight .tile.w2{background:var(--redbg);border-left-color:var(--red)}
+.grid.cb-weight .tile.w1{background:var(--card);border-left:4px solid color-mix(in srgb,var(--red) 40%,transparent)}
+.grid.cb-weight .tile.w0,.grid.cb-ev .tile.ev-n{background:var(--card);border-left:1px dashed var(--rule);border-style:dashed}
+.grid.cb-ev .tile.ev-s{background:var(--evbg);border-left:4px solid var(--p4)}
+.grid.cb-ev .tile.ev-j{background:repeating-linear-gradient(135deg,var(--card) 0 6px,var(--panel) 6px 9px);border-left:4px solid var(--mut)}
+.dd[data-g=cb] .ddb .v::before{content:": "}
+.fsep{width:1px;align-self:stretch;background:var(--rule);margin:2px 4px}
+.cleg{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--mut)}
+.cleg i{width:14px;height:12px;display:inline-block;border:1px solid var(--rule);margin-left:6px}
+.cleg i:first-child{margin-left:0}
+.cleg .w3{background:var(--red);border-color:var(--red)}.cleg .w2{background:var(--redbg);border-left:3px solid var(--red)}.cleg .w1{background:var(--card);border-left:3px solid color-mix(in srgb,var(--red) 40%,transparent)}.cleg .w0{border-style:dashed}
+.cleg .ev-s{background:var(--evbg);border-left:3px solid var(--p4)}.cleg .ev-j{background:repeating-linear-gradient(135deg,var(--card) 0 3px,var(--panel) 3px 5px);border-left:3px solid var(--mut)}
+.evb{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:10px 0}
+.evb div{border:1px solid var(--rule);background:var(--card);padding:6px 8px;font-size:11px;color:var(--mut);display:flex;flex-direction:column}
+.evb b{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em}
+.evb .big{font-family:"Source Serif 4",Georgia,serif;font-size:18px;color:var(--ink);line-height:1.2}
+
+/* dialogs */
+.top .brand .abtn{font:inherit;font-size:11.5px;color:var(--mut);background:none;border:1px solid transparent;border-radius:999px;padding:2px 8px;cursor:pointer;white-space:nowrap}
+.top .brand .abtn:hover,.top .brand .abtn:focus-visible{color:var(--ink);border-color:var(--rule)}
+.abox{width:min(560px,100%)}
+.abox dl{display:grid;grid-template-columns:130px 1fr;gap:8px 14px;margin:14px 0 4px;font-size:14px}
+.abox dt{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.abox dd{margin:0}
+.abox .stat{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--evbg,rgb(0 0 0/.06));margin-right:6px}
+
+
+/* public version: start page, role views, footer */
+.top .brand .by{font-size:12px;color:var(--mut);white-space:nowrap}
+.ov{padding:20px 28px 26px}
+.story{max-width:1400px}
+.story .pf{font-size:13.5px;color:var(--mut);margin:0 0 12px;padding:6px 10px;border-left:3px solid var(--slate);background:var(--panel);max-width:84ch}
+.story .pf b{color:var(--ink)}
+.story .kick{font-size:12px;font-weight:600;color:var(--red);letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+.story .sh{font-size:clamp(22px,2.1vw,29px);max-width:46ch;line-height:1.22;margin:0 0 10px}
+.story .sp{font-size:15.5px;max-width:84ch;margin:0 0 12px}
+.story .ph{margin:20px 0 4px}
+.pcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0 4px}
+.pc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1px solid var(--rule);background:var(--card);padding:10px 14px;min-height:44px}
+.pc:hover,.pc:focus-visible{border-color:var(--ink)}
+.pc .pn{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:17px}
+.pc .pd{font-size:13px}
+.pc .pv{font-size:12px;color:var(--mut)}
+.scards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.scard{border:1px solid var(--rule);background:var(--card);padding:12px 14px}
+.scard h3{margin:0 0 6px}
+.scard .big{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:28px;font-weight:600;line-height:1.1}
+.scard p{margin:6px 0;font-size:13.5px}
+.scard.gapc{border-top:3px solid var(--red)}
+.scard .lab{display:inline-block;font-family:Inter,system-ui,sans-serif;font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:0 5px;border:1px solid var(--rule);color:var(--mut);vertical-align:2px}
+.flow{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:5px}
+.flow li{display:flex;gap:8px;align-items:baseline;font-size:13.5px}
+.flow b{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--panel);font-size:11px}
+.lkt{text-decoration:underline;text-underline-offset:2px}
+.lkt:hover{color:var(--red)}
+.story .ovg{margin-top:14px}
+.foot{margin-top:26px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--mut);max-width:1400px}
+.foot .fli{color:inherit;text-underline-offset:2px}
+.vrow{background:var(--bg)}
+.pbn{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:6px 16px;font-size:12.5px;background:var(--slbg);border-bottom:1px solid var(--rule)}
+.pbn[hidden]{display:none}
+.pbn button{font-size:12px;border:1px solid var(--ink);background:var(--bg);padding:2px 10px;min-height:28px}
+.tabs [role=tab].rec::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-left:7px;vertical-align:1px}
+.rate.r1{grid-template-columns:1fr}
+.bbox{width:min(760px,100%)}
+.bbox p{max-width:none}
+.bbox ul{margin:4px 0 10px;padding-left:18px}
+.bbox li{margin:5px 0;font-size:13.5px}
+.bbox h3{margin:14px 0 2px}
+@media (max-width:1150px){.scards{grid-template-columns:1fr}.ov{padding:16px 16px 22px}}
+@media (max-width:1150px),(max-height:620px){.app>.top,.app>.vrow,.app>.bar2{position:sticky;z-index:20}.app>.top{top:0}.app>.vrow{top:var(--h1,0px)}.app>.bar2{top:calc(var(--h1,0px) + var(--h2,0px))}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top" id="top">
+<div class="brand"><h1>Accessing Alternatives<span class="h1s">: Processes &amp; Players</span></h1><span class="by">Bilaal Ahmed &middot; December 2026</span></div>
+<nav class="tabs" role="tablist" aria-label="Views">
+<button role="tab" id="tab-start" data-tab="start" aria-selected="true" aria-controls="ov">Start</button>
+<button role="tab" id="tab-map" data-tab="map" aria-selected="false" aria-controls="grid" tabindex="-1">Process map</button>
+<button role="tab" id="tab-cov" data-tab="cov" aria-selected="false" aria-controls="cov" tabindex="-1">Coverage</button>
+</nav>
+<div class="tools">
+<button class="tbtn" id="keybtn" data-keyopen="1" aria-haspopup="dialog" aria-expanded="false" aria-controls="key">Key</button>
+<button class="tbtn helpbtn" id="helpbtn" data-help="1" aria-haspopup="dialog" aria-expanded="false" aria-controls="help"><span aria-hidden="true">?</span> How to use</button>
+<button class="tbtn" id="builtbtn" data-built="1" aria-haspopup="dialog" aria-expanded="false" aria-controls="built">How I built this</button>
+</div>
+</header>
+<div class="vrow"><p class="vdesc" id="vdesc" aria-live="polite"></p><div class="pbn" id="pbn" hidden><span id="pbt"></span><button data-pbc="1">Change view</button><button data-pba="1">Show everything</button></div></div>
+<div class="bar2 fbar" id="bar2" role="toolbar" aria-label="Filters"></div>
+<main class="main">
+<section class="panel ov" id="ov" role="tabpanel" aria-labelledby="tab-start"></section>
+<div class="grid" id="grid" role="tabpanel" aria-labelledby="tab-map" hidden></div>
+<section class="grid cov" id="cov" role="tabpanel" aria-labelledby="tab-cov" hidden></section>
+<aside class="panel drawer" id="drawer" aria-label="Detail" tabindex="-1" hidden></aside>
+</main>
+</div>
+<div class="help" id="built" role="dialog" aria-modal="true" aria-labelledby="builtt" hidden>
+<div class="hbox bbox">
+<button class="hx" data-ovx="1" aria-label="Close How I built this">&times;</button>
+<h2 id="builtt">How I built this</h2>
+<p>I built this map to answer one question: when an advisor's client invests in a private fund, where does the work break down, and who already sells a fix for each step? I made it in December 2026 from public sources with AI tools, then reworked it over more than ten rounds of review. Each round changed what is on the page.</p>
+<h3>What I added</h3><ul>
+<li><b>Nine processes as rows of steps.</b> I laid out each process, from finding a deal to exiting it, as one row, with the owner of each step and a mark where work passes to another party, so you can compare processes side by side and see where the hand-offs pile up.</li>
+<li><b>An evidence label on every pain point.</b> Each one is marked as sourced, how the plumbing works, or my judgment. Ten of 59 cite a dated public source, and the Evidence color shows which steps rest on judgment alone.</li>
+<li><b>Providers on each step.</b> I named 15 providers and 5 provider types and tiered them by public scale figures such as platform assets, client counts and funding. The off-platform switch shows where coverage stops.</li>
+<li><b>Gatekeepers and two lenses.</b> I added consultants, OCIOs and placement agents as a fifth party because they decide which funds reach an advisor. The structure and channel lenses show how the map changes for an evergreen fund, a direct deal or an angel group.</li>
+<li><b>This start page and the role views.</b> I added them so a first look answers one question before you open the full grid.</li></ul>
+<h3>What I cut, and why</h3><ul>
+<li><b>Value and fixability scores.</b> Both depend on who is building and for which customer, so this version rates pain only and leaves the choice of where to build to you.</li>
+<li><b>A pain weight tied to those scores.</b> Pain weight now counts only how many pain points a step has and how severe they are.</li>
+<li><b>A separate swimlane diagram for each process.</b> It read well one process at a time but hid the patterns across processes, so I moved everything onto one grid.</li></ul>
+<h3>Trade-offs in what I built</h3><ul>
+<li><b>Breadth for depth.</b> I traded depth for breadth so that I could compare all nine processes and see where the pain clusters. No single process is mapped down to its fields and exceptions yet. Next I'd take one, such as getting a client into an off-platform fund, to that level with an RIA operations team.</li>
+<li><b>Public sources for real numbers.</b> I traded real volumes and prices for public sources so that anyone can check what the page says. Hours, error rates and tool prices stay as open questions, and they're the first thing I'd ask practitioners for.</li></ul>
+<h3>Trade-offs in how it reads</h3><ul>
+<li><b>My judgment, labeled.</b> I traded a cleaner page for a label on every pain point so that you can see which parts to challenge.</li>
+<li><b>A short start before the full grid.</b> I traded the full grid on first view for a story and a role picker so that a first look answers one question. The role views hide nothing. They set highlights, and the whole map is one click away.</li>
+<li><b>Tiers from public figures.</b> Real market share is private, so I traded precision for tiers you can check. Each tier rests on a public scale figure, and a provider with no figure is marked as a gap.</li></ul>
+</div>
+</div>
+<div class="help" id="key" role="dialog" aria-modal="true" aria-labelledby="keyt" hidden>
+<div class="hbox kbox">
+<button class="hx" data-ovx="1" aria-label="Close the key">&times;</button>
+<h2 id="keyt">Key</h2>
+<div class="kgrid">
+<div><h3>Steps</h3><div class="kl"><span class="t h">Step</span>High pain</div><div class="kl"><span class="t m">Step</span>Medium pain</div><div class="kl"><span class="t n">Step</span>No pain logged</div><div class="kl"><span class="dot"></span>Hand-off to another party</div><div class="kl"><span class="t" style="box-shadow:0 0 0 3px var(--red)">Step</span>Selected step</div><div class="kl"><span class="lab mt">Match</span>Matching step</div></div>
+<div><h3>Parties</h3><div class="kl"><i class="sq" style="background:var(--p0)"></i>Investor</div><div class="kl"><i class="sq" style="background:var(--p1)"></i>RIA</div><div class="kl"><i class="sq" style="background:var(--p2)"></i>Sponsor</div><div class="kl"><i class="sq" style="background:var(--p3)"></i>Custodian</div><div class="kl"><span class="dia"></span>Gatekeepers sit in this step</div></div>
+<div><h3>Highlights and lenses</h3><div class="kl"><span class="t lt">Step</span>Lit by a filter</div><div class="kl"><span class="t ed">Step</span>Where a party hands off</div><div class="kl"><span class="t na">Step</span>Doesn't apply to the structure</div><div class="kl"><b style="color:var(--red)">&#9650;</b>&nbsp;/&nbsp;<b style="color:var(--p1)">&#9660;</b>&nbsp; Heavier or lighter for the structure</div><div class="kl"><span class="t ol">Step</span>Reads differently for the channel</div></div>
+<div><h3>Color: Pain weight (count and severity)</h3><div class="kl"><span class="t" style="background:var(--red);color:#fff">Step</span>Heavy</div><div class="kl"><span class="t" style="background:var(--redbg);border-left:4px solid var(--red)">Step</span>Moderate</div><div class="kl"><span class="t" style="border-left:4px solid color-mix(in srgb,var(--red) 40%,transparent)">Step</span>Light</div><h3>Color: Evidence</h3><div class="kl"><span class="t" style="background:var(--evbg);border-left:4px solid var(--p4)">Step</span>Has a dated public source</div><div class="kl"><span class="t" style="background:repeating-linear-gradient(135deg,var(--card) 0 6px,var(--panel) 6px 9px);border-left:4px solid var(--mut)">Step</span>Judgment only</div></div>
+<div><h3>Players</h3><div class="kl"><span class="pc d" style="--b:var(--p1)">Name</span>Dominant</div><div class="kl"><span class="pc e" style="--b:var(--p1)">Name</span>Established</div><div class="kl"><span class="pc n" style="--b:var(--p1)">Name</span>Niche</div><div class="kl"><span class="pc g">Name</span>Tier not backed by public data</div><div class="kl">Color: <i class="sq" style="background:var(--p1)"></i>RIA <i class="sq" style="background:var(--p2)"></i>GP or admin <i class="sq" style="background:var(--p0)"></i>Investor</div><div class="kl"><span class="lab gp">Gap</span>Unknown, not guessed</div></div>
+</div>
+</div>
+</div>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpt" hidden>
+<div class="hbox">
+<button class="hx" data-ovx="1" aria-label="Close the guide">&times;</button>
+<h2 id="helpt">How to use this map</h2>
+<p class="sub">Three views across the top, a row of filters under them, and a side panel that opens when you click something.</p>
+<div class="hgrid">
+<div class="hc"><h3><span class="n">1</span>Views</h3><div class="hv"><span class="t lt">Start</span><span class="t">Process map</span><span class="t">Coverage</span></div><p>Start shows where the work stands, a view for your role, and who's involved. Process map is the full grid of steps. Coverage counts pain points by category and process.</p></div>
+<div class="hc"><h3><span class="n">2</span>The process map</h3><div class="hv"><span class="t h">High</span><span class="dot"></span><span class="t m">Medium</span><span class="t n">None logged</span></div><p>Each row is a process and each tile a step, left to right. Red is high pain, blue medium, dashed none logged. The small square names the owner, and a red dot marks a hand-off. The Color button reshades tiles by pain weight or by evidence.</p></div>
+<div class="hc"><h3><span class="n">3</span>Click for detail</h3><div class="hv"><span class="t" style="box-shadow:0 0 0 3px var(--red)">Step</span><span>&rarr; side panel opens</span></div><p>Any step opens a side panel on the right with its pain points, evidence, players and gaps. The map narrows to make room, so nothing is hidden behind it. Arrow keys move between steps. Close it with &times;, <kbd>Esc</kbd> or a click on empty space.</p></div>
+<div class="hc"><h3><span class="n">4</span>Filters</h3><div class="hv"><span class="t">Category &#9662;</span><span class="t">Party &#9662;</span><span class="t">Structure &#9662;</span></div><p>The row under the tabs has one button per filter: category, market force, party, structure, channel and players. Each opens its own short list, and the &#9432; beside an option opens its details. Category, force, party and player light one at a time, so picking one replaces the other. Lenses stack on top.</p></div>
+<div class="hc"><h3><span class="n">5</span>What's on</h3><div class="hv"><span class="t lt">Party: RIA &times;</span><span class="t ol">Structure: Evergreen &times;</span></div><p>An active filter fills its button and shows its value. Click the button to change it, &times; to drop it, or Reset view to clear everything. The count of lit steps shows at the end of the row.</p></div>
+<div class="hc"><h3><span class="n">6</span>Parties</h3><div class="hv"><span class="t lt">Owns</span><span class="t ed">Hands off</span><span class="dia"></span><span>Gatekeepers</span></div><p>Pick a party in the Party filter to light the steps it owns, with dashed tiles where it hands off. Each party's &#9432;, or its card on the Start page, opens its profile.</p></div>
+<div class="hc"><h3><span class="n">7</span>Lenses</h3><div class="hv"><span class="t na">Faded</span><span class="t">Step <b style="color:var(--red)">&#9650;</b></span><span class="t">Step <b style="color:var(--p1)">&#9660;</b></span><span class="t ol">Channel</span></div><p>Structure fades steps that don't apply to drawdown, evergreen, direct or tokenised deals, and marks steps heavier or lighter. Channel outlines the sourcing steps a wirehouse, RIA, family office or angel group runs differently.</p></div>
+<div class="hc"><h3><span class="n">8</span>Players</h3><div class="hv"><span class="pc d" style="--b:var(--p1)">Dominant</span><span class="pc e" style="--b:var(--p1)">Established</span><span class="pc n" style="--b:var(--p1)">Niche</span><span class="pc g">Not backed</span></div><p>Turn on "Show players on steps" in the Players filter to see each step's lead provider and a count of others. "Off-platform deals only" shows where coverage stops.</p></div>
+<div class="hc"><h3><span class="n">9</span>Labels</h3><div class="hv"><span class="lab gp">Gap</span><span class="lab jd">Judgment</span><span class="lab cl">Claim</span></div><p><b>Gap</b>: unknown, not guessed. <b>Judgment</b>: reasoning without direct evidence. <b>Source</b>: a dated public fact, linked. <b>Claim</b>: said in the market, not shown.</p></div>
+</div>
+<div class="hfoot"><span>Key explains every color and mark. <kbd>Esc</kbd> closes the top layer first. <kbd>?</kbd> opens this guide again.</span><button class="ok" data-ovx="1">Got it</button></div>
+</div>
+</div>
+<script>
+const S=[
+["SEC staff no-action letter on 506(c) verification, March 12, 2025","https://www.sec.gov/rules-regulations/no-action-interpretive-exemptive-letters/division-corporation-finance-no-action/latham-watkins-503c-031225"],
+["Orrick on the 506(c) minimum investment amounts ($200,000 individuals, $1M entities)","https://www.orrick.com/en/Insights/2025/03/SEC-Issues-Guidance-on-Use-of-Minimum-Investment-Amounts-for-Verifying-Accredited-Investor-Status"],
+["FinCEN final rule moving the RIA AML rule to January 1, 2028","https://www.fincen.gov/news/news-releases/fincen-issues-final-rule-postpone-effective-date-investment-adviser-rule-2028"],
+["Proskauer on the SEC withdrawing 14 proposals, including Safeguarding, June 12, 2025","https://www.proskauer.com/alert/sec-withdraws-fourteen-rule-proposals"],
+["Goodwin on the SEC custody modernization proposal, October 1, 2026","https://www.goodwinlaw.com/en/insights/publications/2026/10/alerts-privateequity-ifc-sec-proposes-to-modernize-custody-rules-including-crypto-assets"],
+["SEC press release 2026-96 on retail access to private markets, September 30, 2026","https://www.sec.gov/newsroom/press-releases/2026-96-sec-proposes-amendments-expand-responsible-retailization-private-markets"],
+["Executive Order 14330, August 7, 2025","https://www.whitehouse.gov/presidential-actions/2025/08/democratizing-access-to-alternative-assets-for-401k-investors/"],
+["INVEST Act status","https://www.409.ai/articles/accredited-investor-definition-2026-invest-act-hr-3383"],
+["iCapital to buy Parallel Markets, January 2025","https://www.wealthmanagement.com/alternative-investments/icapital-to-buy-parallel-markets-in-bid-to-streamline-aml-requirements"],
+["iCapital to acquire Passthrough, February 2026","https://ffnews.com/newsarticle/icapital-announces-strategic-expansion-of-solutions-for-asset-managers-with-the-acquisition-of-passthrough/"],
+["SEI acquires Altigo, December 2023","https://altswire.com/wealthforge-sells-altigo-to-sei/"],
+["Altruist adds alternative assets, June 2026","https://www.businesswire.com/news/home/20260602219109/en/Altruist-Adds-Alternative-Assets-Margin-Options-and-Faster-Money-Movement-to-Platform"],
+["CAIS and Arch funding and platform figures, July 2026","https://www.investmentnews.com/alternatives/cais-arch-raise-fresh-capital-as-advisors-lean-into-private-markets/267596"],
+["Arch moves into pre-investment diligence, September 2026","https://www.investmentnews.com/alternatives/arch-pushes-ai-portfolio-monitoring-into-pre-investment-due-diligence/268407"]
+];
+const L=[["Investor","Client, family office, angel"],["RIA","Advisor, ops, CCO"],["Sponsor","GP, administrator, platform or deal lead"],["Custodian","Schwab, Fidelity, Altruist"]];
+const C={
+A:{n:"Held-away status of off-platform assets",r:["H"]},
+B:{n:"Off-platform subscription data and execution",r:["H"]},
+C:{n:"Capital call and distribution operations",r:["H"]},
+D:{n:"Holdings and valuation capture",r:["H"]},
+E:{n:"Investor identity and eligibility",r:["M"]},
+F:{n:"Diligence capacity for small RIAs",r:["M"]},
+G:{n:"Distribution access for emerging managers",r:["H"]},
+H:{n:"Compliance evidence for alts",r:["M"]},
+I:{n:"Liquidity and transfers",r:["M"]},
+J:{n:"Angel and direct deal operations",r:["M"]},
+K:{n:"Deal access and selection",r:["M"]}
+};
+/* evidence: 'j' judgment, 'w' how the plumbing works, number = source index */
+const P=[
+{id:"find",n:"Find a deal worth doing",k:"Sourcing and alpha",
+s:"Where an RIA or investor looks for returns the big-brand shelf doesn't offer, and what stops a good deal from being reachable.",
+a:"An RIA or client wants returns, income or diversification that public markets and the largest evergreen funds don't give.",
+b:"A short list of deals that fit the thesis and the client can actually get into.",
+st:[
+{l:1,t:"Set the allocation and thesis",d:"Lead advisor or CIO decides how much goes to alts, which asset classes, and how much illiquidity each client can carry.",p:[
+{s:"m",t:"Liquidity budgeting for drawdown funds is rough",w:"Unfunded commitments sit outside the public portfolio view, so the advisor sizes new commitments without a clear picture of what is already promised.",c:["D","C"],e:"j"},
+{s:"m",t:"The shelf often sets the thesis, not the other way round",w:"When access comes mostly through a platform, the asset mix tends to follow what is listed rather than what the client needs.",c:["K"],e:"j"}]},
+{l:2,t:"Deal flow reaches the RIA",d:"Platform shelf, custodian menu, wholesalers, peers and direct sponsor outreach.",p:[
+{s:"h",t:"Shelves skew to large managers",w:"Platforms list managers that can meet their listing terms and fees. Smaller and newer managers, where returns are less crowded, rarely appear. Altruist added its own marketplace in June 2026 with Blackstone, J.P. Morgan, KKR and Pantheon.",c:["K","G"],e:11},
+{s:"m",t:"Inbound pitches come without comparable data",w:"Every sponsor sends a different deck and track record format, so comparing two managers takes real analyst time.",c:["F","K"],e:"j"}]},
+{l:0,t:"Client brings own deals",d:"A family office or angel member arrives with a direct deal, a friend's fund or an angel-group SPV.",p:[
+{s:"m",t:"Client-sourced deals sit outside the RIA's process",w:"They skip the RIA's diligence and usually end up held away, invisible to reporting and billing.",c:["A","J"],e:"w"}]},
+{l:1,t:"Screen for fit and quality",d:"Compare strategy, team, track record, fees and terms against the thesis.",p:[
+{s:"h",t:"Manager selection matters, but there's no analyst to do it",w:"In private markets the gap between good and weak managers is large, so selection carries much of the result. A small RIA rarely has a full-time alts analyst to compare managers on like-for-like data.",c:["F","K"],e:"j"},
+{s:"m",t:"Private-fund benchmarks are lagged and self-reported",w:"There is no clean public benchmark, so judging whether a manager is actually good is harder than for public funds.",c:["F"],e:"w"}]},
+{l:2,t:"Check access",d:"Minimum, capacity, share class and eligibility tier the sponsor will accept.",p:[
+{s:"h",t:"Small checks lose out in the funds most in demand",w:"Oversubscribed funds and co-investment rights tend to go to larger LPs. How often small RIAs get cut back is unknown.",c:["K"],e:"j"},
+{s:"m",t:"Direct share-class minimums are too big for one client",w:"Feeder funds on platforms solve this for listed funds; off platform the minimum often stops the deal.",c:["B","K"],e:"j"},
+{s:"m",t:"Qualified-purchaser funds exclude many accredited clients",w:"3(c)(7) funds need $5M in investments, which leaves out much of a typical RIA book.",c:["E"],e:"w"}]},
+{l:1,t:"Shortlist and present",d:"Advisor presents the shortlist to the client and records the rationale.",p:[
+{s:"m",t:"Marketing Rule limits how performance can be shown",w:"Hypothetical and extracted performance carry conditions, which makes it harder to show why a deal is attractive.",c:["H"],e:"w"}]}
+],
+g:["How often small RIAs are cut back or shut out of oversubscribed funds.","Checked data on how smaller and emerging managers perform against established ones, for the strategies small RIAs buy.","Whether small RIAs want deals beyond the platform shelf, or only say so."]},
+
+{id:"raise",n:"Raise from RIAs",k:"The sponsor's side",
+s:"How an emerging manager tries to reach RIA capital, which is the mirror image of finding a deal.",
+a:"An emerging manager or deal sponsor wants capital from RIA clients.",
+b:"Committed capital from RIA clients, closed and reporting.",
+st:[
+{l:2,t:"Package the fund",d:"Deck, diligence questionnaire, data room, administrator, auditor, legal documents.",p:[
+{s:"h",t:"Fails institutional checklists early",w:"Without a third-party administrator, audited track record or a standard questionnaire, the fund gets cut before anyone looks at the strategy.",c:["F","G"],e:"j"}]},
+{l:2,t:"Find RIAs",d:"Outreach, conferences, platform listing, third-party marketers.",p:[
+{s:"h",t:"No simple paid channel",w:"Paying anyone per dollar raised brings in broker-dealer rules. Platforms want scale and listing fees. What a listing costs a small sponsor is not public.",c:["G"],e:"w"},
+{s:"m",t:"General solicitation got easier, verification less so",w:"Since March 2025, a 506(c) raise can rely on a $200,000 (individual) or $1M (entity) minimum plus written representations to verify accredited status.",c:["E","G"],e:1}]},
+{l:1,t:"RIA first look and diligence",d:"CIO and CCO review the manager.",p:[
+{s:"m",t:"Each RIA runs its own diligence from scratch",w:"The sponsor answers the same questions many times in different formats.",c:["F"],e:"j"}]},
+{l:0,t:"Clients commit and subscribe",d:"Hands into the subscription process.",p:[
+{s:"h",t:"Paperwork per client slows the close",w:"See Get a client in.",c:["B"],e:"w"}]},
+{l:2,t:"Close and report",d:"Administrator accepts subscriptions and starts quarterly reporting.",p:[
+{s:"m",t:"Every RIA wants reporting in its own format",w:"Small sponsors send PDFs; RIAs need data they can load.",c:["D"],e:"j"}]}
+],
+g:["What a platform listing costs a small sponsor.","What a small sponsor would pay to reach small RIAs without paying per dollar raised.","Little first-hand input from emerging managers so far."]},
+
+{id:"vet",n:"Vet and approve",k:"Diligence",
+s:"Investment and operational diligence, CCO sign-off and monitoring after approval.",
+a:"A candidate deal is on the shortlist.",
+b:"An approved deal with a documented basis, monitored after it is bought.",
+st:[
+{l:1,t:"Investment diligence",d:"Strategy, team, track record, terms and fees.",p:[
+{s:"m",t:"Thin for off-platform deals",w:"On platform the RIA leans on the platform's research. Off platform the work is often informal. Arch added pre-investment document extraction in September 2026.",c:["F"],e:13}]},
+{l:2,t:"Sponsor supplies materials",d:"Questionnaire, data room, audited financials, references.",p:[
+{s:"m",t:"Materials arrive in every format",w:"Pulling the same facts out of each data room is manual.",c:["F"],e:"j"}]},
+{l:1,t:"Operational diligence",d:"Administrator, auditor, valuation policy, key-person risk, cyber.",p:[
+{s:"h",t:"Usually the weakest step at small RIAs",w:"Operational diligence takes specialist knowledge that small RIAs rarely have in house.",c:["F"],e:"j"}]},
+{l:1,t:"CCO review",d:"Conflicts, disclosures, fit with the firm's policies.",p:[
+{s:"m",t:"Reasonable-basis documentation is ad hoc",w:"How CCOs document an off-platform deal today is unknown.",c:["H"],e:"j"}]},
+{l:1,t:"Approve and monitor",d:"Investment committee sign-off, then periodic review.",p:[
+{s:"h",t:"Monitoring after approval rarely happens",w:"Once the deal is bought, attention moves on. Changes at the manager go unnoticed until a statement looks odd.",c:["F","D"],e:"j"}]}
+],
+g:["Whether small RIAs would pay for diligence or expect it free from platforms.","How CCOs document a reasonable basis for an off-platform deal."]},
+
+{id:"sub",n:"Get a client in",k:"Subscription to funded",
+s:"The most hand-off-heavy process: eligibility, paperwork, signature, review, money and booking.",
+a:"The advisor decides a client should invest in a specific fund or deal.",
+b:"The administrator has accepted the subscription and the position is visible to the RIA, at the custodian or tracked held away.",
+st:[
+{l:1,t:"Pick clients and amounts",d:"Advisor decides who goes in and how much.",p:[]},
+{l:0,t:"Prove eligibility and KYC",d:"Client supplies accredited or qualified-purchaser evidence and identity documents.",p:[
+{s:"m",t:"Same client verified again for every fund",w:"Different forms each time. iCapital bought Parallel Markets in January 2025 to make identity reusable, but that helps on its platform.",c:["E"],e:8},
+{s:"m",t:"AML duties for RIAs are coming",w:"FinCEN's AML rule for RIAs now takes effect January 1, 2028, and may be narrowed before then.",c:["E","H"],e:2}]},
+{l:1,t:"Fill the booklet per client",d:"Ops completes the sponsor's subscription booklet, often dozens of pages, for each client.",p:[
+{s:"h",t:"Client data re-keyed every time",w:"Name, entity, tax and banking details go into a different booklet for every deal. Solved on platform by iCapital, CAIS and SEI's Altigo; off platform it is manual. Hours per booklet are unmeasured.",c:["B"],e:"j"}]},
+{l:0,t:"E-sign",d:"Client signs; joint accounts and trusts add signers.",p:[
+{s:"m",t:"Chasing signatures",w:"Several signers and entity documents slow this down.",c:["B"],e:"j"}]},
+{l:2,t:"Administrator review",d:"Checks completeness and eligibility.",p:[
+{s:"h",t:"Not in good order, back to the RIA",w:"Missing fields bounce back and the loop repeats. Rates are unmeasured. Sponsor-side tools exist (Juniper Square, Passthrough, now joining iCapital) but only when the sponsor adopts them.",c:["B"],e:9}]},
+{l:3,t:"Wire from the custodial account",d:"Needs a client signature or a standing letter of authorization.",p:[
+{s:"m",t:"Funding has to land before the close",w:"Paper authorizations and wire cut-offs collide with close dates.",c:["C"],e:"w"}]},
+{l:2,t:"Accept and confirm",d:"Administrator accepts and issues confirmation.",p:[]},
+{l:3,t:"Book the position, or not",d:"Custodian books it if it will hold the asset; otherwise it stays in the client's name, held away.",p:[
+{s:"h",t:"Off-platform interests end up held away",w:"Once held away, the position drops out of custodial feeds, reporting and billing, and raises custody questions for the CCO.",c:["A"],e:"w"}]}
+],
+g:["Not-in-good-order rates and hours per subscription at small RIAs.","Whether an RIA-side tool already handles any sponsor's booklet off platform. Needs a product scan.","What custodians require to accept an off-platform interest."]},
+
+{id:"calls",n:"Fund calls, take distributions",k:"Money movement",
+s:"Drawdown funds and direct deals call capital over years and pay it back unevenly.",
+a:"The sponsor needs part of a client's committed capital.",
+b:"The call is funded on time and distributions land in the right account, matched and reinvested.",
+st:[
+{l:2,t:"Issue call notice",d:"Email or portal notice with a short funding window.",p:[]},
+{l:0,t:"Notice reaches the client",d:"Usually only the investor is on the notice list.",p:[
+{s:"h",t:"The RIA isn't told",w:"Ops learns of the call when the client forwards it, sometimes late.",c:["C"],e:"w"}]},
+{l:1,t:"Plan the cash",d:"Confirm or raise cash in the custodial account.",p:[
+{s:"h",t:"Late funding carries penalties",w:"Default provisions can cost the client. Frequency at small RIAs is unknown.",c:["C"],e:"j"},
+{s:"m",t:"Cash reserves create drag",w:"Holding cash for unknown future calls costs return.",c:["C","D"],e:"w"}]},
+{l:1,t:"Verify wire instructions",d:"Check the instructions match what the sponsor has used before.",p:[
+{s:"h",t:"Capital calls are a fraud target",w:"A changed bank account in a spoofed notice can redirect the wire. Incidence at small RIAs is unknown.",c:["C"],e:"j"}]},
+{l:3,t:"Send the wire",d:"Custodian wires on client or standing authorization.",p:[
+{s:"m",t:"Custodian has no view of the commitment",w:"It moves money when told, but doesn't know a call is due. Altruist announced faster money movement for later in 2026; scope unknown.",c:["C","A"],e:11}]},
+{l:2,t:"Pay distribution",d:"Sponsor returns capital or income.",p:[]},
+{l:3,t:"Receive distribution",d:"Cash arrives in the custodial account or a bank.",p:[
+{s:"m",t:"Distributions arrive unlabeled",w:"Ops matches them to the holding by hand.",c:["C","D"],e:"j"}]},
+{l:1,t:"Match and reinvest",d:"Record return of capital versus gain, then reinvest.",p:[]}
+],
+g:["How often calls are missed or funded late at small RIAs.","Wire-fraud incidence on capital calls at small RIAs.","Whether custodians would accept third-party funding instructions."]},
+
+{id:"hold",n:"Hold, value, report, bill",k:"Ongoing data",
+s:"The quarterly cycle that turns private statements into reports, fees and tax forms.",
+a:"A quarter ends.",
+b:"The client sees a consolidated report, the fee is billed on alts too, and K-1s reach the CPA.",
+st:[
+{l:2,t:"Issue statements and K-1s",d:"Administrator sends capital account statements quarterly and K-1s yearly.",p:[
+{s:"m",t:"Values arrive weeks or months late",w:"Reports and fee billing run on stale numbers.",c:["D"],e:"w"}]},
+{l:0,t:"Documents land in portals and inboxes",d:"Each sponsor has its own portal and login.",p:[
+{s:"m",t:"Dozens of portals",w:"Collecting documents is a job in itself.",c:["D"],e:"w"}]},
+{l:1,t:"Collect and key values",d:"Ops enters NAV, commitment and unfunded amounts into portfolio accounting.",p:[
+{s:"h",t:"The largest recurring manual job",w:"Canoe, Arch ($539B and 650+ clients as of July 2026), Addepar and Masttro solve this, but what they cost a small RIA is not public.",c:["D"],e:12}]},
+{l:3,t:"Update custodied alt position",d:"If the custodian holds it, it needs the new value.",p:[
+{s:"h",t:"Held-away positions are missing from feeds",w:"Anything the custodian won't hold never appears in the data the RIA's systems pull.",c:["A","D"],e:"w"}]},
+{l:1,t:"Report and bill",d:"Performance report to client; fee on alt value.",p:[
+{s:"m",t:"Billing on alts is manual or skipped",w:"Lost revenue and inconsistent client treatment.",c:["D","A"],e:"j"}]},
+{l:0,t:"K-1 to the CPA",d:"Client or RIA forwards tax forms.",p:[
+{s:"m",t:"Late K-1s force extensions",w:"Annoying for clients and their CPAs every year.",c:["D"],e:"w"}]}
+],
+g:["What incumbent tools cost a small RIA.","Share of alts held away versus custodied at small RIAs.","Whether small RIAs bill on held-away alts today."]},
+
+{id:"comp",n:"Stay compliant",k:"CCO and exams",
+s:"Everything the CCO needs to show an examiner about alts.",
+a:"A product is approved and clients start investing.",
+b:"An exam-ready record of why, for whom, and where every alt is held.",
+st:[
+{l:1,t:"Approve product and marketing",d:"Product approval and Marketing Rule review of anything shown to clients.",p:[
+{s:"m",t:"Performance presentation rules",w:"Private-fund performance shown to clients has to meet the Marketing Rule's conditions.",c:["H"],e:"w"}]},
+{l:3,t:"Review custodial agreements",d:"Check what authority the RIA holds over client accounts.",p:[
+{s:"m",t:"Inadvertent custody",w:"The October 1, 2026 SEC custody proposal adds an exception for inadvertent custody through custodial agreements and sets conditions for discretionary trading in private funds and loans.",c:["A","H"],e:4}]},
+{l:1,t:"Decide custody status per holding",d:"Direct private investments, SPVs and standing letters of authorization each need a call.",p:[
+{s:"h",t:"Judgment-heavy and poorly documented",w:"The 2023 Safeguarding proposal was withdrawn on June 12, 2025, and a new one is pending, so the rules are in motion.",c:["A","H"],e:3}]},
+{l:1,t:"Keep suitability and books and records",d:"Rationale per client, documents per deal.",p:[
+{s:"m",t:"Evidence scattered across email, portals and CRM",w:"Pulling it together for an exam takes days.",c:["H"],e:"j"}]},
+{l:1,t:"Answer the exam",d:"Respond to SEC document requests.",p:[
+{s:"m",t:"Alts questions are the slow ones",w:"Judgment, with no first-hand CCO account yet.",c:["H"],e:"j"}]}
+],
+g:["No first-hand CCO account yet.","How CCOs at small RIAs treat off-platform deals and held-away assets.","Whether the October 2026 custody proposal changes their approach."]},
+
+{id:"exit",n:"Exit or move it",k:"Liquidity and transfers",
+s:"Getting money out, or moving a holding when a client or advisor moves.",
+a:"A client wants out, an advisor changes firm, or a client dies.",
+b:"Cash back in the account, or the position re-registered where it now belongs.",
+st:[
+{l:0,t:"Ask for liquidity",d:"Redemption request, secondary sale or estate event.",p:[]},
+{l:2,t:"Process redemption or transfer",d:"Evergreen and interval funds redeem quarterly with caps; transfers need sponsor consent.",p:[
+{s:"m",t:"Gates surprise clients",w:"Caps on quarterly redemptions mean money comes back slower than expected.",c:["I"],e:"w"}]},
+{l:1,t:"Advisor moves firm",d:"Breakaway advisor tries to bring client holdings.",p:[
+{s:"m",t:"Wirehouse feeder funds often can't move",w:"Advisors leaving a wirehouse leave its alts shelf behind.",c:["I","K"],e:"j"}]},
+{l:3,t:"Re-register or move custodian",d:"Paper-heavy transfer between custodians.",p:[
+{s:"m",t:"Slow and manual",w:"Each transfer is handled case by case.",c:["I","A"],e:"j"}]}
+],
+g:["How often exits and transfers happen at small RIAs."]},
+
+{id:"angel",n:"Angel deal syndication",k:"Direct deals",
+s:"How an angel group gets members into a startup, and why the members' RIAs never see it.",
+a:"An angel group finds a startup worth backing.",
+b:"A closed SPV, with updates flowing to members and, ideally, to their advisors.",
+st:[
+{l:2,t:"Source and screen",d:"Group lead and screening committee pick deals.",p:[
+{s:"m",t:"Volunteer-run",w:"Operations run on email and spreadsheets.",c:["J"],e:"j"}]},
+{l:2,t:"Volunteer diligence",d:"A member team reviews the company.",p:[
+{s:"m",t:"Uneven depth",w:"Quality depends on who volunteers.",c:["J","F"],e:"j"}]},
+{l:0,t:"Members commit",d:"Each member decides an amount.",p:[]},
+{l:2,t:"Form SPV and verify members",d:"SPV through AngelList, Sydecar, Carta or similar.",p:[
+{s:"m",t:"Verification repeated per deal",w:"Same members, new forms.",c:["E","J"],e:"j"},
+{s:"m",t:"SPV cost per deal is high for small checks",w:"Fees eat into small rounds.",c:["J"],e:"j"}]},
+{l:0,t:"Wire and close",d:"Members wire from personal bank or custodial accounts.",p:[]},
+{l:2,t:"Send updates",d:"Company updates passed to members.",p:[
+{s:"m",t:"Inconsistent reporting",w:"Members get irregular updates in many formats.",c:["J","D"],e:"j"}]},
+{l:1,t:"Member's RIA never sees it",d:"The holding stays outside the advisor's view.",p:[
+{s:"h",t:"Blind spot for the advisor",w:"Not in reporting, billing or the client's overall allocation.",c:["A","D","J"],e:"w"}]}
+],
+g:["No first-hand account from an angel group operator yet.","How many small-RIA clients invest through angel groups."]}
+];
+const F=[
+{t:"Retail access push",w:"August 7, 2025 and September 30, 2026",d:"Executive Order 14330 told DOL and the SEC to open alts to 401(k) plans. The SEC's September 2026 proposals cover interval funds, multi-class closed-end funds and new accredited pathways.",x:"More alts reach smaller investors through wrapped, semi-liquid funds, which puts more volume through subscriptions and reporting.",p:["find","sub","hold"],c:["E","K"],e:[6,5]},
+{t:"Accredited definition may widen",w:"House vote December 11, 2025",d:"The INVEST Act passed the House and sits in Senate Banking. The SEC asked for comment on an exam route and CPA, CFA, CFP and certain FINRA credentials.",x:"A larger eligible pool, and a new kind of eligibility check to verify.",p:["sub","angel","raise"],c:["E"],e:[7,5]},
+{t:"Platforms are consolidating",w:"December 2023 to July 2026",d:"SEI bought Altigo. iCapital bought Parallel Markets and agreed to buy Passthrough. CAIS raised $170M. Altruist launched its own alts marketplace.",x:"On-platform workflows get solved by large players. Off-platform deals become the hard residue, which is where small RIAs are exposed.",p:["find","raise","sub"],c:["B","E","G"],e:[10,8,9,12,11]},
+{t:"Wirehouse versus RIA structure",w:"Judgment",d:"A wirehouse runs sourcing, diligence, subscription, custody and reporting in house with its own feeder funds. An independent RIA assembles the same chain from a platform, a custodian, a reporting tool and email.",x:"RIAs compete for clients who want alts without the wirehouse's machinery, and breakaway advisors lose the wirehouse shelf.",p:["find","exit","vet"],c:["K","F","I"],e:[]},
+{t:"Shift to evergreen funds",w:"Judgment",d:"Semi-liquid evergreen and interval funds remove capital calls and simplify subscriptions.",x:"Money-movement pain shrinks on platform and concentrates in drawdown funds and direct deals.",p:["calls","exit"],c:["C","I"],e:[]},
+{t:"Custody rules in motion",w:"June 12, 2025 and October 1, 2026",d:"The SEC withdrew the 2023 Safeguarding proposal, then proposed custody modernization covering private funds, loans, inadvertent custody and audits. Comments closed December 7, 2026.",x:"Held-away and direct holdings stay a judgment call for CCOs until a final rule lands.",p:["comp","sub"],c:["A","H"],e:[3,4]},
+{t:"AML for RIAs, delayed",w:"Effective January 1, 2028",d:"FinCEN moved its AML rule for investment advisers back two years and plans to revisit its scope.",x:"May shift KYC work toward RIAs, raising the value of reusable investor identity.",p:["sub","comp"],c:["E","H"],e:[2]},
+{t:"506(c) verification eased",w:"March 12, 2025",d:"SEC staff said a $200,000 (individual) or $1M (entity) minimum plus written representations can count as reasonable verification steps.",x:"Easier for sponsors to market openly, which helps emerging managers and angel deals find investors.",p:["raise","angel"],c:["E","G"],e:[0,1]}
+];
+const GAPS=["No first-hand accounts yet from CCOs, angel group operators, custodians or small family offices.","No hour or error counts for subscriptions, statements or capital calls.","Share of alts held away versus custodied at small RIAs.","Incumbent pricing for small firms and emerging managers is not public.","How many off-platform deals a typical small RIA does each year.","Missed-call and wire-fraud incidence for capital calls.","What custodians require to hold an off-platform interest.","How often small RIAs are shut out of the funds most in demand, and checked data on smaller managers' performance.","Pending outcomes: the September 2026 retail proposals, the October 2026 custody proposal, the INVEST Act, and the 2028 AML rule."];
+
+S.push(
+["iCapital release on scale as of January 31, 2026 ($300.6B alternative platform assets, 3,300+ wealth firms, 123,000 financial professionals)","https://www.businesswire.com/news/home/20260430357138/en/"],
+["Canoe Intelligence release, September 4, 2025 (425 clients, $9.5T+ AUM/AUA, 1M+ documents a month)","https://www.businesswire.com/news/home/20250904639528/en"],
+["Juniper Square $130M Series D, June 2025 (40,000+ funds, $1T of LP capital)","https://fintech.global/2025/06/17/private-markets-platform-juniper-square-secures-130m-series-d/"],
+["Addepar, May 7, 2026 ($9T+ on platform, 1,400+ firms)","https://fintech.global/2026/05/07/addepar-unveils-adx-to-unify-investment-data-at-scale/"],
+["AngelList figures as of November 2025 ($200B+ assets, 25k+ funds and syndicates, 72k+ investors)","https://www.angellist.com/llm-info"],
+["Carta investor relations page ($220B+ under administration, 9,000+ funds and SPVs)","https://carta.com/uk/en/c/investor-relations/"],
+["Sydecar $11M Series A, January 14, 2025 ($1.6B under administration)","https://www.businesswire.com/news/home/20250114603992/en"]
+);
+/* b: who it sells to (0 investor,1 RIA,2 GP/admin,3 custodian). t: d dominant, e established, n niche, g not backed. o: off-platform deals y yes, p partly, n no */
+const PL=[
+{id:"icap",s:"iCapital",n:"iCapital",b:1,t:"d",o:"n",e:[14,8,9],why:"$300.6B in alternative platform assets and 3,300+ wealth firms as of January 31, 2026, the largest public figures among the alts platforms. Bought Parallel Markets (identity) and agreed to buy Passthrough (sponsor-side subscriptions).",what:"Alts marketplace and subscription rails for wealth firms, plus document delivery and reporting on funds it lists.",v:["find:1","raise:1","raise:3","sub:1","sub:2","sub:3","sub:4","sub:6","calls:1","hold:1","hold:2","exit:1"]},
+{id:"cais",s:"CAIS",n:"CAIS",b:1,t:"e",o:"n",e:[12],why:"2,500+ advisor firms and a $170M Series D (July 2026). No platform asset figure found, so it sits a tier below iCapital.",what:"Alts marketplace for advisors with research, education and subscription processing.",v:["find:1","raise:1","vet:0","sub:2","sub:3","sub:4"]},
+{id:"sei",s:"Altigo",n:"SEI's Altigo",b:1,t:"g",o:"n",e:[10],why:"SEI bought Altigo in December 2023. No public volume or client figure found, so its tier is a gap.",what:"Alts subscription workflow inside SEI's wealth platform.",v:["raise:1","sub:2","sub:3","sub:4"]},
+{id:"alt",s:"Altruist",n:"Altruist",b:1,t:"n",o:"n",e:[11],why:"Launched its alts marketplace in June 2026 with four managers (Blackstone, J.P. Morgan, KKR, Pantheon). Too new to rate higher for alts.",what:"RIA custodian that now lists a short menu of alts and holds them on its own platform.",v:["find:1","sub:5","sub:7","calls:4","calls:6","hold:3"]},
+{id:"cust",s:"Schwab/Fidelity",n:"Schwab and Fidelity custody",b:1,t:"g",o:"p",e:[],why:"The largest RIA custodians, but their share of alts specifically, and their rules for holding off-platform interests, were not checked. Marked as a gap.",what:"Custody and money movement. Some alts can be held as alternative investment positions, others stay held away.",v:["sub:5","sub:7","calls:4","calls:6","hold:3","comp:1","exit:3"]},
+{id:"arch",s:"Arch",n:"Arch",b:1,t:"e",o:"y",e:[12,13],why:"$539B tracked and 650+ clients (July 2026). Moved into pre-investment diligence in September 2026.",what:"Collects K-1s, statements and capital call notices from portals and parses them for advisors and family offices.",v:["vet:0","calls:1","calls:2","hold:1","hold:2","hold:5"]},
+{id:"canoe",s:"Canoe",n:"Canoe Intelligence",b:1,t:"e",o:"y",e:[15],why:"425 clients with $9.5T+ AUM/AUA and 1M+ documents a month (September 2025). Large, but weighted to institutions and big allocators rather than small RIAs (judgment).",what:"Extracts data from alts documents (notices, statements, K-1s) and feeds it into downstream systems.",v:["calls:1","calls:2","hold:1","hold:2"]},
+{id:"addp",s:"Addepar",n:"Addepar",b:1,t:"d",o:"p",e:[17],why:"$9T+ on platform across 1,400+ firms (May 2026), the largest reporting footprint found. Alts values still have to be fed in.",what:"Performance reporting and aggregation for RIAs and family offices, including private holdings once their data arrives.",v:["find:0","calls:7","hold:2","hold:4"]},
+{id:"msst",s:"Masttro",n:"Masttro",b:0,t:"g",o:"y",e:[],why:"Known family-office reporting tool. No scale figure checked, so its tier is a gap.",what:"Wealth aggregation and reporting aimed at family offices.",v:["hold:2","hold:4"]},
+{id:"jsq",s:"Juniper Square",n:"Juniper Square",b:2,t:"d",o:"y",e:[16],why:"40,000+ funds and $1T of LP capital, plus a $130M Series D (June 2025). The largest GP-side investor platform found.",what:"Investor portal, subscriptions, capital calls, distributions and fund admin for GPs.",v:["raise:0","raise:3","raise:4","sub:2","sub:4","calls:0","calls:5","hold:0"]},
+{id:"pass",s:"Passthrough",n:"Passthrough",b:2,t:"g",o:"y",e:[9],why:"iCapital agreed to buy it in February 2026. No standalone volume figure found.",what:"Sponsor-side subscription documents and investor onboarding.",v:["raise:3","sub:2","sub:4"]},
+{id:"par",s:"Parallel",n:"Parallel Markets (iCapital)",b:2,t:"g",o:"y",e:[8],why:"Bought by iCapital in January 2025. No standalone volume figure found.",what:"Reusable investor identity, KYC and accreditation checks.",v:["sub:1","angel:3"]},
+{id:"angl",s:"AngelList",n:"AngelList",b:2,t:"d",o:"y",e:[18],why:"$200B+ on platform, 25k+ funds and syndicates, 72k+ investors (November 2025), the largest figures in SPV and syndicate tooling found.",what:"SPVs, syndicates and venture fund admin for deal leads and emerging managers.",v:["raise:3","angel:2","angel:3","angel:4","angel:5"]},
+{id:"crta",s:"Carta",n:"Carta",b:2,t:"e",o:"y",e:[19],why:"$220B+ under administration and 9,000+ funds and SPVs on its fund admin side.",what:"Fund and SPV administration, capital calls and LP reporting for venture and PE managers.",v:["calls:0","calls:5","hold:0","angel:3","angel:4","angel:5"]},
+{id:"sydc",s:"Sydecar",n:"Sydecar",b:2,t:"n",o:"y",e:[20],why:"$1.6B under administration and an $11M Series A (January 2025). Real but small.",what:"Standardized SPV formation and deal execution.",v:["angel:3","angel:4"]},
+{id:"plac",s:"Placement agents",n:"Placement agents and third-party marketers",b:2,t:"g",o:"y",e:[],why:"A fragmented field of registered broker-dealers. No market share data found.",what:"Introduce funds to RIAs and allocators for a fee on capital raised.",v:["raise:1","raise:2"]},
+{id:"cons",s:"Consultants",n:"Consultants and OCIO firms",b:1,t:"g",o:"y",e:[],why:"Fragmented, with no share data for the small-RIA segment.",what:"Outsourced manager research and diligence.",v:["find:3","vet:0","vet:2"]},
+{id:"comp",s:"Compliance tools",n:"General RIA compliance software",b:1,t:"g",o:"p",e:[],why:"Widely used across RIAs, but no product seen that is built for alts evidence. Share not checked.",what:"Marketing review, books and records, exam prep. Alts handled as ordinary records.",v:["comp:0","comp:3","comp:4"]},
+{id:"angw",s:"Angel tools",n:"Angel-group software and the Angel Capital Association",b:0,t:"g",o:"y",e:[],why:"Several small vendors and a trade association. No share data found.",what:"Deal flow intake, member voting and diligence coordination for angel groups.",v:["angel:0","angel:1"]},
+{id:"secs",s:"Secondaries",n:"Secondary buyers and transfer agents",b:0,t:"g",o:"p",e:[],why:"The institutional secondary market is large, but how much of it reaches small RIA clients wasn't checked.",what:"Buy LP interests or process transfers when an investor needs out.",v:["exit:0","exit:1"]}
+];
+const TN={d:"Dominant",e:"Established",n:"Niche",g:"Tier not backed (gap)"};
+const BN=["investors and family offices","RIAs","GPs and administrators","custodians"];
+const ON={y:"Works on off-platform deals",p:"Partly works on off-platform deals",n:"On-platform funds only"};
+const TR={d:0,e:1,n:2,g:3};
+const playersAt=(pi,si,off)=>PL.filter(p=>p.v.includes(P[pi].id+":"+si)&&(!off||p.o!=="n")).sort((a,b)=>TR[a.t]-TR[b.t]);
+/* Gatekeepers: fifth party, shown as an overlay. They don't own steps in the grid; they sit inside steps another party owns. */
+const GK={n:"Gatekeepers",d:"Consultants, OCIOs, research firms, placement agents, capital introduction",
+t:{
+"find:1":["Shape the deal flow","Research desks and capital-introduction teams decide which managers get put in front of the RIA at all. Smaller managers rarely make the list.","RIA"],
+"find:3":["Screen on the RIA's behalf","Consultants and OCIO firms run manager screens and rank candidates, so their coverage list caps what the RIA compares.","RIA"],
+"find:6":["Present the shortlist","Where a consultant is retained, the shortlist and recommendation often come from them.","RIA"],
+"raise:1":["Introduce the fund to RIAs","Placement agents and capital introduction open doors to RIAs for a fee, usually a share of capital raised.","Sponsor"],
+"raise:2":["Sit in the first look","An RIA that relies on a research firm's rating may not take a meeting with an unrated manager.","RIA"],
+"vet:0":["Run investment diligence","Outsourced research and consultants write the investment memo the RIA leans on.","RIA"],
+"vet:2":["Run operational diligence","Operational due diligence is often bought from a specialist rather than done in house.","RIA"],
+"vet:4":["Monitor approved managers","Ongoing monitoring and watch lists are part of a consultant or OCIO retainer.","RIA"],
+"sub:2":["Handle paperwork for a fee","Some outsourced providers fill and chase subscription documents for advisors. How common this is for small RIAs is a gap.","RIA"]
+}};
+const PROF=[
+{role:"Puts up the money and carries the illiquidity. Ranges from accredited clients of an RIA to small family offices and angel group members.",
+goals:["Returns and diversification that public markets don't give","Access to deals their peers are getting"],
+obj:["Get into good deals at sensible minimums","Know what they own and what's still committed","Have taxes filed on time"],
+jobs:["Decide how much to lock up","Prove eligibility and sign documents","Fund capital calls on time","Hand K-1s to the CPA","Ask for liquidity when life changes"],
+win:["Net return against a public alternative","No missed or late capital calls","K-1s in time to file without an extension","One view of everything they hold"],
+tension:"Wants private-market returns but not the paperwork, lockups and late K-1s that come with them.",
+gaps:["No first-hand end-investor account yet","How often clients bring their own deals to the RIA"]},
+{role:"Chooses, places and oversees alts for clients, and answers to the SEC for that advice. This map focuses on smaller firms with small ops teams.",
+goals:["Hold and win high-net-worth clients against wirehouses","Grow fee-based assets"],
+obj:["Offer a credible alts menu without an alts team","Keep every holding inside reporting and billing","Stay clean on exams"],
+jobs:["Set the allocation and thesis","Select managers","Subscribe many clients at once","Track calls, distributions and values","Report and bill","Keep compliance evidence"],
+win:["Client retention and assets under management","Staff hours per alts deal","Rate of documents sent back as not in good order","Exam findings","Share of alts held away from the books"],
+tension:"Clients want alts, but each one adds manual work and compliance risk for a small team.",
+gaps:["No first-hand CCO account yet","No hour or error counts for alts operations"]},
+{role:"Creates the investment and runs its administration. Includes GPs, fund administrators, platforms acting for a fund, and angel deal leads.",
+goals:["Raise capital, more of it from the wealth channel","Build a track record that earns the next fund"],
+obj:["Get onto shelves and in front of RIAs","Cut subscription friction","Keep the cost of serving each investor low"],
+jobs:["Package the fund","Find RIAs","Answer diligence","Process subscriptions","Issue calls, distributions, statements and K-1s"],
+win:["Capital raised and time to close","Cost to serve per investor","Rate of subscriptions not in good order","Re-ups from existing investors"],
+tension:"Wealth-channel money comes in many small checks, and each one costs nearly as much to serve as a large institution.",
+gaps:["Little first-hand input from emerging managers so far","Administrator cost per investor is not public"]},
+{role:"Holds client assets and moves money for the RIA. Schwab, Fidelity and Altruist for smaller RIAs.",
+goals:["Keep and grow RIA assets in custody","Earn on cash, lending and money movement"],
+obj:["Hold more alts on platform without taking on valuation or liability risk","Keep advisors from moving books elsewhere"],
+jobs:["Wire subscriptions and capital calls","Book alt positions, or decline to","Receive distributions","Re-register assets when advisors move"],
+win:["Assets in custody","RIA retention","Money movement errors","Share of alts held as positions rather than off book"],
+tension:"Holding alts keeps the advisor's whole book on platform, but brings manual valuation, documents and liability.",
+gaps:["Custodian rules for off-platform interests not checked","No first-hand custodian account yet"]},
+{role:"Screen, diligence and introduce managers and deals to allocators. In practice they decide which smaller managers ever reach a small RIA.",
+goals:["Earn fees, either retainers from allocators or placement fees from managers","Build a name for good picks"],
+obj:["Find managers that clear their bar","Place capital efficiently with clients who pay"],
+jobs:["Source and screen managers","Run investment and operational diligence","Write research and ratings","Introduce managers to RIAs","Monitor approved managers","Sometimes handle subscription paperwork for a fee"],
+win:["Fees and assets advised","Performance of recommended managers","Client retention"],
+tension:"Who pays shapes the picks, and small RIAs and small managers are each too small to be worth much of a gatekeeper's time. That second point is judgment.",
+gaps:["No first-hand gatekeeper account yet","Fees charged to small RIAs not checked","Share of small-manager raises that go through placement agents is unknown"]}
+];
+/* matching step, inserted into "Find a deal worth doing" before the shortlist */
+P[0].st.splice(5,0,{l:1,t:"Match investor to deal",d:"Right investor, right deal: the advisor checks each client's eligibility, ticket size, liquidity needs and tax position against the deal's structure, minimum and terms.",p:[
+{s:"h",t:"Eligibility gets checked late",w:"Whether a client is accredited or a qualified purchaser is often confirmed at subscription, after the client has seen the deal. A miss means walking it back.",c:["E","K"],e:"j"},
+{s:"m",t:"Ticket size and minimum rarely line up off platform",w:"Platform feeders split a large minimum across many clients. Off platform, one client's ticket is usually too small, and pooling needs its own vehicle.",c:["K","B"],e:"j"},
+{s:"m",t:"Liquidity fit is judged without the full picture",w:"Lockups, gates and future calls have to sit against what the client already has committed elsewhere, which is rarely in one view.",c:["D","C","I"],e:"j"},
+{s:"m",t:"Tax fit surfaces late",w:"K-1 timing, state filings and unrelated business income for IRA money depend on the structure, and often come up only when the CPA sees the first K-1.",c:["D","H"],e:"w"}],
+match:{
+inv:[["Eligibility","Accredited, qualified purchaser or qualified client, verified for 506(c) deals"],["Ticket size","What one client can put in without breaking concentration limits"],["Liquidity needs","Cash needed in the next few years, and what is already committed elsewhere"],["Tax","Taxable account, IRA or trust, and tolerance for K-1s and state filings"]],
+deal:[["Structure","Drawdown, evergreen, direct or tokenised, and the investor tier it needs"],["Minimum","Direct share-class or feeder minimum"],["Terms","Lockup, redemption gates, call schedule, fees and promised reporting"]],
+meet:[
+["Eligibility","Structure","Qualified-purchaser funds shut out accredited-only clients, and the miss is often found at subscription.",["E","K"]],
+["Ticket size","Minimum","Off platform, minimums outsize one client's ticket. Feeders fix this only for funds a platform lists.",["K","B"]],
+["Liquidity needs","Terms","No single view of a client's unfunded commitments and lockups to check a new deal against.",["D","C","I"]],
+["Tax","Structure","K-1 versus 1099 and IRA tax exposure are known per structure but rarely checked before the client commits.",["D","H"]]],
+gaps:["No tool found that matches clients to deals across platform and off-platform deals. Platforms collect eligibility at subscription; whether any tool checks ticket, liquidity and tax fit up front is unknown.","How often a deal is walked back because a client turns out ineligible or the ticket doesn't fit."]}});
+P[0].g.push("No tool found that matches clients to deals on eligibility, ticket size, liquidity and tax before they commit.");
+
+/* structure lens: skip = steps that don't apply (proc:* = whole process), up/dn = heavier or lighter than the base map. All judgment unless src names a source. */
+const STR=[
+{id:"dd",n:"Drawdown",sh:"PE, VC, credit",a:"Private equity, venture capital, private credit and infrastructure funds",d:"Commit up front, money is called over several years, distributions come back as assets are sold.",
+skip:["angel:*"],
+up:{"find:0":"Unfunded commitments have to be budgeted years ahead.","find:4":"Direct share-class minimums are often too large for one client.","sub:2":"Long subscription booklets, filled per client.","calls:1":"Calls arrive over years, each one a notice to route.","calls:2":"Cash has to be held or raised for every call.","calls:3":"Every call is a wire to verify, so fraud exposure repeats.","hold:0":"K-1s often arrive late and push clients' tax filings.","hold:2":"Quarterly values arrive weeks or months after quarter end.","exit:1":"No redemption. A sale needs a secondary buyer and the manager's consent."},
+dn:{},src:{},note:"Heaviest on money movement and reporting over a long fund life."},
+{id:"ev",n:"Evergreen",sh:"Credit, real estate, infra",a:"Private credit, real estate, infrastructure, interval and tender-offer funds, non-traded REITs and BDCs",d:"Fully funded at subscription, priced monthly or quarterly, with limited redemption windows.",
+skip:["calls:0","calls:1","calls:2","calls:3","calls:4","angel:*"],
+up:{"vet:2":"Fee layers, valuation policy and liquidity management all need checking.","exit:1":"Redemptions are capped per window and can be gated or prorated when many investors ask at once."},
+dn:{"find:4":"Lower minimums, built for wealth channels.","sub:2":"Shorter documents, often submitted through a platform.","sub:7":"Registered versions often carry a ticker the custodian can hold.","hold:0":"Registered versions issue 1099s instead of K-1s.","hold:2":"Values come monthly or quarterly, often as a data feed.","exit:0":"Regular redemption windows exist."},
+src:{},note:"No capital calls and lighter paperwork. The liquidity risk moves to the redemption window."},
+{id:"dir",n:"Direct or angel",sh:"Startups, SPVs, co-invest",a:"Startup equity, SPVs, co-investments and single real estate deals",d:"One company or asset, usually through an SPV, funded once.",
+skip:["raise:*","calls:*"],
+up:{"find:2":"Most direct deals come from the client, outside the RIA's process.","vet:0":"One company to judge, with less track record than a fund.","sub:1":"Verification is repeated for each deal.","comp:2":"Held away by default, so custody status needs a call per holding.","hold:2":"No regular statements, only company updates.","exit:0":"No liquidity until the company exits.","angel:6":"The advisor usually never sees it."},
+dn:{"sub:2":"SPV documents are short and usually signed online."},
+src:{},note:"Less paperwork per deal, but most of the work happens outside the RIA's view."},
+{id:"tok",n:"Tokenised",sh:"Tokenised funds, crypto",a:"Tokenised fund shares, tokenised treasuries and credit, and crypto assets",d:"Fund interests or assets recorded on a blockchain, held in a wallet or by a custodian that supports them.",
+skip:["calls:0","calls:1","calls:2","calls:3","calls:4","angel:*"],
+up:{"sub:5":"Funding may need a wallet or a custodian that supports the token.","sub:7":"Many custodians can't hold the token, so it often sits held away.","hold:3":"There may be no custodial record. The ledger is the record.","comp:1":"Custodial agreements for digital assets are still being written.","comp:2":"Whether a token counts as custodied is unsettled. The SEC proposed custody changes covering crypto assets on October 1, 2026.","exit:3":"Moving a token between custodians or wallets has its own steps and approved-wallet lists."},
+dn:{"hold:2":"Holdings sit on a ledger, which could make capture easier if reporting tools read it."},
+src:{"comp:2":4},note:"Custody gets its own treatment: the custody and compliance steps carry most of the change.",
+gap:"No first-hand evidence yet that small RIAs or their clients hold tokenised assets. These marks are judgment, apart from the October 2026 custody proposal."}
+];
+/* channel lens: how sourcing and access steps read for each channel. All judgment. */
+const CH=[
+{id:"wh",n:"Wirehouse",d:"Large brokerage firms with in-house alts teams, their own feeder funds and their own shelf.",
+t:{"find:1":"Deal flow comes from the firm's own alts team and shelf, often through its own feeder funds.","find:3":"A central research team screens managers before advisors see them.","find:4":"Feeders pool many clients, so the firm can meet large minimums and press for allocations.","find:5":"Eligibility and suitability checks are built into the firm's own systems.","raise:1":"Sponsors pitch the home-office platform team, not individual advisors.","vet:0":"Done centrally. Advisors inherit the approved list."},
+claim:"Wirehouses are often said to get the best deals early. That is a claim. It's plausible from their scale, but this map has no evidence that their deals perform better."},
+{id:"ria",n:"Independent RIA",d:"Assembles access from a platform, a custodian menu and direct sponsor relationships.",
+t:{"find:1":"Relies on platform shelves and the custodian's menu, plus whatever sponsors pitch directly.","find:3":"Often no dedicated alts analyst, so it leans on platform research or a consultant.","find:4":"Smaller allocations, and oversubscribed funds may cut it back.","find:5":"Matching is manual, client by client, usually in spreadsheets and email.","raise:1":"Thousands of firms to reach one by one, which is why sponsors go through platforms and gatekeepers.","vet:0":"Uses platform diligence or a consultant's work, with uneven depth."}},
+{id:"fo",n:"Family office",d:"One family's capital with its own staff, investing directly and through funds.",
+t:{"find:1":"Peer networks, co-investment offers and direct sponsor relationships.","find:2":"Brings its own direct deals and co-investments more often.","find:3":"Depends on staff. Smaller offices may rely on an OCIO or consultant.","find:4":"Larger tickets than one RIA client, but not always enough for the funds most in demand.","find:5":"Fewer people to match, but liquidity and tax planning cut across many family entities.","vet:0":"Ranges from an in-house team to nobody."}},
+{id:"ag",n:"Angel group",d:"Members invest together in startups, usually through an SPV.",
+t:{"find:1":"Founders apply or come through members' networks.","find:3":"Volunteer screening committees.","find:4":"Early-round access is the group's strength. Each member's ticket is small.","find:5":"Eligibility is checked per member, per deal. Liquidity and tax fit are left to each member.","angel:0":"The group lead runs sourcing.","angel:6":"The member's RIA rarely hears about the deal."}}
+];
+const LENSGAP="How each channel reads is judgment from how the plumbing works. There are no first-hand accounts yet from wirehouses, family offices or angel group operators.";
+const inList=(xs,k)=>xs.includes(k)||xs.includes(k.split(":")[0]+":*");
+const strAt=(s,k)=>!s?null:inList(s.skip,k)?{x:"na"}:s.up[k]?{x:"up",t:s.up[k]}:s.dn[k]?{x:"dn",t:s.dn[k]}:{x:"same"};
+
+const SHORT={A:"Held-away custody",B:"Off-platform subscriptions",C:"Capital calls",D:"Holdings capture",E:"Identity and eligibility",F:"Diligence capacity",G:"Emerging manager access",H:"Compliance evidence",I:"Liquidity and transfers",J:"Angel deal ops",K:"Deal access and selection"};
+const CHIPN={A:"Held-away custody",B:"Off-platform subs",C:"Capital calls",D:"Holdings capture",E:"Eligibility",F:"Diligence capacity",G:"Emerging managers",H:"Compliance evidence",I:"Liquidity",J:"Angel deal ops",K:"Deal access"};
+const FSHORT=["Retail access push","Accredited definition","Platform consolidation","Wirehouse vs RIA","Evergreen shift","Custody rules","AML 2028","506(c) eased"];
+const W={
+find:"Platform research at iCapital and CAIS, custodian alts menus (Altruist since June 2026), consultants, institutional data vendors and peer networks.",
+raise:"Platforms (iCapital, CAIS, SEI's Altigo), plus placement agents and third-party marketers that are registered broker-dealers.",
+vet:"Platform research teams, consultants and OCIO firms, ILPA questionnaires, and Arch's pre-investment diligence (since September 2026).",
+sub:"On platform: iCapital, CAIS, SEI's Altigo. Sponsor side: Juniper Square, Passthrough (joining iCapital). SPVs: Carta, Sydecar, AngelList. Identity: iCapital's Parallel Markets.",
+calls:"Arch and Canoe parse notices, platforms fund the funds they list, custodians run the wires, family-office software tracks commitments.",
+hold:"Canoe, Arch, Addepar, Masttro and platform reporting.",
+comp:"General RIA compliance software and outsourced compliance consultants. Nothing seen that is built for alts evidence.",
+exit:"Transfer agents, platform transfer processes and the institutional secondary market.",
+angel:"AngelList, Sydecar, Carta, angel-group management software and the Angel Capital Association."};
+const SEVN={h:"High",m:"Med"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=s=>document.querySelector(s);
+const pcol=l=>`var(--p${l})`;
+const catsOf=st=>{const s=new Set();st.p.forEach(p=>p.c.forEach(c=>s.add(c)));return s};
+const sevOf=st=>st.p.some(p=>p.s==="h")?"h":st.p.length?"m":"n";
+const isHO=(pr,si)=>si>0&&pr.st[si-1].l!==pr.st[si].l;
+const hoCount=pr=>pr.st.reduce((n,s,i)=>n+(isHO(pr,i)?1:0),0);
+const evid=e=>e==="j"?"Judgment, no direct evidence yet":e==="w"?"How the plumbing works":`Source: <a href="${esc(S[e][1])}" target="_blank" rel="noopener">${esc(S[e][0])}</a>`;
+let hl=null, sel=null, view="start", showPl=false, offOnly=false, lensS=null, lensC=null, colorBy="pain";
+/* pain weight: each pain point counts 3 if high and 1 if medium. Judgment about severity, not a measured frequency. */
+const ptW=x=>x.s==="h"?3:1;
+const wOf=st=>st.p.reduce((a,x)=>a+ptW(x),0);
+const wTier=w=>w>=4?3:w>=2?2:w>0?1:0;const WTN=["None logged","Light","Moderate","Heavy"];
+const nSrc=st=>st.p.filter(x=>typeof x.e==="number").length;
+const evOf=st=>!st.p.length?"n":nSrc(st)?"s":"j";
+const PTYPES=["Placement agents","Consultants","Compliance tools","Angel tools","Secondaries"];
+const isType=p=>PTYPES.includes(p.s);
+
+function litTest(pi,si){
+  if(!hl)return false;const pr=P[pi],st=pr.st[si];
+  if(hl.k==="c")return catsOf(st).has(hl.v);
+  if(hl.k==="f"){const f=F[hl.v];if(!f.p.includes(pr.id))return false;const cs=catsOf(st);return f.c.some(c=>cs.has(c))}
+  if(hl.k==="p")return hl.v===4?!!GK.t[pr.id+":"+si]:st.l===hl.v;
+  if(hl.k==="y")return PL[hl.v].v.includes(pr.id+":"+si);
+  return false;
+}
+function edgeTest(pi,si){
+  if(!hl||hl.k!=="p"||hl.v===4)return false;const s=P[pi].st;if(s[si].l===hl.v)return false;
+  return (si>0&&s[si-1].l===hl.v)||(si<s.length-1&&s[si+1].l===hl.v);
+}
+
+
+const TIERN={d:"Dominant",e:"Established",n:"Niche",g:"Not backed"};
+function fo(attr,label,sub,about,cls,nm){return `<div class="fo"><button class="fopt${cls?" "+cls:""}" ${attr} aria-pressed="false"><span class="fl">${label}</span>${sub?`<small>${sub}</small>`:""}</button>${about?`<button class="fab" data-about="${about}" aria-label="About ${esc(nm||"")}" title="About ${esc(nm||"")}">&#9432;</button>`:""}</div>`}
+function ddHTML(g,n,body,o={}){return `<div class="dd${o.lz?" lz":""}" data-g="${g}"><button class="ddb" data-dd="${g}" aria-haspopup="true" aria-expanded="false" aria-controls="ddm-${g}">${n}<span class="v"></span><span class="cv" aria-hidden="true">&#9662;</span></button><button class="ddx" data-unset="${g}" aria-label="Clear the ${n} filter">&times;</button><div class="ddm${o.wide?" wide":""}" id="ddm-${g}" role="group" aria-label="${n}" hidden><div class="mh"><b>${n}</b>${o.nocl?"":`<button class="clr" data-unset="${g}">Clear</button>`}</div>${o.note?`<p class="note">${o.note}</p>`:""}${body}</div></div>`}
+function barHTML(){
+  const one="Lights the map. Category, force, party and player light one at a time, so picking one replaces the other.";
+  const cats=Object.keys(C).map(k=>fo(`data-cat="${k}"`,`<b>${k}</b> ${esc(SHORT[k])}`,"",`c:${k}`,"",C[k].n)).join("");
+  const forces=F.map((f,i)=>fo(`data-force="${i}"`,esc(FSHORT[i]),esc(f.w),`f:${i}`,"",FSHORT[i])).join("");
+  const parties=L.map((l,i)=>fo(`data-party="${i}"`,`<i class="sq" style="background:${pcol(i)}"></i>${esc(l[0])}`,esc(l[1]),`p:${i}`,"",l[0])).join("")
+    +fo(`data-party="4"`,`<i class="sq" style="background:var(--p4);transform:rotate(45deg);width:9px;height:9px"></i>${GK.n}`,"Overlay: consultants, OCIOs, placement agents",`p:4`,"",GK.n);
+  const str=STR.map((s,i)=>fo(`data-str="${i}"`,esc(s.n),esc(s.sh),`s:${i}`,"lz",s.n)).join("");
+  const chan=CH.map((c,i)=>fo(`data-chan="${i}"`,esc(c.n),"",`h:${i}`,"lz",c.n)).join("");
+  const pls=PL.map((p,i)=>fo(`data-player="${i}"`,`<span class="pc ${p.t}" style="--b:var(--p${p.b})">${esc(p.s)}</span>`,isType(p)?"Provider type":"",`y:${i}`,"",p.s)).join("");
+  return `<span class="flab">Filter</span>`
+   +ddHTML("cat","Category",cats,{note:one})
+   +ddHTML("force","Market force",forces,{note:one})
+   +ddHTML("party","Party",parties,{note:one+" Dashed tiles show where the party hands off."})
+   +ddHTML("str","Structure",str,{lz:1,note:"A lens. Fades steps that don't apply to the structure and marks heavier or lighter ones. Stacks with other filters."})
+   +ddHTML("chan","Channel",chan,{lz:1,note:"A lens. Outlines the sourcing and access steps this channel runs differently. Stacks with other filters."})
+   +ddHTML("pl","Players",`<button class="sw" data-pl="1" aria-pressed="false">Show players on steps<span class="tk" aria-hidden="true"></span></button><button class="sw" data-off="1" aria-pressed="false">Off-platform deals only<span class="tk" aria-hidden="true"></span></button><h4>Light one player's steps</h4><p class="note">${PL.length-PTYPES.length} named providers and ${PTYPES.length} provider types, like Consultants, that stand for many firms.</p><div class="f2">${pls}</div><p class="note" style="margin-top:8px">Size is market presence from public figures. Color is who they sell to. The Key has both.</p>`,{wide:1})
++`<span class="fsep" aria-hidden="true"></span>`+ddHTML("cb","Color",`<p class="note">How tiles on the process map are shaded.</p>
+<div class="fo"><button class="fopt" data-cb="pain" aria-pressed="true"><span class="fl">Pain level</span><small>Red if any pain point is high, blue if medium, dashed if none logged.</small></button></div>
+<div class="fo"><button class="fopt" data-cb="weight" aria-pressed="false"><span class="fl">Pain weight</span><small>How many pain points a step carries and how severe they are. Heavy, moderate, light or none.</small></button></div>
+<div class="fo"><button class="fopt" data-cb="evidence" aria-pressed="false"><span class="fl">Evidence</span><small>Green if a pain point has a dated public source, hatched grey if it rests on judgment alone.</small></button></div>
+<p class="note">Weight counts 3 for a high pain point and 1 for a medium one. It reflects my judgment of severity. How often each problem happens hasn't been measured.</p>`,{nocl:1})
+   +`<span class="fstat" id="fstat"></span><button class="reset" id="resetb" data-reset="1">Reset view</button>`;
+}
+function ovHTML(){
+  const nSteps=P.reduce((a,p)=>a+p.st.length,0),nPain=P.reduce((a,p)=>a+p.st.reduce((b,s)=>b+s.p.length,0),0),nGap=GAPS.length+P.reduce((a,p)=>a+p.g.length,0);
+  const all=P.flatMap((pr,pi)=>pr.st.map((st,si)=>({pr,pi,st,si})));
+  const nHO=all.filter(x=>isHO(x.pr,x.si)).length,nHi=all.filter(x=>sevOf(x.st)==="h").length;
+  const off=all.filter(x=>!playersAt(x.pi,x.si,true).length),offHi=off.filter(x=>sevOf(x.st)==="h");
+  const pc=(i,nm,ds,n,col,dia)=>`<div class="pcard"><span class="nm"><i style="background:${col}${dia?";transform:rotate(45deg);width:9px;height:9px":""}"></i>${esc(nm)}</span><span class="ds">${esc(ds)}. ${n}</span><span class="ac"><button class="mini" data-about="p:${i}">Profile</button><button class="mini" data-party="${i}">Show on map</button></span></div>`;
+  const src=i=>`<a href="${esc(S[i][1])}" target="_blank" rel="noopener">${esc(S[i][0])}</a>`;
+  const ex=offHi.slice(0,2).map(x=>`<button class="lkt" data-tile="${x.pi}-${x.si}">${esc(x.st.t.toLowerCase())}</button>`).join(" and ");
+  return `<div class="story">
+<p class="pf"><b>What this shows:</b> how I map a market's workflows, parties and providers from public sources, and mark what is sourced, what is my judgment and what is still open.</p>
+<p class="kick">Start here</p>
+<h2 class="sh">More advisors want private investments for their clients. Getting the money in, and keeping track of it for years after, still runs on PDFs, email and rekeying.</h2>
+<p class="sp">Alternative investments, or alts, include private equity, private credit, real estate funds and startup deals. The work behind each one is split across the investor, the advisor's firm (an RIA), the fund's sponsor and the custodian that holds the assets. This page maps that work step by step, from finding a deal to reporting on it years later. Below is where the work stands today, what the happy path looks like, and where the biggest gap is.</p>
+<div class="ovcta"><button class="pri" data-full="1">Explore the map</button><button data-built="1" aria-haspopup="dialog">How I built this</button></div>
+<h3 class="ph">Or start from your seat</h3>
+<div class="pcs" id="pcs">${Object.entries(PER).map(([k,p])=>`<button class="pc" data-per="${k}"><span class="pn">${esc(p.n)}</span><span class="pd">${esc(p.d)}</span><span class="pv">Opens the map with ${esc(p.v)}</span></button>`).join("")}</div>
+<p class="note">Each view sets the map's highlights for that role. You can switch views or see everything at any time.</p>
+<div class="scards">
+<div class="scard"><h3>Where the work is today</h3>
+<span class="big">${nHO} of ${nSteps}</span>
+<p>steps on this map start with a hand-off, where work passes from one party to another: investor, RIA, sponsor or custodian. ${nHi} steps carry at least one high-pain point.</p>
+<p class="note">The big platforms are large. iCapital reported $300.6B of alternative platform assets across 3,300+ wealth firms as of January 31, 2026. (${src(14)})</p></div>
+<div class="scard"><h3>What the happy path looks like</h3>
+<ol class="flow"><li><b>1</b><span>The advisor picks a fund and confirms the client qualifies.</span></li><li><b>2</b><span>The subscription documents fill from data the RIA already holds, and the client e-signs once.</span></li><li><b>3</b><span>The sponsor accepts, the custodian wires the money and books the position.</span></li><li><b>4</b><span>Capital calls and distributions arrive as data, get checked, and move cash on time.</span></li><li><b>5</b><span>Values and tax documents flow into reporting, billing and the client's CPA.</span></li></ol>
+<p>Parts of this already run for funds listed on the big platforms, such as iCapital, CAIS and SEI's Altigo. <span class="lab jd">Judgment</span></p></div>
+<div class="scard gapc"><h3>The biggest gap <span class="lab jd">Judgment</span></h3>
+<p>Off the platforms, <b>${off.length} of ${nSteps}</b> steps have no provider on this map, and ${offHi.length} of them carry a high-pain point, including ${ex}.</p>
+<p>The platforms serve the funds they list. When an advisor buys a fund that isn't listed, or a client joins an angel deal, the paperwork, the cash and the records fall back to email and spreadsheets.</p>
+<button class="mini" data-offmap="1">See where coverage stops</button></div>
+</div>
+<div class="ovg">
+<div>
+<h3>Who's involved</h3><div class="pcards">${L.map((l,i)=>pc(i,l[0],l[1],`Runs ${P.reduce((a,p)=>a+p.st.filter(s=>s.l===i).length,0)} steps.`,pcol(i))).join("")}${pc(4,GK.n,"Consultants, OCIOs and placement agents who decide which funds get through",`Weighs in on ${Object.keys(GK.t).length} steps.`,"var(--p4)",1)}</div>
+<h3>Different deals, different buyers</h3><p>A fund that calls capital over years works differently from one you can buy into monthly, and a wirehouse finds deals differently from an angel group. The Structure and Channel filters show how the map changes for each.</p>
+</div><div>
+<h3>What's on the map</h3><div class="stats"><div><b>${P.length}</b>processes</div><div><b>${nSteps}</b>steps</div><div><b>${nPain}</b>pain points</div><div><b>${Object.keys(C).length}</b>problem areas</div><div><b>${PL.length-PTYPES.length}</b>named providers, plus ${PTYPES.length} provider types</div><div><b>${nGap}</b>open questions</div></div>
+<h3>What's changing the market</h3><p class="note">Rule changes and industry shifts that make these problems bigger or easier to solve. Click one for detail.</p><div>${F.map((f,i)=>`<button class="mini" data-about="f:${i}">${esc(FSHORT[i])}</button>`).join("")}</div>
+<h3>How solid is this</h3><p>${(()=>{const a=all.flatMap(x=>x.st.p),s=a.filter(x=>typeof x.e==="number").length;return `${s} of ${a.length} pain points rest on a dated public source. The other ${a.length-s} are my judgment, which means reasoning without direct evidence yet. Open questions are left open, with no guesses. Switch Color to Evidence to see which is which on the map.`})()}</p><div><button class="mini" data-view="gaps">Open questions</button><button class="mini" data-view="sources">Sources</button></div>
+</div></div>
+${FOOT}
+</div>`;
+}
+const FOOT=`<footer class="foot">Built by <a class="fli" href="https://linkedin.com/in/bilaal" target="_blank" rel="noopener">Bilaal Ahmed</a> from public information with AI assistance, December 2026.</footer>`;
+/* role views: each sets highlights on the process map */
+const PER={
+ria:{n:"Advisor or RIA operations",d:"Which steps land on the RIA, and where work passes to sponsors and custodians.",v:"the RIA's steps lit and its hand-offs dashed",rec:["cov"],go:()=>{hl={k:"p",v:1}}},
+gp:{n:"Fund manager or sponsor",d:"How a sponsor raises from RIAs, and the steps it runs once clients are in.",v:"the sponsor's steps lit and its hand-offs dashed",rec:[],go:()=>{hl={k:"p",v:2}}},
+prod:{n:"Product and engineering",d:"Who serves each step today, and where coverage stops off the big platforms.",v:"providers named on each step, off-platform only",rec:["cov"],go:()=>{showPl=true;offOnly=true}}};
+let per=null;
+function clearPer(){per=null;$("#pbn").hidden=true;document.querySelectorAll("[role=tab]").forEach(t=>{t.classList.remove("rec");t.removeAttribute("title")});sizeTop()}
+function usePer(k){const p=PER[k];sel=null;colorBy="pain";hl=null;lensS=null;lensC=null;showPl=false;offOnly=false;p.go();per=k;
+  $("#pbt").innerHTML=`Viewing as <b>${esc(p.n)}</b>: ${esc(p.v)}.${p.rec.length?" Suggested tabs are marked with a dot.":""}`;$("#pbn").hidden=false;
+  document.querySelectorAll("[role=tab]").forEach(t=>{const on=p.rec.includes(t.dataset.tab);t.classList.toggle("rec",on);on?t.setAttribute("title","Suggested for this view"):t.removeAttribute("title")});
+  setView("map");renderGrid();update()}
+function build(){
+  $("#bar2").innerHTML=barHTML();
+  $("#ov").innerHTML=ovHTML();
+  $("#cov").innerHTML=covHTML();
+  renderGrid();
+}
+function gridHTML(pm){
+  const B=b=>`--b:var(--p${b})`;let g="";
+  P.forEach((pr,pi)=>{
+    g+=`<button class="plab" data-proc="${pi}" aria-pressed="false" style="grid-row:${pi+1};grid-column:1"><span class="pn">${esc(pr.n)}</span><span class="pk">${esc(pr.k)} &middot; ${pr.st.length} steps, ${hoCount(pr)} hand-offs</span></button>`;
+    pr.st.forEach((st,si)=>{
+      const sv=sevOf(st),ho=isHO(pr,si),key=pr.id+":"+si,sa=strAt(lensS!==null?STR[lensS]:null,key),ct=lensC!==null?CH[lensC].t[key]:null;let extra="",lc="";
+      if(sa&&sa.x==="na")lc+=" na";if(ct)lc+=" chm";
+      const badge=sa&&(sa.x==="up"||sa.x==="dn")?`<span class="sb ${sa.x}" aria-label="${sa.x==="up"?"heavier":"lighter"} for ${esc(STR[lensS].n)}">${sa.x==="up"?"&#9650;":"&#9660;"}</span>`:"";
+      if(pm){const ps=playersAt(pi,si,offOnly);
+        extra=`<span class="pls">${ps.length?`<span class="pc ${ps[0].t}" style="${B(ps[0].b)}">${esc(ps[0].s)}</span>`+(ps.length>1?`<span class="more" aria-label="${ps.length-1} more players">+${ps.length-1}</span>`:""):`<span class="nop">${offOnly?"No off-platform player":"No player found"}</span>`}</span>`}
+      const wt=wTier(wOf(st)),ev=evOf(st);lc+=` w${wt} ev-${ev}`;
+      g+=`<div class="cell${ho?" ho":""}${si>0?" fl":""}" style="grid-row:${pi+1};grid-column:${si+2}"><button class="tile ${sv}${lc}" data-tile="${pi}-${si}" title="${esc(st.t)}${ct?" | "+esc(CH[lensC].n)+": "+esc(ct):sa&&sa.t?" | "+esc(STR[lensS].n)+": "+esc(sa.t):""}" aria-label="${esc(pr.n)}, step ${si+1}: ${esc(st.t)}, ${esc(L[st.l][0])}, ${st.p.length} pain points, weight ${WTN[wt].toLowerCase()}${ho?", hand-off":""}"><span class="tg"><i style="background:${pcol(st.l)}"></i>${esc(L[st.l][0])}${GK.t[key]?`<b class="gkm" aria-label="gatekeepers involved"></b>`:""}${st.match?`<span class="mtag">Match</span>`:""}</span><span class="tt">${esc(st.t)}</span>${extra}${badge}</button></div>`;
+    });
+    if(pr.st.length<8)g+=`<div class="endm" style="grid-row:${pi+1};grid-column:${pr.st.length+2}">End</div>`;
+  });
+  return g;
+}
+function lensNote(){
+  let h="";
+  if(lensS!==null){const s=STR[lensS];let na=0,up=0,dn=0;P.forEach(pr=>pr.st.forEach((st,si)=>{const r=strAt(s,pr.id+":"+si);if(r.x==="na")na++;else if(r.x==="up")up++;else if(r.x==="dn")dn++}));
+    h+=`<span class="ln"><b>${esc(s.n)}:</b> ${esc(s.a)}. ${[na?`${na} steps faded`:"",up?`<span class="sb up">&#9650;</span> ${up} heavier`:"",dn?`<span class="sb dn">&#9660;</span> ${dn} lighter`:""].filter(Boolean).join(", ")}.</span>`}
+  if(lensC!==null){const c=CH[lensC];h+=`<span class="ln"><b>${esc(c.n)}:</b> ${Object.keys(c.t).length} sourcing and access steps read differently.${c.claim?` <span class="claim">Best deals early: a claim, not shown</span>`:""}</span>`}
+  return h?`${h}<button class="mini" data-lensview="1">About this lens</button>`:"";
+}
+function lensTileHTML(key){
+  let h="";
+  if(lensS!==null){const s=STR[lensS],r=strAt(s,key);
+    h+=r.x==="na"?`<div class="lensl"><b>${esc(s.n)}:</b> doesn't apply to this structure.</div>`:r.x==="same"?`<div class="lensl"><b>${esc(s.n)}:</b> about the same as the base map.</div>`:`<div class="lensl"><b>${esc(s.n)}:</b> <span class="sb ${r.x}">${r.x==="up"?"&#9650; Heavier":"&#9660; Lighter"}</span> ${esc(r.t)} <span class="note">${s.src[key]!==undefined?evid(s.src[key]):"Judgment."}</span></div>`}
+  if(lensC!==null){const c=CH[lensC],t=c.t[key];if(t)h+=`<div class="lensl ch"><b>${esc(c.n)}:</b> ${esc(t)} <span class="note">Judgment.</span></div>`}
+  return h;
+}
+function matchHTML(m){
+  return `<h3>Right investor, right deal</h3><div class="mtch"><div class="side"><b>Investor side</b>${m.inv.map(x=>`<div><i>${esc(x[0])}</i>${esc(x[1])}</div>`).join("")}</div><div class="side"><b>Deal side</b>${m.deal.map(x=>`<div><i>${esc(x[0])}</i>${esc(x[1])}</div>`).join("")}</div></div>
+<h3>Where they don't line up today</h3><ul class="mm">${m.meet.map(x=>`<li><span class="pair">${esc(x[0])} <span aria-hidden="true">&harr;</span> ${esc(x[1])}</span><span class="gp">Gap</span> ${esc(x[2])} ${x[3].map(c=>`<button class="mini" data-cat="${c}">${c}. ${esc(SHORT[c])}</button>`).join("")}</li>`).join("")}</ul>
+${m.gaps.map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}`;
+}
+function vLens(){
+  let h=`<div class="kick">Lens</div>`;
+  if(lensS===null&&lensC===null)return h+`<h2>Lenses</h2><p>Pick a structure or a channel in the filter row.</p>`;
+  if(lensS!==null){const s=STR[lensS];const list=(o,x)=>Object.keys(o).map(k=>{const[id,si]=k.split(":");const pi=P.findIndex(p=>p.id===id);return `<li><button class="lkb" data-tile="${pi}-${si}"><span class="sb ${x}">${x==="up"?"&#9650;":"&#9660;"}</span> ${esc(P[pi].st[+si].t)}<small>${esc(P[pi].n)}. ${esc(o[k])}</small></button></li>`}).join("");
+    h+=`<h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><p><b>Asset classes:</b> ${esc(s.a)}.</p><p>${esc(s.note)}</p>
+${Object.keys(s.up).length?`<h3>Heavier</h3><ul class="lk">${list(s.up,"up")}</ul>`:""}${Object.keys(s.dn).length?`<h3>Lighter</h3><ul class="lk">${list(s.dn,"dn")}</ul>`:""}
+${s.gap?`<div class="gap"><b>Gap.</b> ${esc(s.gap)}</div>`:""}<p class="note">Faded steps don't apply to this structure. Pain colors stay as on the base map. Marks are judgment unless a source is shown on the step.</p>`}
+  if(lensC!==null){const c=CH[lensC];
+    h+=`<h2>${esc(c.n)}</h2><p>${esc(c.d)}</p>${c.claim?`<div class="tens"><b>Claim, not shown</b>${esc(c.claim)}</div>`:""}
+<h3>How sourcing and access read</h3><ul class="lk">${Object.keys(c.t).map(k=>{const[id,si]=k.split(":");const pi=P.findIndex(p=>p.id===id);return `<li><button class="lkb" data-tile="${pi}-${si}">${esc(P[pi].st[+si].t)}<small>${esc(c.t[k])}</small></button></li>`}).join("")}</ul>
+<div class="gap"><b>Gap.</b> ${esc(LENSGAP)}</div>`}
+  return h;
+}
+function covHTML(){
+  const ks=Object.keys(C);
+  const cnt=(k,pr)=>pr.st.reduce((n,s)=>n+s.p.filter(p=>p.c.includes(k)).length,0);
+  let t=`<table class="mx"><thead><tr><th>Category</th>${P.map((pr,pi)=>`<th scope="col"><button class="mini" data-proc="${pi}" data-tostep="1">${esc(pr.n)}</button></th>`).join("")}<th>Total</th></tr></thead><tbody>`;
+  ks.forEach(k=>{let tot=0;
+    t+=`<tr><th scope="row"><button class="mini" data-cat="${k}">${k}. ${esc(SHORT[k])}</button></th>`;
+    P.forEach((pr,pi)=>{const n=cnt(k,pr);tot+=n;t+=n?`<td class="c${Math.min(n,4)}"><button data-mx="${k}|${pi}" aria-label="${esc(SHORT[k])} in ${esc(pr.n)}: ${n} pain points">${n}</button></td>`:`<td class="z">&middot;</td>`});
+    t+=`<td class="t">${tot}</td></tr>`});
+  const np=P.reduce((a,p)=>a+p.st.reduce((b,s)=>b+s.p.length,0),0),nt=P.reduce((a,p)=>a+p.st.reduce((b,s)=>b+s.p.reduce((c,x)=>c+x.c.length,0),0),0);
+  return t+`</tbody></table><p class="note">One pain point can belong to more than one problem area, so the cells add up to ${nt} tags across ${np} pain points. Counts show where a problem area is logged, not how bad it is, and a low count can mean untested rather than absent.</p>${FOOT}`;
+}
+
+function gapsHTML(pr){return pr.g.map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}
+function vTile(pi,si){
+  const pr=P[pi],st=pr.st[si],prev=si>0?pr.st[si-1]:null,next=si<pr.st.length-1?pr.st[si+1]:null;
+  let h=`<div class="kick">${esc(pr.n)} &middot; step ${si+1} of ${pr.st.length}</div><h2>${esc(st.t)}</h2>
+<span class="ptag"><i style="background:${pcol(st.l)}"></i>${esc(L[st.l][0])} owns this step</span>
+<div class="evb"><div><b>Pain weight</b><span class="big">${WTN[wTier(wOf(st))]}</span><small>Score ${wOf(st)}</small></div><div><b>Evidence</b><span class="big">${st.p.length?`${nSrc(st)} of ${st.p.length}`:"None"}</span><small>${st.p.length?"pain points with a dated public source":"no pain logged"}</small></div></div>
+<p>${esc(st.d)}</p>`;
+  if(prev&&prev.l!==st.l)h+=`<div class="ho-line">Hand-off in: ${esc(L[prev.l][0])} passes work to ${esc(L[st.l][0])} after "${esc(prev.t)}".</div>`;
+  if(next&&next.l!==st.l)h+=`<div class="ho-line">Hand-off out: ${esc(L[st.l][0])} passes work to ${esc(L[next.l][0])} for "${esc(next.t)}".</div>`;
+  const gk=GK.t[pr.id+":"+si];
+  if(gk)h+=`<div class="ho-line gkl"><b>Gatekeepers: ${esc(gk[0])}.</b> ${esc(gk[1])} <button class="mini" data-party="4">See gatekeepers</button></div>`;
+  h+=lensTileHTML(pr.id+":"+si);
+  h+=`<h3>Pain points (${st.p.length})</h3>`;
+  if(!st.p.length)h+=`<p class="note">No pain point logged for this step. That may be a real absence or just untested.</p>`;
+  st.p.forEach((p,i)=>{h+=`<details class="pain"${i===0?" open":""}><summary><span class="sev ${p.s}">${SEVN[p.s]}</span><span>${esc(p.t)}</span></summary><div class="body"><p>${esc(p.w)}</p><div>${p.c.map(c=>`<button class="mini" data-cat="${c}">${c}. ${esc(SHORT[c])}</button>`).join("")}</div><div class="ev">${evid(p.e)}</div></div></details>`});
+  if(st.match)h+=matchHTML(st.match);
+  const ps=playersAt(pi,si,false);
+  h+=`<h3>Players on this step (${ps.length})</h3>`+(ps.length?`<ul class="lk">${ps.map(p=>`<li><button class="lkb" data-player="${PL.indexOf(p)}"><span class="pc ${p.t}" style="--b:var(--p${p.b})">${esc(p.s)}</span> ${TN[p.t]}<small>Sells to ${BN[p.b]}. ${ON[p.o]}.</small></button></li>`).join("")}</ul>`:`<div class="gap"><b>Gap.</b> No platform or service provider found covering this step. Either the work is manual or a player exists that this map hasn't found.</div>`);
+  h+=`<h3>Who solves it today (whole process)</h3><p>${esc(W[pr.id])}</p><p class="note">Named from market knowledge. Tiers and dated facts carry a source in each player's view.</p>
+<h3>Known gaps for this process</h3>${gapsHTML(pr)}
+<div class="navrow"><button data-tile="${pi}-${si-1}" ${prev?"":"disabled"}>&larr; Previous step</button><button data-tile="${pi}-${si+1}" ${next?"":"disabled"}>Next step &rarr;</button><button data-proc="${pi}">Whole process</button></div>`;
+  return h;
+}
+function vProc(pi){
+  const pr=P[pi];
+  return `<div class="kick">Process &middot; ${esc(pr.k)}</div><h2>${esc(pr.n)}</h2><p>${esc(pr.s)}</p>
+<div class="se"><div><b>Starting point</b>${esc(pr.a)}</div><div><b>End goal</b>${esc(pr.b)}</div></div>
+<h3>Steps (${pr.st.length}, ${hoCount(pr)} hand-offs)</h3><ul class="lk">${pr.st.map((st,si)=>`<li><button class="lkb" data-tile="${pi}-${si}">${si+1}. ${esc(st.t)}<small>${esc(L[st.l][0])}${isHO(pr,si)?", hand-off from "+esc(L[pr.st[si-1].l][0]):""} &middot; ${st.p.length} pain points</small></button></li>`).join("")}</ul>
+<h3>Who solves it today</h3><p>${esc(W[pr.id])}</p>
+<h3>Known gaps</h3>${gapsHTML(pr)}`;
+}
+function vCat(k){
+  const c=C[k];const hits=[];const pair={};
+  P.forEach((pr,pi)=>pr.st.forEach((st,si)=>st.p.forEach(p=>{if(p.c.includes(k)){hits.push({pi,si,p});p.c.forEach(o=>{if(o!==k)pair[o]=1})}})));
+  const byProc={};hits.forEach(x=>(byProc[x.pi]=byProc[x.pi]||[]).push(x));
+  const forces=F.map((f,i)=>[f,i]).filter(([f])=>f.c.includes(k));
+  return `<div class="kick">Problem area ${k}</div><h2>${esc(c.n)}</h2>
+<div class="rate r1"><div><b class="${c.r[0]}">${{H:"High",M:"Medium",L:"Low"}[c.r[0]]}</b>Pain, my judgment</div></div>
+<h3>Shows up in ${hits.length} pain points across ${Object.keys(byProc).length} processes</h3>
+<ul class="lk">${Object.keys(byProc).map(pi=>byProc[pi].map(x=>`<li><button class="lkb" data-tile="${x.pi}-${x.si}">${esc(x.p.t)}<small>${esc(P[x.pi].n)}, step ${x.si+1}: ${esc(P[x.pi].st[x.si].t)} &middot; ${SEVN[x.p.s]}</small></button></li>`).join("")).join("")}</ul>
+${Object.keys(pair).length?`<h3>Tagged alongside</h3><div>${Object.keys(pair).sort().map(o=>`<button class="mini" data-cat="${o}">${o}. ${esc(SHORT[o])}</button>`).join("")}</div>`:""}
+${forces.length?`<h3>Market forces pushing on it</h3><div>${forces.map(([f,i])=>`<button class="mini" data-force="${i}">${esc(FSHORT[i])}</button>`).join("")}</div>`:""}`;
+}
+function vForce(i){
+  const f=F[i];
+  return `<div class="kick">Market force &middot; ${esc(f.w)}</div><h2>${esc(f.t)}</h2><p>${esc(f.d)}</p>
+<h3>What it changes</h3><p>${esc(f.x)}</p>
+<h3>Processes it touches</h3><div>${f.p.map(id=>{const pi=P.findIndex(p=>p.id===id);return `<button class="mini" data-proc="${pi}">${esc(P[pi].n)}</button>`}).join("")}</div>
+<h3>Categories it moves</h3><div>${f.c.map(c=>`<button class="mini" data-cat="${c}">${c}. ${esc(SHORT[c])}</button>`).join("")}</div>
+<h3>Evidence</h3>${f.e.length?`<ol class="src">${f.e.map(e=>`<li><a href="${esc(S[e][1])}" target="_blank" rel="noopener">${esc(S[e][0])}</a></li>`).join("")}</ol>`:'<p class="note">Judgment, with no direct source. Treat it as reasoning to test.</p>'}`;
+}
+function profHTML(l){
+  const pf=PROF[l],ul=xs=>`<ul class="pl">${xs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  return `<p>${esc(pf.role)}</p><div class="tens"><b>Core tension</b>${esc(pf.tension)}</div>
+<div class="pgrid"><div><h3>Goals</h3>${ul(pf.goals)}</div><div><h3>Objectives</h3>${ul(pf.obj)}</div><div><h3>Key jobs</h3>${ul(pf.jobs)}</div><div><h3>Measures of success</h3>${ul(pf.win)}</div></div>`;
+}
+function touchHTML(steps){
+  const procs=new Set(steps.map(x=>x[0]));
+  const hi=steps.filter(([pi,si])=>sevOf(P[pi].st[si])==="h");
+  return `<div class="se"><div><b>Processes</b><span class="big">${procs.size}</span></div><div><b>Steps</b><span class="big">${steps.length}</span></div></div>
+${hi.length?`<h3>Its highest-pain steps (${hi.length})</h3><ul class="lk">${hi.map(([pi,si])=>`<li><button class="lkb" data-tile="${pi}-${si}">${esc(P[pi].st[si].t)}<small>${esc(P[pi].n)}, step ${si+1}</small></button></li>`).join("")}</ul>`:`<p class="note">None of its steps carries a high-pain point.</p>`}`;
+}
+function vParty(l){
+  const pf=PROF[l];
+  if(l===4){
+    const steps=[];P.forEach((pr,pi)=>pr.st.forEach((st,si)=>{if(GK.t[pr.id+":"+si])steps.push([pi,si])}));
+    return `<div class="kick">Party &middot; overlay</div><h2>Gatekeepers</h2><p class="note">${esc(GK.d)}. Placement agents and consultants also appear as players, which is about who sells the service. Here they're a party, which is about the role they play.</p>
+${profHTML(4)}<h3>What it touches</h3>${touchHTML(steps)}
+<h3>Where they sit, step by step</h3><ul class="lk">${steps.map(([pi,si])=>{const g=GK.t[P[pi].id+":"+si];return `<li><button class="lkb" data-tile="${pi}-${si}">${esc(g[0])}<small>${esc(P[pi].n)}, step ${si+1}: ${esc(P[pi].st[si].t)}. Works for the ${esc(g[2])}. ${esc(g[1])}</small></button></li>`}).join("")}</ul>
+<h3>Known gaps</h3>${pf.gaps.map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}`;
+  }
+  let rows="";const steps=[];
+  P.forEach((pr,pi)=>{const mine=pr.st.map((s,si)=>[s,si]).filter(([s])=>s.l===l);if(!mine.length)return;mine.forEach(([s,si])=>steps.push([pi,si]));
+    const ins=[],outs=[];pr.st.forEach((s,si)=>{if(si>0&&isHO(pr,si)){if(s.l===l)ins.push(L[pr.st[si-1].l][0]);if(pr.st[si-1].l===l)outs.push(L[s.l][0])}});
+    rows+=`<li><button class="lkb" data-proc="${pi}">${esc(pr.n)}<small>Owns ${mine.map(([s,si])=>`${si+1}. ${esc(s.t)}`).join("; ")}${ins.length?". Receives from "+[...new Set(ins)].join(", "):""}${outs.length?". Hands to "+[...new Set(outs)].join(", "):""}</small></button></li>`});
+  return `<div class="kick">Party &middot; ${esc(L[l][1])}</div><h2>${esc(L[l][0])}</h2>
+${profHTML(l)}<h3>What it touches</h3>${touchHTML(steps)}
+<h3>Steps and hand-offs by process</h3><p class="note">Lit tiles are the steps it owns. Dashed tiles are where work changes hands.</p><ul class="lk">${rows}</ul>
+<h3>Known gaps</h3>${pf.gaps.map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}
+<p class="note">Profile written from public information and market knowledge. Treat it as a hypothesis to test with people in the role.</p>`;
+}
+function vGaps(){
+  return `<div class="kick">Open questions</div><h2>What isn't known yet</h2><p>Each one stays open until someone in the market can answer it. I didn't fill any of them with a guess.</p>
+<h3>Across the map</h3>${GAPS.map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}
+<h3>Lenses</h3>${[LENSGAP,STR[3].gap,CH[0].claim].map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}
+${P.map((pr,pi)=>`<h3><button class="mini" data-proc="${pi}" style="font-size:12px">${esc(pr.n)}</button></h3>${gapsHTML(pr)}`).join("")}`;
+}
+function vSources(){
+  return `<div class="kick">Sources</div><h2>Dated facts and where they come from</h2><p class="note">Checked December 14, 2026. Anything not listed here is judgment or how the plumbing works.</p><ol class="src">${S.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("")}</ol>`;
+}
+function vPlayer(i){
+  const p=PL[i];const steps=[];P.forEach((pr,pi)=>pr.st.forEach((st,si)=>{if(p.v.includes(pr.id+":"+si))steps.push([pi,si])}));
+  return `<div class="kick">Player &middot; sells to ${BN[p.b]}</div><h2>${esc(p.n)}</h2>
+<p><span class="pc ${p.t}" style="--b:var(--p${p.b})">${TN[p.t]}</span> &nbsp;<span class="note">${ON[p.o]}</span></p>
+<p>${esc(p.what)}</p>
+<h3>What the tier rests on</h3>${p.t==="g"?`<div class="gap"><b>Gap.</b> ${esc(p.why)}</div>`:`<p>${esc(p.why)}</p>`}
+${p.e.length?`<ol class="src">${p.e.map(e=>`<li><a href="${esc(S[e][1])}" target="_blank" rel="noopener">${esc(S[e][0])}</a></li>`).join("")}</ol>`:""}
+<h3>Steps it covers (${steps.length})</h3><ul class="lk">${steps.map(([pi,si])=>`<li><button class="lkb" data-tile="${pi}-${si}">${esc(P[pi].st[si].t)}<small>${esc(P[pi].n)}, step ${si+1}</small></button></li>`).join("")}</ul>
+<p class="note">Tiers compare public scale figures (assets on platform, client counts, funding, acquisitions). Real market share is private, so a tier is a reading of public facts, not a measured share.</p>`;
+}
+function renderGrid(){
+  const g=$("#grid");g.classList.toggle("players",showPl);g.innerHTML=gridHTML(showPl);
+  g.setAttribute("aria-label",showPl?"Process map with the players on each step":"Process map: processes as rows of steps");
+}
+const VDESC={start:["Start","What this map covers, where the work stands today, and a view for your role."],
+  map:["Process map","Each row is one process, read left to right from first step to last. Each tile is a step, colored by how much pain it carries and tagged with who does it. Click a step for detail."],
+  cov:["Coverage","How often each problem area shows up in each process. Darker cells mean more pain points logged. Click a cell to see those steps on the map."]};
+function setView(v){
+  view=v;$("#vdesc").innerHTML=`<b>${VDESC[v][0]}.</b> ${VDESC[v][1]}`;["start","map","cov"].forEach(x=>{const t=$("#tab-"+x);t.setAttribute("aria-selected",String(x===v));t.tabIndex=x===v?0:-1});
+  $("#ov").hidden=v!=="start";if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);document.body.dataset.view=v;$("#grid").hidden=v!=="map";$("#cov").hidden=v!=="cov";
+}
+function nActive(){return (hl?1:0)+(lensS!==null?1:0)+(lensC!==null?1:0)+(showPl?1:0)+(offOnly?1:0)}
+function ddVal(g){
+  if(g==="cat")return hl&&hl.k==="c"?`${hl.v} ${SHORT[hl.v]}`:"";
+  if(g==="force")return hl&&hl.k==="f"?FSHORT[hl.v]:"";
+  if(g==="party")return hl&&hl.k==="p"?(hl.v===4?GK.n:L[hl.v][0]):"";
+  if(g==="str")return lensS!==null?STR[lensS].n:"";
+  if(g==="chan")return lensC!==null?CH[lensC].n:"";
+  if(g==="cb")return {pain:"Pain level",weight:"Pain weight",evidence:"Evidence"}[colorBy];
+  if(g==="pl")return [hl&&hl.k==="y"?PL[hl.v].s:"",offOnly?"off-platform":showPl?"shown":""].filter(Boolean).join(", ");
+}
+function unsetG(g){
+  if(g==="cat"&&hl&&hl.k==="c")hl=null;
+  else if(g==="force"&&hl&&hl.k==="f")hl=null;
+  else if(g==="party"&&hl&&hl.k==="p")hl=null;
+  else if(g==="str")lensS=null;
+  else if(g==="chan")lensC=null;
+  else if(g==="pl"){if(hl&&hl.k==="y")hl=null;showPl=false;offOnly=false}
+  renderGrid();
+}
+function applyHL(){
+  const grid=$("#grid");grid.classList.toggle("hl",!!hl);
+  let lit=0;const procs=new Set();
+  grid.querySelectorAll(".tile").forEach(t=>{const[pi,si]=t.dataset.tile.split("-").map(Number);
+    const L1=litTest(pi,si),E1=edgeTest(pi,si);t.classList.toggle("lit",L1);t.classList.toggle("edge",E1);
+    if(L1){lit++;procs.add(pi)}
+    const on=!!sel&&sel.k==="t"&&sel.pi===pi&&sel.si===si;t.classList.toggle("sel",on);if(on)t.setAttribute("aria-current","true");else t.removeAttribute("aria-current")});
+  grid.querySelectorAll(".plab").forEach(b=>{const pi=+b.dataset.proc;
+    b.classList.toggle("lit",!!hl&&(procs.has(pi)||(hl.k==="f"&&F[hl.v].p.includes(P[pi].id))));
+    b.setAttribute("aria-pressed",String(!!sel&&(sel.k==="proc"||sel.k==="t")&&sel.pi===pi))});
+  const fb=$("#bar2");
+  fb.querySelectorAll("[data-cat]").forEach(b=>b.setAttribute("aria-pressed",String(!!hl&&hl.k==="c"&&hl.v===b.dataset.cat)));
+  fb.querySelectorAll("[data-force]").forEach(b=>b.setAttribute("aria-pressed",String(!!hl&&hl.k==="f"&&hl.v===+b.dataset.force)));
+  fb.querySelectorAll("[data-party]").forEach(b=>b.setAttribute("aria-pressed",String(!!hl&&hl.k==="p"&&hl.v===+b.dataset.party)));
+  fb.querySelectorAll("[data-player]").forEach(b=>b.setAttribute("aria-pressed",String(!!hl&&hl.k==="y"&&hl.v===+b.dataset.player)));
+  fb.querySelectorAll("[data-str]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.str===lensS)));
+  fb.querySelectorAll("[data-chan]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.chan===lensC)));
+  fb.querySelector("[data-pl]").setAttribute("aria-pressed",String(showPl));fb.querySelector("[data-off]").setAttribute("aria-pressed",String(offOnly));
+  fb.querySelectorAll("[data-cb]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cb===colorBy)));
+  grid.classList.toggle("cb-weight",colorBy==="weight");grid.classList.toggle("cb-ev",colorBy==="evidence");
+  fb.querySelectorAll(".dd").forEach(d=>{const v=ddVal(d.dataset.g);d.classList.toggle("on",!!v&&d.dataset.g!=="cb");d.querySelector(".v").textContent=v;
+    const n=d.querySelector(".ddb").firstChild.textContent;d.querySelector(".ddb").setAttribute("aria-label",v?`${n} filter: ${v}`:`${n} filter`)});
+  const n=nActive();let s="";
+  if(!n)s=`<span class="hint">${view==="cov"?"Coverage shows the whole map. Filters apply to the process map.":"Pick a filter to light the map, or click any step for its detail."}</span>`;
+  else if(view==="map"){if(hl)s+=`<span class="lit-note">${lit} steps lit in ${procs.size} processes.</span>`;s+=`<span class="lensnote">${lensNote()}</span>`}
+  else s=`<span class="hint">Filters show on the process map. <button class="mini" data-tab="map">Go to the map</button></span>`;
+  if(view==="map"&&colorBy!=="pain")s=(colorBy==="weight"?`<span class="cleg"><i class="w3"></i>Heavy<i class="w2"></i>Moderate<i class="w1"></i>Light<i class="w0"></i>None</span>`:`<span class="cleg"><i class="ev-s"></i>Has a public source<i class="ev-j"></i>Judgment only<i class="w0"></i>No pain logged</span>`)+s;
+  $("#fstat").innerHTML=s;$("#resetb").hidden=!n;
+  sizeTop();
+}
+function renderDrawer(){
+  const d=$("#drawer");
+  if(!sel){d.hidden=true;return}
+  let h;
+  if(sel.k==="v")h=({gaps:vGaps,sources:vSources,lens:vLens}[sel.v]||vGaps)();
+  else if(sel.k==="t")h=vTile(sel.pi,sel.si);
+  else if(sel.k==="proc")h=vProc(sel.pi);
+  else if(sel.k==="c")h=vCat(sel.v);
+  else if(sel.k==="f")h=vForce(sel.v);
+  else if(sel.k==="p")h=vParty(sel.v);
+  else if(sel.k==="y")h=vPlayer(sel.v);
+  else if(sel.k==="s")h=vLensOne("s",sel.v);
+  else if(sel.k==="h")h=vLensOne("h",sel.v);
+  const m=h.match(/^<div class="kick">([\s\S]*?)<\/div>/);
+  const kick=m?m[1]:"Detail";if(m)h=h.slice(m[0].length);
+  d.innerHTML=`<div class="dh"><div class="kick">${kick}</div><button class="dx" data-dx="1" aria-label="Close detail" title="Close (Esc)">&times;</button></div>`+h;
+  d.hidden=false;d.scrollTop=0;closeDD(false);
+}
+function vLensOne(k,i){const sS=lensS,sC=lensC;if(k==="s"){lensS=i;lensC=null}else{lensC=i;lensS=null}const h=vLens();lensS=sS;lensC=sC;return h}
+function update(){applyHL();renderDrawer()}
+function closeDrawer(){const f=sel&&sel.k==="t"?sel.pi+"-"+sel.si:null;sel=null;update();
+  if(f){const t=document.querySelector(`.tile[data-tile="${f}"]`);if(t){t.focus();return}}}
+function sizeTop(){const r=document.documentElement.style,t=$("#top"),v=document.querySelector(".vrow"),b=$("#bar2");if(!t||!b)return;r.setProperty("--h1",t.offsetHeight+"px");r.setProperty("--h2",v.offsetHeight+"px");r.setProperty("--top",Math.max(0,b.getBoundingClientRect().bottom)+"px")}
+addEventListener("resize",sizeTop);
+function resetAll(){if(per)clearPer();colorBy="pain";hl=null;lensS=null;lensC=null;offOnly=false;showPl=false;renderGrid();update()}
+/* filter dropdowns (non-modal), key and guide (modal) */
+let ovFrom=null;
+function openDD(g){closeDD(false);const d=document.querySelector(`.dd[data-g="${g}"]`);d.querySelector(".ddm").hidden=false;d.querySelector(".ddb").setAttribute("aria-expanded","true");
+  const f=d.querySelector('.fopt[aria-pressed=true],.sw[aria-pressed=true]')||d.querySelector(".ddm .fopt,.ddm .sw");if(f)f.focus()}
+function openDDg(){const m=document.querySelector(".ddm:not([hidden])");return m?m.closest(".dd"):null}
+function closeDD(back){const d=openDDg();if(!d)return;d.querySelector(".ddm").hidden=true;const b=d.querySelector(".ddb");b.setAttribute("aria-expanded","false");if(back)b.focus()}
+const OVB={help:"#helpbtn",key:"#keybtn",built:"#builtbtn"};
+function openOv(id){closeDD(false);const o=$("#"+id);ovFrom=document.activeElement;o.hidden=false;$(OVB[id]).setAttribute("aria-expanded","true");o.querySelector(".hx").focus()}
+function closeOv(){const o=["help","key","built"].map(x=>$("#"+x)).find(x=>!x.hidden);if(!o)return;o.hidden=true;$(OVB[o.id]).setAttribute("aria-expanded","false");
+  if(o.id==="help"){try{localStorage.setItem("altsmap_help_seen","1")}catch(e){}}
+  if(ovFrom&&ovFrom!==document.body&&ovFrom.focus&&document.body.contains(ovFrom))ovFrom.focus();else $(OVB[o.id]).focus()}
+function openHelp(){openOv("help")}
+["help","key","built"].forEach(id=>$("#"+id).addEventListener("click",e=>{if(e.target.id===id||e.target.closest("[data-ovx]"))closeOv()}));
+function toMap(){if(view!=="map")setView("map")}
+function setHL(k,v,inMenu){
+  if(inMenu&&hl&&hl.k===k&&hl.v===v)hl=null;else hl={k,v};
+  toMap();if(!inMenu)sel={k,v};update();
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest("#help,#key,#built"))return;
+  const b=e.target.closest("button"),inDD=!!e.target.closest(".ddm"),inD=!!e.target.closest("#drawer"),od=openDDg();
+  if(od&&!od.contains(e.target))closeDD(false);
+  if(!b){if(!inD&&!inDD&&!e.target.closest("#bar2")&&sel)closeDrawer();return}
+  if(b.disabled)return;const d=b.dataset;
+  if(d.dx){closeDrawer();return}
+  if(d.dd){const was=od&&od.dataset.g===d.dd;was?closeDD(true):openDD(d.dd);return}
+  if(d.tab){setView(d.tab);if(d.tab!=="map"&&sel&&sel.k==="t")sel=null;update();if(b.getAttribute("role")==="tab")b.focus();return}
+  if(d.keyopen){openOv("key");return}
+  if(d.built){openOv("built");return}
+  if(d.per){usePer(d.per);return}
+  if(d.pbc){setView("start");update();$("#ov").scrollTop=0;return}
+  if(d.pba||d.full){clearPer();resetAll();setView("map");update();return}
+  if(d.offmap){clearPer();resetAll();showPl=true;offOnly=true;setView("map");renderGrid();update();return}
+  if(d.help){openOv("help");return}
+  if(d.reset){resetAll();return}
+  if(d.unset){const ddb=b.closest(".dd").querySelector(".ddb");unsetG(d.unset);closeDD(false);update();ddb.focus();return}
+  if(d.about){const[k,v]=d.about.split(":");sel={k,v:k==="c"?v:+v};update();$("#drawer").focus();return}
+  if(d.mx){const[k,pi]=d.mx.split("|");setView("map");hl={k:"c",v:k};sel={k:"proc",pi:+pi};update();return}
+  if(d.tile){const[pi,si]=d.tile.split("-").map(Number);if(!P[pi]||!P[pi].st[si])return;toMap();sel={k:"t",pi,si};update();
+    const t=document.querySelector(`.tile[data-tile="${pi}-${si}"]`);if(t)t.focus({preventScroll:true});return}
+  if(d.proc!==undefined){if(d.tostep)setView("map");sel={k:"proc",pi:+d.proc};update();return}
+  const pick=inDD;/* choosing in a dropdown lights the map and closes the list, without opening detail */
+  if(d.cat){setHL("c",d.cat,pick);if(pick)closeDD(true);return}
+  if(d.force!==undefined){setHL("f",+d.force,pick);if(pick)closeDD(true);return}
+  if(d.party!==undefined){setHL("p",+d.party,pick||!!b.closest(".pcard"));if(pick)closeDD(true);return}
+  if(d.player!==undefined){setHL("y",+d.player,pick);if(pick)closeDD(true);return}
+  if(d.str!==undefined){lensS=+d.str===lensS?null:+d.str;toMap();renderGrid();update();if(pick)closeDD(true);return}
+  if(d.chan!==undefined){lensC=+d.chan===lensC?null:+d.chan;toMap();renderGrid();update();if(pick)closeDD(true);return}
+  if(d.cb){colorBy=d.cb;toMap();update();closeDD(true);return}
+  if(d.pl){showPl=!showPl;if(!showPl)offOnly=false;toMap();renderGrid();update();return}
+  if(d.off){offOnly=!offOnly;if(offOnly)showPl=true;toMap();renderGrid();update();return}
+  if(d.lensview){sel={k:"v",v:"lens"};update();return}
+  if(d.view){sel={k:"v",v:d.view};update();return}
+});
+function moveTile(t,k){
+  let[pi,si]=t.dataset.tile.split("-").map(Number);
+  if(k==="ArrowLeft")si--;else if(k==="ArrowRight")si++;else if(k==="ArrowUp")pi--;else if(k==="ArrowDown")pi++;
+  if(pi<0||pi>=P.length)return;si=Math.max(0,Math.min(si,P[pi].st.length-1));
+  const n=document.querySelector(`.tile[data-tile="${pi}-${si}"]`);if(!n)return;sel={k:"t",pi,si};update();n.focus();
+}
+function trap(e,box){const f=[...box.querySelectorAll("button,a,input")].filter(x=>!x.closest("[hidden]"));const i=f.indexOf(document.activeElement);
+  if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}
+document.addEventListener("keydown",e=>{
+  const ov=["help","key","built"].map(x=>$("#"+x)).find(x=>!x.hidden);
+  if(ov){if(e.key==="Escape"){e.preventDefault();closeOv()}else if(e.key==="Tab")trap(e,ov);return}
+  const m=e.target.closest&&e.target.closest(".ddm");
+  if(m&&(e.key==="ArrowDown"||e.key==="ArrowUp")){const f=[...m.querySelectorAll(".fopt,.sw")];let i=f.indexOf(e.target.closest(".fopt,.sw"));i=i<0?0:(i+(e.key==="ArrowDown"?1:-1)+f.length)%f.length;f[i].focus();e.preventDefault();return}
+  const ddb=e.target.closest&&e.target.closest(".ddb");
+  if(ddb&&e.key==="ArrowDown"){e.preventDefault();openDD(ddb.dataset.dd);return}
+  const tab=e.target.closest&&e.target.closest("[role=tab]");
+  if(tab&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){const ts=["start","map","cov"];let i=ts.indexOf(tab.dataset.tab)+(e.key==="ArrowRight"?1:-1);i=(i+3)%3;setView(ts[i]);update();$("#tab-"+ts[i]).focus();e.preventDefault();return}
+  const t=e.target.closest&&e.target.closest(".tile");
+  if(t&&/^Arrow/.test(e.key)){e.preventDefault();moveTile(t,e.key);return}
+  if(e.key==="?"&&!/input|textarea/i.test(e.target.tagName)){openOv("help");return}
+  if(e.key!=="Escape")return;
+  if(openDDg()){closeDD(true);return}
+  if(sel){closeDrawer();return}
+  if(hl){hl=null;update();return}
+  if(nActive()){resetAll()}
+});
+
+build();
+{const h=location.hash.slice(1);setView(["start","map","cov"].includes(h)?h:"start")}
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["start","map","cov"].includes(h)&&h!==view){setView(h);update()}});
+update();
+
+</script>
+</body>
+</html>
