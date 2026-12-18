@@ -856,6 +856,9 @@ ol.src2 .m{display:block;font-size:11.5px;color:var(--mut)}
  .isamp{grid-template-columns:1fr}
  .icount{font-size:19px}
 }
+.legrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px 0;font-size:12px;color:var(--mut)}
+.legrow .lgl{font-weight:600;color:var(--ink)}
+@media (max-width:760px){.legrow{padding:8px 14px 0}}
 </style>
 </head>
 <body>
@@ -876,6 +879,7 @@ ol.src2 .m{display:block;font-size:11.5px;color:var(--mut)}
 <main class="main">
 <div class="mapcol">
 <section class="pp" id="pp" aria-label="Pain points by area" hidden></section>
+<div class="legrow" id="legrow" aria-live="polite"></div>
 <div class="grid" id="grid" role="region" aria-label="PEO map"></div>
 <div id="foot" class="footw"></div>
 </div>
@@ -1428,8 +1432,8 @@ function applyHL(){
   fb.querySelectorAll('.dd').forEach(d=>{const v=ddVal(d.dataset.g);d.classList.toggle('on',!!v&&d.dataset.g!=='cb');d.querySelector('.v').textContent=v;
     const n=d.querySelector('.ddb').firstChild.textContent;d.querySelector('.ddb').setAttribute('aria-label',v?`${n} filter: ${v}`:`${n} filter`)});
   const LEG={auto:'<i class="aW"></i>Agent<i class="aP"></i>Platform<i class="aV"></i>Vendor<i class="aA"></i>Announced<i class="aM"></i>Manual',pain:'<i class="ph"></i>High<i class="pm"></i>Moderate<i class="pl"></i>Light',opp:'<i class="O3"></i>High<i class="O2"></i>Medium<i class="O1"></i>Lower',roles:PARTY.map(([k,n])=>`<i class="rq" style="background:${RL[k][1]}"></i>${esc(n)}`).join('')+'<i class="rq" style="background:var(--ag)"></i>Agent'};
-  let s=`<span class="cleg">${LEG[colorBy]}</span>`;if(hl)s+=`<span class="lit-note">${lit} steps lit in ${rows.size} workflows.</span>`;
-  $('#fstat').innerHTML=s;{const rb=$('#resetb'),can=!!(nActive()||colorBy!=='auto'||per);rb.disabled=!can;rb.title=can?'Clear filters, role and color':'Nothing to reset yet'}
+  $('#legrow').innerHTML=`<span class="lgl">Color: ${CBN[colorBy]}</span><span class="cleg">${LEG[colorBy]}</span>`;
+  $('#fstat').innerHTML=hl?`<span class="lit-note">${lit} steps lit in ${rows.size} workflows.</span>`:'';{const rb=$('#resetb'),can=!!(nActive()||colorBy!=='auto'||per);rb.disabled=!can;rb.title=can?'Clear filters, role and color':'Nothing to reset yet'}
   $('#mcnt').textContent=nActive()?` (${nActive()})`:'';$('#mstat').textContent=hl?`${lit} steps lit`:'';
   sizeTop();
 }
