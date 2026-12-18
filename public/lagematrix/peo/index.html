@@ -859,6 +859,15 @@ ol.src2 .m{display:block;font-size:11.5px;color:var(--mut)}
 .legrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px 0;font-size:12px;color:var(--mut)}
 .legrow .lgl{font-weight:600;color:var(--ink)}
 @media (max-width:760px){.legrow{padding:8px 14px 0}}
+#pp .ppn{white-space:normal;overflow:visible}
+#pp .pps{grid-template-columns:repeat(6,15px)}
+/* key hover lights the matching steps */
+.grid[data-gh=aW] .tile.aW,.grid[data-gh=aP] .tile.aP,.grid[data-gh=aV] .tile.aV,.grid[data-gh=aA] .tile.aA,.grid[data-gh=aM] .tile.aM,.grid[data-gh=ph] .tile.ph,.grid[data-gh=pm] .tile.pm,.grid[data-gh=pl] .tile.pl,.grid[data-gh=O3] .tile.O3,.grid[data-gh=O2] .tile.O2,.grid[data-gh=O1] .tile.O1,.grid[data-gh=eS] .tile.eS,.grid[data-gh=eX] .tile.eX,.grid[data-gh=eJ] .tile.eJ,.grid[data-gh=eC] .tile.eC,.grid[data-gh=st] .tile.st,.grid[data-gh=r-cli] .tile[data-role=cli],.grid[data-gh=r-emp] .tile[data-role=emp],.grid[data-gh=r-peo] .tile[data-role=peo],.grid[data-gh=r-sys] .tile[data-role=sys],.grid[data-gh=r-ext] .tile[data-role=ext],.grid[data-gh=r-agt] .tile[data-role=agt],.grid[data-gh=ho] .cell.ho .tile{opacity:1!important;box-shadow:0 0 0 2px var(--ink)!important;filter:none!important}
+.grid[data-gh=aW] .tile.aW.dash{opacity:.18!important;box-shadow:none!important}
+@media (max-width:760px){
+ .inw{padding-right:14px}
+ .fbar .linkb{display:flex;justify-content:center;width:100%;min-height:44px;margin:4px 0 0;font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -1192,7 +1201,13 @@ Retain:SV('<path d="M20 11a8 8 0 0 0-14.6-4.5"/><path d="M4.5 3v4h4"/><path d="M
 const GAPS=['Volume per workflow (requests per worksite employee per month), which would size each target.','Players for garnishments, COBRA and year-end filings.','PRO Software’s AI roadmap.','Whether ADP Assist agents run inside ADP TotalSource operations.','Pricing for PEO automation tools, including Champ AI.'];
 const SG=[['Wayside',['ws','ag','inf','sp','te','lv','ob','bg','sn','et']],['Market data',['nap']],['Platforms',['prh','pr','nam','iso','adp','adpt']],['Specialists and challengers',['ch','nay','abs','exp']],['Public infrastructure',['sides']]];
 const SD={nap:'2026 edition, end-2025 data',pr:'June 2026',nam:'September 2022',iso:'June 2026'};
-const DEPS=[];
+const DEPS=[
+['Onboarding before first payroll','tax setup and the client shell have to be done before the first payroll can run.'],
+['New hire before enrollment','an employee has to be in the HRIS before enrollment opens and carriers get the election.'],
+['Separation before COBRA and unemployment','the termination date and reason start the COBRA clock and feed the unemployment claim response.'],
+['Enrollment before carrier billing','invoices only reconcile against elections and deductions that enrollment entered correctly.'],
+['Garnishment setup before payroll','a new order has to be set up as a deduction before the next payroll, or the remittance is late.'],
+['Payroll changes before year-end','pay and deduction errors during the year turn into W-2 and ACA corrections.']];
 const PER={
 lead:{n:'PEO leader',d:'Where cost and risk sit, and the agents worth building next.',v:'colored by pain, top targets lit',go:()=>{colorBy='pain';hl={k:'f',v:'star'}}},
 ops:{n:'Service operations',d:'Who does each step, and where work passes between parties.',v:'colored by roles, hand-offs lit',go:()=>{colorBy='roles';hl={k:'f',v:'hand'}}},
@@ -1263,7 +1278,7 @@ function gridHTML(){
       const ps=plOf(c);
       const pls=showPl?`<span class="pls">${ps.length?`<span class="pc">${esc(ps[0])}</span>`+(ps.length>1?`<span class="more" aria-label="${ps.length-1} more players">+${ps.length-1}</span>`:''):'<span class="nop">No player found</span>'}</span>`:'';
       const agb=c[3]==='W'?`<span class="agb">${c.dash?'Dash':'Agent'}</span>`:c[3]==='A'?'<span class="agb ann">Soon</span>':'';
-      g+=`<div class="cell${c.hand?' ho':''}${j>0?' fl':''}" style="grid-row:${row};grid-column:${j+2}">${hod}${j===5?'<span class="ecap" aria-hidden="true"></span>':''}<button class="tile a${c[3]} p${c[2]} O${r.opp.t}" style="--rc:${RL[role(c)][1]}" data-tile="${i}-${j}" title="${esc(c[0])}" aria-label="${esc(r[1])}, step ${j+1}, ${esc(ST[j][0])}: ${esc(c[0])}. ${esc(O[c[1]][0])}, ${esc(AN[c[3]].toLowerCase())}, ${PNL[c[2]].toLowerCase()} pain${c.hand?', hand-off':''}"><span class="stg">${j+1}. ${esc(ST[j][0])}</span><span class="tg"><i style="background:${O[c[1]][1]}"></i><span class="tgn">${esc(O[c[1]][0])}</span>${agb}</span><span class="tt">${esc(c[0])}</span>${rlh(c)}${pls}</button></div>`;
+      g+=`<div class="cell${c.hand?' ho':''}${j>0?' fl':''}" style="grid-row:${row};grid-column:${j+2}">${hod}${j===5?'<span class="ecap" aria-hidden="true"></span>':''}<button class="tile a${c[3]} p${c[2]} O${r.opp.t} e${c[4]}${r[5]?' st':''}${c.dash?' dash':''}" style="--rc:${RL[role(c)][1]}" data-role="${role(c)}" data-tile="${i}-${j}" title="${esc(c[0])}" aria-label="${esc(r[1])}, step ${j+1}, ${esc(ST[j][0])}: ${esc(c[0])}. ${esc(O[c[1]][0])}, ${esc(AN[c[3]].toLowerCase())}, ${PNL[c[2]].toLowerCase()} pain${c.hand?', hand-off':''}"><span class="stg">${j+1}. ${esc(ST[j][0])}</span><span class="tg"><i style="background:${O[c[1]][1]}"></i><span class="tgn">${esc(O[c[1]][0])}</span>${agb}</span><span class="tt">${esc(c[0])}</span>${rlh(c)}${pls}</button></div>`;
     });
     g+=`<button class="pabout" data-proc="${i}">About this workflow</button></div>`;row++;
   });
@@ -1273,7 +1288,7 @@ function ppHTML(){
   const rows=GROUPS.map(gp=>{const rs=R.filter(r=>r[0]===gp);const per=ST.map((s,j)=>rs.reduce((n,r)=>n+(r[6][j][2]==='h'||r[6][j][2]==='m'?1:0),0));const hi=ST.map((s,j)=>rs.some(r=>r[6][j][2]==='h'));
     const h=rs.reduce((n,r)=>n+r[6].filter(c=>c[2]==='h').length,0),m=rs.reduce((n,r)=>n+r[6].filter(c=>c[2]==='m').length,0);return {gp,per,hi,h,m,nw:rs.length,score:h*3+m}}).sort((a,b)=>b.score-a.score);
   return `<div class="pph"><div><h2>Pain points by area</h2><p>Where the work hurts across the six areas of PEO service. The step colors on the map show each step’s own pain; this panel adds it up by area. Pick one to light its painful steps on the map below.</p></div><button class="ix" data-pp="1" aria-label="Close Pain points" title="Close Pain points">&times;</button></div>
-<div class="ppc">${rows.map(x=>`<button class="ppcard" data-ppc="${esc(x.gp)}" aria-pressed="false"><span class="ppn">${esc(x.gp)}</span><span class="ppm">${x.h?`${x.h} high and `:''}${x.m} moderate in ${x.nw} workflow${x.nw===1?'':'s'}</span><span class="pps" aria-hidden="true">${x.per.map((n,j)=>`<i class="${x.hi[j]?'c3':n?'c'+Math.min(n,2):''}" title="${esc(ST[j][0])}: ${n}">${n||''}</i>`).join('')}</span></button>`).join('')}</div>
+<div class="ppc">${rows.map(x=>`<button class="ppcard" data-ppc="${esc(x.gp)}" aria-pressed="false"><span class="ppn">${esc(x.gp)}</span><span class="ppm">${x.h?`${x.h} high, `:''}${x.m} moderate in ${x.nw} workflow${x.nw===1?'':'s'}</span><span class="pps" aria-hidden="true">${x.per.map((n,j)=>`<i class="${x.hi[j]?'c3':n?'c'+Math.min(n,2):''}" title="${esc(ST[j][0])}: ${n}">${n||''}</i>`).join('')}</span></button>`).join('')}</div>
 <p class="note">Each row of squares follows the six stages, Trigger to Close-out, with the number of high or moderate pain steps at that stage. Red marks a stage with a high-pain step. Pain is my estimate from how each workflow runs, because request volumes aren’t public.</p>`;
 }
 
@@ -1298,7 +1313,7 @@ function vTile(i,j){
   const nx=r[6].findIndex((x,k)=>k>j&&x.hand&&x.from===j);if(nx>-1)h+=`<div class="ho-line">Hand-off out: ${esc(O[c[1]][0])} passes work to ${esc(O[r[6][nx][1]][0])} for “${esc(r[6][nx][0])}”.</div>`;
   h+=`<h3>Who does it</h3>${c.ah?`<dl class="duo"><dt><span class="ra" style="background:var(--ag);color:#fff;font-size:10px;padding:0 4px">${c.dash?'Dashboard':'Agent'}</span></dt><dd>${esc(c.ah[0])}</dd><dt>${esc(O[c.ah[1]][0])}</dt><dd>${esc(c.ah[2])}</dd></dl>`:`<p>${esc(O[c[1]][0])}, ${esc(TOOLD[c[3]].toLowerCase())}.</p>`}`;
   const ps=plOf(c);
-  h+=`<h3>Players on this step (${ps.length})</h3>`+(ps.length?`<ul class="lk">${ps.map(x=>{const pi=PLY.findIndex(p=>PTOK[p[0]].includes(x));return pi>-1?`<li><button class="lkb" data-player="${pi}">${esc(x)}<small>${esc(TN[PLY[pi][1]]||PLY[pi][2])}</small></button></li>`:`<li><span class="lkb" style="cursor:default">${esc(x)}<small>Platform without a player card</small></span></li>`}).join('')}</ul>`:`<div class="gap">No platform or vendor found covering this step. Either the work is manual or a player exists that this map hasn’t found.</div>`);
+  h+=`<h3>Players on this step (${ps.length})</h3>`+(ps.length?`<ul class="lk">${ps.map(x=>{const pi=PLY.findIndex(p=>PTOK[p[0]].includes(x));return pi>-1?`<li><button class="lkb" data-player="${pi}">${esc(x)}<small>${esc(PLY[pi][2])}</small></button></li>`:`<li><span class="lkb" style="cursor:default">${esc(x)}<small>Platform without a player card</small></span></li>`}).join('')}</ul>`:`<div class="gap">No platform or vendor found covering this step. Either the work is manual or a player exists that this map hasn’t found.</div>`);
   if(r[7].math&&c[2]==='h')h+=`<h3>The math</h3><div class="math">${esc(r[7].math)}</div>`;
   h+=`<p style="margin-top:12px"><button class="mini" data-proc="${i}">See the whole ${esc(r[1].toLowerCase())} workflow</button></p>`;
   return h;
@@ -1352,10 +1367,11 @@ function vAgents(){
   const rows=R.map((r,i)=>[r,i]);const isLive=([r,i])=>wn(r)&&!r[5]&&AGN[i]!=='Analytics dashboard';
   const live=rows.filter(isLive).sort((a,b)=>wn(b[0])-wn(a[0])),open=rows.filter(x=>!isLive(x)).sort((a,b)=>(!!b[0][5])-(!!a[0][5])||mn(b[0])-mn(a[0]));
   const item=([r,i],t)=>`<li><button class="lkb" data-proc="${i}">${r[5]?'&#9733; ':''}${esc(r[1])}${strip(r[6])}<small>${t}</small></button></li>`;
-  const n=j=>R.filter(r=>r[6][1][3]==='W').length;
+  const nIn=R.filter(r=>r[6][1][3]==='W').length;
   return `<div class="kick">Agents</div><h2>Where agents run today, and the next three to build</h2>
 <div class="nums"><div><b>${live.length} of ${R.length}</b>workflows already run by agents</div><div><b>${DA.a} of ${all.length}</b>steps run by an agent, plus ${DA.d} on Wayside’s dashboard</div><div><b>${BH.x} and ${BH.c} of 17</b>Execute and Close-out steps still manual</div><div><b>${R.filter(r=>r[5]).length}</b>top targets, starred</div></div>
-<h3>The biggest gap ${evt('J')}</h3><p>Agents already handle intake: ${n()} of 17 intake steps run on one today. Most of the work after intake is still manual, including ${BH.x} of 17 steps that update the system and ${BH.c} of 17 close-out steps. The next agents belong where a request turns into a payroll change, a carrier correction or a tax filing.</p>
+<h3>The biggest gap ${evt('J')}</h3><p>Agents already handle intake: ${nIn} of 17 intake steps run on one today. Most of the work after intake is still manual, including ${BH.x} of 17 steps that update the system and ${BH.c} of 17 close-out steps. The next agents belong where a request turns into a payroll change, a carrier correction or a tax filing.</p>
+<h3>What the happy path looks like</h3><ol class="flow"><li><b>1</b><span>A client request arrives, in any format.</span></li><li><b>2</b><span>An agent reads it and checks it against the employee record and the PEO’s procedures.</span></li><li><b>3</b><span>The change is staged in the HR and payroll system.</span></li><li class="hu"><b>4</b><span>A specialist approves it.</span></li><li><b>5</b><span>The client is told and the case is closed.</span></li></ol>
 <h3>The pattern Wayside has proven</h3><div class="wedge"><span>Client request in any format</span>&rarr;<span>HRIS or portal update</span>&rarr;<span>A person approves</span></div>
 <p>Wayside runs it live in time entry, leave, separations, client onboarding, benefits guides and the inbox. Xenium HR’s leave requests went from 60 to 70 minutes each to about 20, and Infiniti HR automated 34.5% of inquiries in its first four weeks. ${evt('C')} <span class="note">(${cite('lv')}; ${cite('inf')})</span></p>
 <h3>The next three agents ${evt('J')}</h3><p class="note">Each spec takes a starred row and names a trigger, data in, action out, a human checkpoint and a metric. I picked these three because pain is highest, the work is still manual, and the pattern above applies.</p>
@@ -1366,7 +1382,7 @@ ${AG.map((a,k)=>`<div class="agc"><div class="num">${k+1}</div><h4>${esc(a[0])}<
 function vGaps(){
   return `<div class="kick">Open questions</div><h2>What isn’t known yet</h2><p>Each stays open until someone in a PEO answers it.</p>
 <h3>Across the map</h3>${GAPS.map(x=>`<div class="gap">${esc(x)}</div>`).join('')}
-${DEPS.length?`<h3>Dependencies to map</h3><p class="note">Links between workflows that the map doesn’t show yet. All are my judgment, with no direct source.</p>${DEPS.map(([a,b])=>`<div class="gap"><b>${esc(a)}:</b> ${esc(b)}</div>`).join('')}`:''}
+${DEPS.length?`<h3>Dependencies to map</h3><p class="note">Links between workflows that the map doesn’t show yet. All six are my judgment, with no direct source. ${evt('J')}</p>${DEPS.map(([a,b])=>`<div class="gap"><b>${esc(a)}:</b> ${esc(b)}</div>`).join('')}`:''}
 <h3>By workflow</h3>${R.map((r,i)=>`<div class="gap"><button class="mini" data-proc="${i}" style="margin:0 6px 4px 0">${esc(r[1])}</button><br>${esc(r[7].gap)}</div>`).join('')}`;
 }
 function vSources(){
@@ -1377,16 +1393,16 @@ ${SG.map(([g,ks])=>`<h3>${esc(g)}</h3><ol class="src2">${ks.map(k=>`<li>${cite(k
 }
 function vGuide(){
   const T=(c,s,t)=>`<span class="t ${c}"${s?` style="${s}"`:''}>${t||'Step'}</span>`;
-  const Rw=(ic,lab)=>`<div class="kl"><span class="ki">${ic}</span><span class="kt">${lab}</span></div>`;
+  const Rw=(ic,lab,gh)=>`<div class="kl"${gh?` data-gh="${gh}" tabindex="0"`:''}><span class="ki">${ic}</span><span class="kt">${lab}</span></div>`;
   const sq=c=>`<i class="sq" style="background:${c}"></i>`;
   const sec=(h,rows)=>`<section class="ksec"><h3>${h}</h3>${rows.join('')}</section>`;
-  return `<div class="kick">Key</div><h2>What the colors and marks mean</h2><div class="kgrid gkey" style="grid-template-columns:1fr 1fr">
-${sec('Color: automation',[Rw(T('','background:var(--agbg);border-left:4px solid var(--ag)'),'Wayside agent live'),Rw(T('','background:var(--slbg);border-left:4px solid var(--slate)'),'Platform tool live'),Rw(T('','background:var(--vnbg);border-left:4px solid var(--vn)'),'Specialist vendor or AI challenger'),Rw(T('','border-left:4px dotted var(--mut)'),'Agent announced, not yet live'),Rw(T('n'),'Manual today')])}
-${sec('Color: pain level',[Rw(T('h'),'High: frequent, slow and costly when wrong'),Rw(T('m'),'Moderate'),Rw(T(''),'Light')])}
-${sec('Color: roles',PARTY.map(([k,n])=>Rw(sq(RL[k][1]),esc(n))).concat([Rw(sq('var(--ag)'),'Agent'),Rw('<span class="lab" style="background:var(--ag);color:#fff">Agent</span>','The agent’s part, then the person’s')]))}
-${sec('Color: opportunity',[Rw(T('','background:var(--agbg);border-left:4px solid var(--ag)'),'High'),Rw(T('','background:var(--opbg);border-left:4px solid var(--op)'),'Medium'),Rw(T(''),'Lower'),Rw('','Scored per workflow: pain (40%, high-pain steps count double), share of steps still manual (40%), and fit (20%) when an outside request needs a manual system update. Ranked and split into thirds. My judgment.')])}
-${sec('Marks',[Rw('<span class="dot"></span>','Hand-off to another party. Point at it for who and what.'),Rw('<span style="color:var(--red);font-weight:700;margin:0 12px">&#9733;</span>','Top target'),Rw('<span class="lab" style="color:var(--ag);border:1px solid var(--ag)">AGENT</span>','An agent runs the step'),Rw('<span class="lab" style="color:var(--mut);border:1px dashed var(--mut)">SOON</span>','An agent is announced'),Rw('<span style="display:inline-block;width:3px;height:18px;background:var(--rule);margin:0 18px"></span>','End of the workflow'),Rw(T('sl'),'Selected step')])}
-${sec('Evidence tags',[Rw(evt('S'),'Backed by cited public data'),Rw(evt('X'),'How PEO and HRIS systems work'),Rw(evt('J'),'My product judgment'),Rw(evt('C'),'The vendor’s own figure, unverified')])}
+  return `<div class="kick">Key</div><h2>What the colors and marks mean</h2><p class="note gnote">Point at an item to see it on the map.</p><div class="kgrid gkey" style="grid-template-columns:1fr 1fr">
+${sec('Color: automation',[Rw(T('','background:var(--agbg);border-left:4px solid var(--ag)'),'Wayside agent live','aW'),Rw(T('','background:var(--slbg);border-left:4px solid var(--slate)'),'Platform tool live','aP'),Rw(T('','background:var(--vnbg);border-left:4px solid var(--vn)'),'Specialist vendor or AI challenger','aV'),Rw(T('','border-left:4px dotted var(--mut)'),'Agent announced, not yet live','aA'),Rw(T('n'),'Manual today','aM')])}
+${sec('Color: pain level',[Rw(T('h'),'High: frequent, slow and costly when wrong','ph'),Rw(T('m'),'Moderate','pm'),Rw(T(''),'Light','pl')])}
+${sec('Color: roles',PARTY.map(([k,n])=>Rw(sq(RL[k][1]),esc(n),'r-'+k)).concat([Rw(sq('var(--ag)'),'Agent','r-agt'),Rw('<span class="lab" style="background:var(--ag);color:#fff">Agent</span>','The agent’s part, then the person’s')]))}
+${sec('Color: opportunity',[Rw(T('','background:var(--agbg);border-left:4px solid var(--ag)'),'High','O3'),Rw(T('','background:var(--opbg);border-left:4px solid var(--op)'),'Medium','O2'),Rw(T(''),'Lower','O1'),Rw('','Scored per workflow: pain (40%, high-pain steps count double), share of steps still manual (40%), and fit (20%) when an outside request needs a manual system update. Ranked and split into thirds. My judgment.')])}
+${sec('Marks',[Rw('<span class="dot"></span>','Hand-off to another party. Point at it for who and what.','ho'),Rw('<span style="color:var(--red);font-weight:700;margin:0 12px">&#9733;</span>','Top target','st'),Rw('<span class="lab" style="color:var(--ag);border:1px solid var(--ag)">AGENT</span>','An agent runs the step','aW'),Rw('<span class="lab" style="color:var(--mut);border:1px dashed var(--mut)">SOON</span>','An agent is announced','aA'),Rw('<span style="display:inline-block;width:3px;height:18px;background:var(--rule);margin:0 18px"></span>','End of the workflow'),Rw(T('sl'),'Selected step')])}
+${sec('Evidence tags',[Rw(evt('S'),'Backed by cited public data','eS'),Rw(evt('X'),'How PEO and HRIS systems work','eX'),Rw(evt('J'),'My product judgment','eJ'),Rw(evt('C'),'The vendor’s own figure, unverified','eC')])}
 </div><p class="note">On agent steps, the person’s part comes from the vendor page or case study when it’s stated there. Otherwise I inferred it from how the step works.</p><p class="note gfoot"><kbd>Esc</kbd> closes this panel.</p>`;
 }
 function vHelp(){
@@ -1438,7 +1454,7 @@ function applyHL(){
   sizeTop();
 }
 function renderDrawer(){
-  const d=$('#drawer');if(!sel){d.hidden=true;return}
+  const d=$('#drawer');if(!(sel&&sel.k==='v'&&sel.v==='guide'))setGH('');if(!sel){d.hidden=true;return}
   let h;
   if(sel.k==='v')h=({gaps:vGaps,sources:vSources,guide:vGuide,help:vHelp,agents:vAgents,players:vPlayers}[sel.v]||vGaps)();
   else if(sel.k==='t')h=vTile(sel.i,sel.j);
@@ -1450,6 +1466,9 @@ function renderDrawer(){
   d.innerHTML=`<div class="dh"><button class="dback" data-dx="1">&larr; Back to the map</button><div class="kick">${kick}</div><button class="dx" data-dx="1" aria-label="Close detail" title="Close (Esc)">&times;</button></div>`+h;
   d.hidden=false;d.scrollTop=0;closeDD(false);
 }
+function setGH(k){const g=$('#grid');if(!g)return;if(k)g.dataset.gh=k;else delete g.dataset.gh}
+document.addEventListener('mouseover',e=>{const r=e.target.closest&&e.target.closest('#drawer [data-gh]');setGH(r?r.dataset.gh:'')});
+document.addEventListener('focusin',e=>{const r=e.target.closest&&e.target.closest('#drawer [data-gh]');setGH(r?r.dataset.gh:'')});
 function update(){applyHL();renderDrawer()}
 function closeDrawer(){const f=sel&&sel.k==='t'?sel.i+'-'+sel.j:null;sel=null;update();if(f){const t=document.querySelector(`#grid .tile[data-tile="${f}"]`);if(t)t.focus()}}
 function sizeTop(){const r=document.documentElement.style,t=$('#top'),b=$('#bar2');if(!t||!b)return;r.setProperty('--barh',b.offsetHeight+'px');r.setProperty('--gt',(t.offsetHeight+(introOn?0:$('#intro').offsetHeight)+b.offsetHeight+44)+'px')}
