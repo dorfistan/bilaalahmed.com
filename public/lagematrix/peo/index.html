@@ -3,396 +3,904 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PEO Workflow Map | Bilaal Ahmed</title>
-<meta name="description" content="An interactive map of 17 PEO service workflows across six stages, showing who owns each step, where the pain is, and what agents already automate.">
+<script>try{if(localStorage.getItem("peomap_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<title>HR Tech Lagematrix: Running a PEO | Bilaal Ahmed</title>
+<meta name="description" content="An interactive map of how a PEO runs payroll, benefits and HR for its clients: 17 workflows and 102 steps, who owns each step, where the pain is, and which agents and tools already serve it.">
 <link rel="canonical" href="https://bilaalahmed.com/lagematrix/peo">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PEO Workflow Map | Bilaal Ahmed">
-<meta property="og:description" content="An interactive map of 17 PEO service workflows across six stages, showing who owns each step, where the pain is, and what agents already automate.">
+<meta property="og:title" content="HR Tech Lagematrix: Running a PEO | Bilaal Ahmed">
+<meta property="og:description" content="An interactive map of how a PEO runs payroll, benefits and HR for its clients: 17 workflows and 102 steps, who owns each step, where the pain is, and which agents and tools already serve it.">
 <meta property="og:url" content="https://bilaalahmed.com/lagematrix/peo">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="PEO Workflow Map | Bilaal Ahmed">
-<meta name="twitter:description" content="An interactive map of 17 PEO service workflows across six stages, showing who owns each step, where the pain is, and what agents already automate.">
-<meta name="claude:search" content="PEO Workflow Map: an interactive map of the service work a professional employer organization runs for its clients. Seventeen workflows by six stages (trigger, intake, validate, execute, notify, close-out), with owners, cross-party handoffs, pain, automation coverage by Wayside, PrismHR, isolved, ADP and specialist vendors, evidence tags, top targets, a roles view showing what agents do and what people do on each step, and the next three agents to build. Opens on a short story of where PEO service work is today, the happy path and the biggest gap, with a role picker (PEO leader, service operations, product and engineering) that sets a simpler view, and a How I built this panel on what was added, cut and traded off.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://bilaalahmed.com/lagematrix/peo/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HR Tech Lagematrix: Running a PEO. A grid of workflow steps, with steps no tool serves yet in red.">
+<meta name="twitter:image" content="https://bilaalahmed.com/lagematrix/peo/og.png">
+<meta name="twitter:title" content="HR Tech Lagematrix: Running a PEO | Bilaal Ahmed">
+<meta name="twitter:description" content="An interactive map of how a PEO runs payroll, benefits and HR for its clients: 17 workflows and 102 steps, who owns each step, where the pain is, and which agents and tools already serve it.">
+<meta name="claude:search" content="HR Tech Lagematrix: Running a PEO. A one-screen interactive map of the service work a professional employer organization runs for its clients. Seventeen workflows, grouped into onboarding, pay, benefits, employee events, compliance and retention, run across six stages from trigger to close-out, with the owner of each step, hand-offs between the client, the PEO, carriers and agencies, pain, automation coverage by Wayside, PrismHR, isolved and specialist vendors, evidence tags, three top targets and specs for the next three agents to build. Includes a Pain points panel by area, role views, a players view, open questions and a How I built this panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#111413);--ink:light-dark(#0b0b10,#eceeed);--mut:light-dark(#4d5560,#a3aaa6);
---g:light-dark(#3a9d72,#5cbf93);--gd:light-dark(#2a7656,#7ccaa6);--mist:light-dark(#f3f6f4,#181d1a);--card:light-dark(#ffffff,#161a18);
---rule:light-dark(#dcdfdd,#2c312e);--warm:light-dark(#f5f6f5,#1b1f1d);
---hot:light-dark(#fbd9d1,#4a1f17);--hotb:light-dark(#c9361f,#ff7a62);--mid:light-dark(#fff6e3,#2a2412);--midb:light-dark(#d9a43a,#c99a3f);
---pw:light-dark(#ebf5f0,#1a2a22);--pp:light-dark(#e3eefa,#132a40);--ppb:light-dark(#1f6fb2,#78b6ec);--pv:light-dark(#efe9fb,#251d3d);--pvb:light-dark(#6a4cc9,#ab97ff);--pa:light-dark(#f4f4f6,#1e2220);
---o1:light-dark(#6a4cc9,#ab97ff);--o2:light-dark(#1f6fb2,#78b6ec);--o3:light-dark(#0b0b10,#e9f3ee);--o4:light-dark(#007a47,#2fd18a);--o5:light-dark(#b0640c,#f0a84f);--o6:light-dark(#5d6670,#a8b4ae);--o7:light-dark(#b8326b,#f07aa8);--o8:light-dark(#8a6d1f,#d6b35a);--onhot:light-dark(#fff,#1a0703);--bh:0px}
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e8edf0);--mut:light-dark(#4f5a61,#9fb0ba);
+--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#1a2830);
+--rule:light-dark(#c9d3d9,#2b3b44);--card:light-dark(#ffffff,#14222a);--redbg:light-dark(#fde8e7,#3a1a1a);--slbg:light-dark(#e3ecf0,#18303d);
+--p0:light-dark(#9c4a8c,#d68ac6);--p1:light-dark(#2e6f8e,#7fb6d1);--p2:light-dark(#121212,#e8edf0);--p3:light-dark(#8a6d1f,#d6b35a);--p4:light-dark(#1f7a6b,#5fc4b0);--lens:light-dark(#5b3fd0,#a996ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.08;margin:0}
-p{margin:.4em 0}
-a{color:var(--ink);text-decoration-color:var(--g);text-underline-offset:2px}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
-button:focus-visible,a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-header{background:var(--warm);color:var(--ink);border-bottom:1px solid var(--rule)}
-.hw{max-width:1600px;margin:0 auto;padding:20px 20px 0}
-header .by{font-size:13.5px;opacity:.85}
-header h1{font-size:clamp(30px,3.8vw,46px);margin:4px 0 6px}
-header p{max-width:80ch;font-size:15.5px;margin:0 0 12px}
-header p.find{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(18px,1.9vw,22px);font-weight:600;margin:0 0 4px}
-.htop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;flex-wrap:wrap}
-.htop>div:first-child{flex:1 1 520px}
-.hbs{display:flex;gap:8px;flex:none;padding-top:2px}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px;min-height:40px;border-radius:6px 6px 0 0}
-nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
-nav a:hover{color:var(--ink);background:var(--mist)}
-nav a[aria-current=page]:hover{background:var(--bg)}
-nav a.rec::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-left:7px;vertical-align:1px}
-nav a.rec{color:var(--ink)}
-.wrap{max-width:1600px;margin:0 auto;padding:0 20px}
-section[hidden]{display:none}
-.bar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);margin:0 0 10px;position:sticky;top:0;z-index:6;background:var(--bg)}
-.bar .lab{font-size:12.5px;font-weight:600;color:var(--mut);margin:0 2px 0 8px}
-.bar .lab:first-child{margin-left:0}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--card);padding:5px 11px;min-height:36px;font-size:13px;border-radius:18px}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+a{color:var(--slate)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+p{margin:.35em 0}
+.app{height:100vh;display:grid;grid-template-columns:190px minmax(0,1fr) clamp(320px,23vw,420px);grid-template-rows:auto minmax(0,1fr);
+grid-template-areas:"brand chips chips" "rail grid panel"}
+/* brand */
+.brand{grid-area:brand;padding:10px 14px 8px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
+.brand .tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:11px;padding:2px 7px;margin-bottom:6px}
+.brand h1{font-size:18px}
+/* chips */
+.chips{grid-area:chips;padding:8px 14px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 10px;align-items:start}
+.chips .lab{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);padding-top:5px}
+.row{display:flex;flex-wrap:wrap;gap:4px}
+.chip{border:1px solid var(--rule);background:var(--card);font-size:12px;padding:3px 8px;min-height:26px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip b{font-weight:600}
+.chip .st{color:var(--red);font-weight:600}
+.chip.force{border-style:dashed}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.seg{display:inline-flex;border:1px solid var(--rule);border-radius:18px;overflow:hidden}
-.seg .chip{border:0;border-radius:0}
-.seg .chip+.chip{border-left:1px solid var(--rule)}
-.bar{gap:8px 14px}
-.cg{display:inline-flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
-.cg+.cg{padding-left:14px;border-left:1px solid var(--rule)}
-.cg .lab{margin:0}
-.chip[data-f]{background:transparent}
-.chip[data-f][aria-pressed=true]{background:var(--pw);color:var(--ink);border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
-.chip[data-f][aria-pressed=true]::before{content:"✓";font-weight:700;color:var(--gd)}
-.rst{margin-left:auto;min-height:36px;padding:0 4px;font-size:13px;font-weight:600;color:var(--ink);text-decoration-color:var(--g);text-decoration:underline;text-underline-offset:3px}
-.rst:hover{color:var(--ink)}
-.tgl{position:relative;display:inline-flex;align-items:center;min-height:36px;padding:0 4px 0 40px;font-size:13px}
-.tgl::before{content:"";position:absolute;left:2px;top:50%;width:30px;height:18px;margin-top:-9px;border-radius:9px;background:var(--mut);transition:background .15s}
-.tgl::after{content:"";position:absolute;left:5px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--card);transition:transform .15s}
-.tgl[aria-pressed=true]::before{background:var(--g)}
-.tgl[aria-pressed=true]::after{transform:translateX(12px)}
-dialog .hint{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 6px}
-dialog .hint .ar{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--gd)}
-.hbtn{display:inline-flex;align-items:center;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:18px;padding:5px 14px;min-height:40px;font-size:13.5px;font-weight:600;margin:0}
-.hbtn:hover{border-color:var(--ink)}
-dialog{border:1px solid light-dark(#c9cecb,#4a524d);border-radius:8px;padding:0 24px 22px;max-height:85vh;overflow:auto;max-width:640px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(0,0,0,.65)}
-dialog h2{font-size:24px;margin:0 0 8px}
-dialog h3{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:var(--mut);margin:16px 0 6px}
-dialog p,dialog li{font-size:14.5px}
-dialog ul{padding-left:0;list-style:none;margin:0;display:grid;gap:5px}
-dialog li i{display:inline-block;width:14px;height:11px;margin-right:7px;vertical-align:-1px;border-radius:2px}
-.x{float:right;font-size:14px;font-weight:600;min-height:36px;padding:4px 10px;border:1px solid var(--rule);border-radius:18px;background:var(--bg)}
-dialog .x{position:sticky;top:12px;z-index:2;margin-top:12px}
-dialog h2{padding-top:22px}
-.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mut);margin:0 0 10px;align-items:center}
-.key i{display:inline-block;width:14px;height:11px;margin-right:5px;vertical-align:-1px;border-radius:2px}
-.lay{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:20px;align-items:start}
-.grid{display:grid;grid-template-columns:180px repeat(6,minmax(0,1fr));gap:5px}
-.ch{font-size:12.5px;font-weight:600;padding:4px 6px 6px;border-bottom:2px solid var(--ink);line-height:1.2;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;position:sticky;top:var(--bh);z-index:5;background:var(--bg)}
-.ch small{display:block;font-weight:400;color:var(--mut)}
-.ch.ax{color:var(--mut);font-weight:500}
-.grp{grid-column:1/-1;font-size:18px;font-weight:600;color:var(--ink);padding:22px 0 6px;margin-bottom:4px;border-bottom:2px solid var(--g);font-family:"Space Grotesk",sans-serif;letter-spacing:.01em}
-.grp:first-of-type{padding-top:12px}
-.rh{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 8px;border-left:3px solid var(--ink);background:var(--warm);border-radius:0 5px 5px 0;min-height:64px}
-.rh .n{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:14px;line-height:1.15}
-.rh .s{font-size:11.5px;color:var(--mut);line-height:1.25}
-.rh .star{color:var(--hotb)}
-.rh .gp{font-size:11.5px;font-weight:600;color:var(--mut);line-height:1.25;margin-top:2px}
-.rh:hover,.rh.sel{border-left-color:var(--g);background:var(--mist)}
-.c{position:relative;display:flex;flex-direction:column;gap:3px;padding:6px 7px;border-radius:5px;border:1px solid var(--rule);background:var(--card);min-height:64px;transition:opacity .15s}
-.c .tx{font-size:12.3px;line-height:1.25;font-weight:500}
-.c .ow{margin-top:auto;display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut);font-weight:600}
-.c .ow i{width:7px;height:7px;border-radius:50%;flex:none}
-.c .rl{display:none;font-size:11.5px;line-height:1.25;color:var(--mut)}
-.c .rl b{color:var(--ink);font-weight:600}
-.c .rl i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:0}
-.ra{display:inline-block;font-size:10px;font-weight:600;line-height:1.35;padding:0 5px;border-radius:3px;background:var(--g);color:#04160d;margin-right:4px}
-.L-roles .c .ow{display:none}
-.L-roles .c .rl{display:block}
-.L-roles .c .rl:first-of-type{margin-top:auto}
-.L-roles .c{border-left:4px solid var(--rc)}
-.L-roles .c.W{background:var(--pw)}
-.L-roles .c.hand{border-style:dashed;border-left-style:solid}
-.lane{display:block;width:100%;height:auto;margin:4px 0 2px}
+.chip[aria-pressed=true] .st{color:inherit}
+.chip:hover{border-color:var(--ink)}
+/* rail */
+.rail{grid-area:rail;border-right:1px solid var(--rule);padding:10px 12px;display:flex;flex-direction:column;gap:5px;overflow-y:auto}
+.rail>*{flex-shrink:0}
+.rail h2{font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:4px 0 2px}
+.party{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--rule);background:var(--card);padding:6px 8px;min-height:40px}
+.party .sq{flex:none;width:12px;height:12px;margin-top:3px}
+.party span{display:block}
+.party .nm{font-weight:600}
+.party .ds{font-size:11px;color:var(--mut);line-height:1.3}
+.party[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.party[aria-pressed=true] .ds{color:inherit;opacity:.8}
+.clear{border:1px solid var(--rule);padding:6px 9px;font-size:12.5px;min-height:32px}
+.clear[disabled]{opacity:.45;cursor:default}
+.lit-note{font-size:11.5px;color:var(--ink);font-weight:500}
+.leg{font-size:11.5px;display:grid;gap:3px}
+.leg i{display:inline-block;width:14px;height:12px;vertical-align:-1px;margin-right:6px;border:1px solid var(--rule)}
+.leg .hi{background:var(--redbg);border-left:3px solid var(--red)}
+.leg .me{background:var(--slbg);border-left:3px solid var(--slate)}
+.leg .no{background:var(--card);border-style:dashed}
+.leg .dot{width:8px;height:8px;border-radius:50%;background:var(--red);border:0;margin:0 9px 0 3px}
+.nav{border:1px solid var(--rule);padding:4px 9px;font-size:12.5px;min-height:28px}
+.nav[aria-pressed=true]{background:var(--panel);border-color:var(--ink)}
+.spacer{flex:1 1 0;min-height:4px}
+/* grid */
+.grid{grid-area:grid;display:grid;grid-template-columns:140px repeat(8,minmax(0,1fr));grid-template-rows:auto repeat(9,minmax(0,1fr));gap:5px 12px;padding:8px 14px 10px;overflow:hidden}
+.ghead{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11.5px;color:var(--mut);min-height:22px}
+.plab{display:flex;flex-direction:column;justify-content:center;border-left:3px solid var(--rule);padding:2px 8px;overflow:hidden}
+.plab .pn{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:14px;line-height:1.15}
+.plab .pk{font-size:11px;color:var(--mut)}
+.plab[aria-pressed=true]{border-left-color:var(--ink);background:var(--panel)}
+.plab.lit{border-left-color:var(--red)}
+.tile{position:relative;display:flex;flex-direction:column;gap:3px;border:1px solid var(--rule);background:var(--card);padding:5px 7px;overflow:hidden;transition:opacity .15s}
+.tile.h{background:var(--redbg);border-left:4px solid var(--red)}
+.tile.m{background:var(--slbg);border-left:4px solid var(--slate)}
+.tile.n{border-style:dashed}
+.tile .tg{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--mut);line-height:1.1}
+.tile .tg i{width:8px;height:8px;flex:none}
+.tile .tt{font-size:12px;line-height:1.2;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile:hover{border-color:var(--ink)}
+.cell{position:relative;display:flex;min-height:0}
+.cell>.tile{flex:1}
+.cell.ho::before{content:"";position:absolute;left:-10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--red);z-index:1}
+.cell.fl::after{content:"";position:absolute;left:-9px;top:50%;width:6px;border-top:1px solid var(--rule)}
+.cell.ho.fl::after{display:none}
+.grid.hl .tile{opacity:.2}
+.grid.hl .tile.lit{opacity:1;box-shadow:0 0 0 2px var(--ink)}
+.grid.hl .tile.edge{opacity:.65;box-shadow:0 0 0 2px var(--ink);outline:2px dashed var(--bg);outline-offset:-4px}
+.tile.sel{box-shadow:0 0 0 3px var(--red)!important;opacity:1!important;z-index:2}
+.tile.sel .tt{font-weight:600}
+.tile.lead{justify-content:flex-start}
+.endm{align-self:center;font-size:11px;color:var(--mut);padding-left:2px}
+.grid.cov{display:block;overflow:auto}
+.cov h2{font-size:22px;margin:2px 0 4px}
+table.mx{border-collapse:collapse;width:100%;margin-top:10px;font-size:13px}
+table.mx th,table.mx td{border:1px solid var(--rule);padding:0}
+table.mx thead th{font-weight:600;font-size:12px;padding:6px 6px;vertical-align:bottom;text-align:left;background:var(--panel)}
+table.mx tbody th{text-align:left;font-weight:500;padding:4px 8px;white-space:nowrap}
+table.mx td button{display:block;width:100%;min-height:38px;text-align:center;font-weight:600}
+table.mx td.z{color:var(--mut);text-align:center}
+table.mx td.t{text-align:center;font-weight:600;background:var(--panel)}
+.c1{background:var(--slbg)}.c2{background:light-dark(#b9d2de,#23485a)}.c3{background:var(--redbg)}.c4{background:light-dark(#f6b3ae,#6a2522)}
+table.mx td button:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.plrow{display:none}.app.pm .plrow{display:flex}.app.pm span.plab0{display:block}
+.chips .lab.plrow{padding-top:6px}.app.pm .chips .lab.plrow{display:block}
+.pc{display:inline-flex;align-items:center;white-space:nowrap;line-height:1.15;border:1px solid var(--b);color:var(--ink);background:var(--card)}
+.pc.d{background:var(--b);color:var(--bg);border-color:var(--b);font-weight:600;font-size:11.5px;padding:2px 6px}
+.pc.e{border-width:2px;font-weight:600;font-size:10.5px;padding:1px 5px}
+.pc.n{font-size:10px;padding:1px 4px}
+.pc.g{border-style:dashed;border-color:var(--mut);color:var(--mut);font-size:10px;padding:1px 4px}
+.chip.pc{min-height:28px}.chip.pc.d{font-size:12.5px;padding:4px 9px}.chip.pc.e{font-size:12px;padding:3px 8px}.chip.pc.n,.chip.pc.g{font-size:11.5px;padding:3px 8px}
+.chip.pc[aria-pressed=true]{outline:3px solid var(--red);outline-offset:1px}
+.tile .pls{display:flex;flex-wrap:nowrap;gap:3px;align-items:center;margin-top:auto;padding-top:2px}
+.tile .pls .pc{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.grid.players .tile .tt{font-size:11.5px}
+.tile .nop{font-size:11px;font-style:italic;font-weight:600;color:var(--red)}
+.tile .more{flex:none;font-size:10.5px;font-weight:600;color:var(--ink);border:1px solid var(--rule);padding:0 4px;background:var(--card)}
+.gh-r{display:flex;gap:10px;align-items:center}
+.offt{border:1px solid var(--rule);background:var(--card);padding:2px 8px;font-size:11.5px;color:var(--ink)}
+.offt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pkey{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:11px;color:var(--mut)}
+.pkey .pc{color:var(--ink)}
+.party.gk{border-style:dashed}
+.gkq{transform:rotate(45deg) scale(.85)}
+.tile .gkm{margin-left:auto;width:9px;height:9px;flex:none;background:var(--p4);transform:rotate(45deg)}
+.gkl{border-left-color:var(--p4)}
+.tens{background:var(--card);border-left:3px solid var(--red);padding:8px 10px;margin:8px 0;font-size:13.5px}
+.tens b{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.pgrid h3{margin-top:10px!important}
+ul.pl{margin:0;padding-left:16px}ul.pl li{font-size:13px;margin:2px 0}
+.se .big{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:600}
+/* popover */
+/* overview */
+.bd{font-size:10.5px;font-weight:600;padding:1px 5px;border:1px solid var(--rule);color:var(--mut)}
+.bd.H{background:var(--red);border-color:var(--red);color:#fff}
+ul.how{list-style:none;padding:0;margin:0}
+ul.how li{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--rule);font-size:13px}
+ul.how li b{font-size:12px}
+/* panel */
+.panel{grid-area:panel;border-left:1px solid var(--rule);background:var(--panel);overflow-y:auto;padding:16px 18px 24px}
+.panel .kick{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.panel h2{font-size:23px;margin:4px 0 8px}
+.panel h3{font-family:Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px}
+.panel p,.panel li{font-size:14px}
+.ptag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;margin-right:10px}
+.ptag i{width:10px;height:10px}
+.ho-line{font-size:13px;margin:6px 0;padding:6px 9px;background:var(--card);border-left:3px solid var(--red)}
+details.pain{border:1px solid var(--rule);background:var(--card);margin:8px 0}
+details.pain summary{padding:9px 11px;cursor:pointer;font-weight:500;list-style:none;display:flex;gap:8px;align-items:flex-start;min-height:40px}
+details.pain summary::-webkit-details-marker{display:none}
+details.pain summary::after{content:"+";margin-left:auto;font-weight:600;color:var(--mut)}
+details.pain[open] summary::after{content:"\2212"}
+details.pain .body{padding:0 11px 11px;font-size:13.5px}
+.sev{flex:none;font-size:10.5px;font-weight:600;padding:2px 6px;margin-top:1px}
+.sev.h{background:var(--red);color:#fff}.sev.m{background:var(--slate);color:#fff}
+.mini{display:inline-flex;align-items:center;font-size:12px;border:1px solid var(--rule);background:var(--panel);padding:2px 7px;margin:3px 4px 0 0}
+.mini:hover{border-color:var(--ink)}
+.ev{font-size:12.5px;color:var(--mut);margin-top:6px}
+.gap{background:var(--card);border-left:3px solid var(--red);padding:7px 10px;margin:6px 0;font-size:13.5px}
+.gap b{color:var(--red)}
+.se{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:8px 0}
+.se div{background:var(--card);padding:8px 10px;font-size:13px}
+.se b{display:block;font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:8px 0}
+.rate div{background:var(--card);padding:8px 10px;font-size:12px;color:var(--mut)}
+.rate b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:22px;color:var(--ink)}
+.rate b.H{color:var(--red)}
+ul.lk{list-style:none;padding:0;margin:0}
+ul.lk li{margin:4px 0}
+.lkb{display:block;width:100%;border:1px solid var(--rule);background:var(--card);padding:6px 9px;font-size:13px}
+.lkb:hover{border-color:var(--ink)}
+.lkb small{display:block;color:var(--mut);font-size:11.5px}
+.navrow{display:flex;gap:6px;margin-top:14px}
+.navrow button{border:1px solid var(--rule);background:var(--card);padding:6px 10px;font-size:13px;min-height:34px}
+.navrow button[disabled]{opacity:.4;cursor:default}
+.note{font-size:12.5px;color:var(--mut)}
+ol.src{padding-left:20px}ol.src li{font-size:13px;margin:5px 0}
+@media (max-width:1150px),(max-height:620px){.app{height:auto;min-height:100vh}.grid{overflow:visible;grid-template-rows:auto repeat(9,minmax(84px,auto))}.panel{max-height:none}}
+/* lenses */
+.lensrow{align-items:stretch}
+.lgrp{font-size:10.5px;font-weight:600;color:var(--mut);align-self:center;margin:0 2px 0 6px}.lgrp:first-child{margin-left:0}
+.lp{border:1px solid var(--rule);background:var(--card);font-size:12px;padding:2px 8px;min-height:26px;display:inline-flex;flex-direction:column;justify-content:center;line-height:1.1;text-align:left;border-radius:13px}
+.lp b{font-weight:600}.lp small{font-size:10px;color:var(--mut)}
+.lp:hover{border-color:var(--ink)}
+.lp[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.lp[aria-pressed=true] small{color:inherit;opacity:.8}
+.lp.ch[aria-pressed=true]{background:var(--lens);border-color:var(--lens);color:#fff}
+.tile.na{opacity:.22;border-style:dashed}
+.grid.hl .tile.na.lit{opacity:.5}
+.sb{font-size:10px;line-height:1;font-weight:700}
+.sb.up{color:var(--red)}.sb.dn{color:var(--p1)}
+.tile .sb{position:absolute;top:3px;right:4px;font-size:11px}
+.tile.chm{outline:2px solid var(--lens);outline-offset:-2px}
+.tile .mtag{margin-left:auto;margin-right:12px;font-size:9px;font-weight:700;letter-spacing:.03em;color:var(--red);border:1px solid var(--red);padding:0 3px;line-height:12px}
+.ghead{flex-wrap:wrap}
+.ln b{font-weight:600}
+.claim{border:1px dashed var(--red);color:var(--red);padding:0 5px;font-size:10.5px;font-weight:600}
+.lensl{border-left:3px solid var(--ink);background:var(--panel);padding:5px 8px;margin:6px 0;font-size:12.5px}
+.lensl.ch{border-left-color:var(--p1)}
+.lensl .note{display:inline}
+.mtch{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px}
+.mtch .side{border:1px solid var(--rule);padding:6px 8px;background:var(--card)}
+.mtch .side>b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin-bottom:3px}
+.mtch .side div{margin:3px 0}.mtch i{font-style:normal;font-weight:600;display:block}
+ul.mm{list-style:none;padding:0;margin:4px 0;font-size:12.5px}
+ul.mm li{border-bottom:1px solid var(--rule);padding:5px 0}
+ul.mm .pair{display:block;font-weight:600}
+.gp,.sev.gp{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;border:1px dashed var(--red);color:var(--red);padding:0 4px;margin-right:4px}
+/* state bar, help */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.brand .tab{margin-bottom:0}
+.helpbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);padding:3px 9px 3px 4px;font-size:12px;font-weight:600;min-height:26px}
+.helpbtn span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:11px}
+.helpbtn:hover{background:var(--panel)}
+.helpbtn.pulse{box-shadow:0 0 0 3px var(--slbg)}
+.ghead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.state{display:flex;flex-wrap:wrap;align-items:center;gap:4px;flex:1 1 auto}
+.stl{font-size:11px;font-weight:600;color:var(--mut);margin-right:2px}
+.hint{font-size:11.5px;color:var(--mut)}
+.sp{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--ink);background:var(--card);font-size:11.5px;font-weight:500;padding:1px 7px;min-height:22px}
+.sp.lz.ch{border-color:var(--lens);color:var(--lens)}
+.sp:hover{background:var(--panel)}
+.reset{font-size:11.5px;font-weight:600;color:var(--red);padding:1px 6px;min-height:22px;text-decoration:underline;text-underline-offset:2px}
+.lensnote{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:3px 12px;align-items:center;font-size:11.5px;color:var(--ink)}
+.lensnote:empty{display:none}
+.lensnote .mini{margin:0;font-size:11px;padding:0 6px}
+.guide{border:1px solid var(--ink);padding:6px 10px;font-size:13px;font-weight:600;margin-top:8px}
+.guide:hover{background:var(--card)}
+.help{position:fixed;inset:0;z-index:40;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:24px}
+.help[hidden]{display:none}
+.hbox{position:relative;width:min(980px,100%);max-height:calc(100vh - 48px);overflow-y:auto;background:var(--bg);border:1px solid var(--ink);box-shadow:0 20px 50px rgb(0 0 0/.35);padding:20px 24px 18px}
+.hbox h2{font-size:24px;margin:0 0 2px}
+.hbox .sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+.hx{position:absolute;top:10px;right:12px;font-size:22px;line-height:1;padding:4px 8px;color:var(--mut)}
+.hx:hover{color:var(--ink)}
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hc{border:1px solid var(--rule);background:var(--card);padding:10px 12px}
+.hc h3{font-family:Inter,sans-serif;font-size:12.5px;font-weight:600;margin:0 0 6px;display:flex;align-items:center;gap:7px}
+.hc h3 .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:10.5px;flex:none}
+.hc p{font-size:12.5px;margin:4px 0 0;color:var(--ink)}
+.hv{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11px}
+.hv .t{display:inline-block;border:1px solid var(--rule);background:var(--card);padding:3px 6px;font-size:10.5px;font-weight:500}
+.hv .t.h{background:var(--redbg);border-left:4px solid var(--red)}.hv .t.m{background:var(--slbg);border-left:4px solid var(--slate)}.hv .t.n{border-style:dashed}
+.hv .t.na{opacity:.3;border-style:dashed}.hv .t.ol{outline:2px solid var(--lens);outline-offset:-2px}.hv .t.lt{box-shadow:0 0 0 2px var(--ink)}.hv .t.ed{box-shadow:0 0 0 2px var(--ink);outline:2px dashed var(--bg);outline-offset:-4px;opacity:.75}
+.hv .dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.hv .dia{width:9px;height:9px;background:var(--p4);transform:rotate(45deg)}
+.hv .lab{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;padding:0 4px}
+.hv .lab.gp{border:1px dashed var(--red);color:var(--red)}.hv .lab.jd{border:1px solid var(--rule);color:var(--mut)}.hv .lab.cl{border:1px dashed var(--red);color:var(--red)}
+.hv kbd,.hfoot kbd{font:600 10.5px Inter,sans-serif;border:1px solid var(--rule);border-bottom-width:2px;padding:0 4px;background:var(--card)}
+.hfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:12.5px;color:var(--mut)}
+.hfoot .ok{background:var(--ink);color:var(--bg);font-weight:600;padding:7px 16px;min-height:34px}
+@media (max-width:900px){.hgrid{grid-template-columns:1fr 1fr}}
+/* navigation */
+[hidden]{display:none!important}
+.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:none}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:8px 16px;border-bottom:1px solid var(--rule);background:var(--bg)}
+.top .brand{grid-area:auto;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0;border:0}
+.top .brand h1{font-size:19px;white-space:nowrap}
+.tabs{display:flex;gap:0;align-self:center;margin:0}
+.tabs [role=tab]{padding:0 16px;font-size:14px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--ink);min-height:36px}
+.tabs [role=tab]+[role=tab]{border-left:0}
+.tabs [role=tab]:hover{background:var(--panel)}
+.tabs [role=tab][aria-selected=true]{color:var(--bg);background:var(--ink)}
+.tools{margin-left:auto;display:flex;gap:6px;align-items:center}
+.tbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--card);padding:4px 10px;font-size:12.5px;font-weight:600;min-height:32px}
+.tbtn:hover{border-color:var(--ink)}
+.tbtn[aria-expanded=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tbtn .cnt,.cntk{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:10.5px;padding:0 5px}
+.helpbtn{border-color:var(--rule);padding:4px 10px 4px 5px}
+.bar2{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:5px 16px;min-height:34px;border-bottom:1px solid var(--rule);font-size:12px;background:var(--bg)}
+.bar2 .hint{color:var(--mut);font-size:12px}
+.fchip{display:inline-flex;align-items:stretch;border:1px solid var(--ink);background:var(--card);font-size:12px}
+.fchip>button{padding:1px 4px 1px 8px;min-height:24px}
+.fchip>button+button{padding:0 7px;border-left:1px solid var(--rule);font-size:14px;line-height:1}
+.fchip>button:hover{background:var(--panel)}
+.fchip.lz{border-color:var(--lens)}.fchip.lz>button:first-child{color:var(--lens);font-weight:600}
+.bar2 .lit-note{margin-left:6px}
+.bar2 .lensnote{flex:1 1 auto;font-size:11.5px}
+.bar2 .reset{margin-left:auto}
+.main{position:relative;min-height:0;display:flex;flex-direction:column}
+.main>*{flex:1 1 auto;min-height:0}
+.grid{grid-area:auto;grid-template-columns:170px repeat(8,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));padding:10px 16px 12px}
+.ov{grid-area:auto;border:0;background:var(--bg);padding:22px 28px 30px;overflow-y:auto}
+.ovg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;max-width:1400px}
+.ov h2{font-size:30px}
+.ov .lede{font-size:16px;max-width:62ch}
+.ovcta{display:flex;gap:8px;margin:12px 0 6px}
+.ovcta button{border:1px solid var(--ink);padding:7px 14px;font-weight:600;font-size:13.5px;min-height:36px}
+.ovcta .pri{background:var(--ink);color:var(--bg)}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.pcard{border:1px solid var(--rule);background:var(--card);padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.pcard .nm{font-weight:600;display:flex;align-items:center;gap:7px}.pcard .nm i{width:11px;height:11px;flex:none}
+.pcard .ds{font-size:12.5px;color:var(--mut)}
+.pcard .ac{display:flex;gap:6px;margin-top:auto;padding-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats>div,.stats>button{text-align:left;border:1px solid var(--rule);background:var(--card);padding:8px 10px;font-size:12px;color:var(--mut)}
+.stats b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:24px;color:var(--ink);line-height:1.1}
+.drawer{position:fixed;top:var(--top,90px);right:0;bottom:0;width:clamp(360px,31vw,500px);z-index:30;border-left:1px solid var(--ink);box-shadow:-14px 0 34px rgb(0 0 0/.22);animation:din .18s ease-out}
+@keyframes din{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}
+.dh{position:sticky;top:-16px;margin:-16px -18px 8px;padding:8px 10px 6px 18px;background:var(--panel);display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--rule);z-index:1}
+.dh .kick{flex:1}
+.dx{font-size:22px;line-height:1;padding:2px 8px;color:var(--mut)}.dx:hover{color:var(--ink)}
+.fmenu{position:fixed;top:var(--top,90px);right:12px;z-index:35;width:min(1080px,calc(100vw - 24px));max-height:calc(100vh - var(--top,90px) - 12px);overflow-y:auto;background:var(--bg);border:1px solid var(--ink);box-shadow:0 18px 44px rgb(0 0 0/.3);padding:14px 18px 16px}
+.fhead{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.fhead h2{font-size:20px}.fhead .note{flex:1;margin:0;font-size:12.5px;color:var(--mut)}
+.fdone{background:var(--ink);color:var(--bg);font-weight:600;padding:5px 14px;min-height:30px}
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fcols h3{font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:12px 0 5px}
+.fcols section>h3:first-child{margin-top:2px}
+.fo{display:flex;align-items:stretch;gap:2px;margin:2px 0}
+.fopt{flex:1;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--rule);background:var(--card);padding:3px 9px;min-height:30px;font-size:12.5px}
+.fopt .fl{display:flex;align-items:center;gap:6px}
+.fopt small{font-size:10.5px;color:var(--mut)}
+.fopt:hover{border-color:var(--ink)}
+.fopt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.fopt[aria-pressed=true] small{color:inherit;opacity:.8}
+.fopt.lz[aria-pressed=true]{background:var(--lens);border-color:var(--lens);color:#fff}
+.fopt .sq{width:10px;height:10px;flex:none}
+.fab{border:1px solid var(--rule);background:var(--panel);font-size:11px;padding:0 8px;color:var(--mut)}
+.fab:hover{border-color:var(--ink);color:var(--ink)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:1px solid var(--rule);background:var(--card);padding:5px 9px;margin:2px 0;min-height:32px;font-size:12.5px;font-weight:500}
+.sw .tk{width:30px;height:16px;border-radius:8px;background:var(--rule);position:relative;flex:none}
+.sw .tk::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--bg);transition:left .12s}
+.sw[aria-pressed=true] .tk{background:var(--red)}.sw[aria-pressed=true] .tk::after{left:16px}
+.kbox{width:min(860px,100%)}
+.kgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:10px}
+.kgrid h3{font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.kl{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:5px 0}
+.kl .t{display:inline-block;border:1px solid var(--rule);background:var(--card);padding:2px 6px;font-size:10.5px;min-width:40px;text-align:center}
+.kl .t.h{background:var(--redbg);border-left:4px solid var(--red)}.kl .t.m{background:var(--slbg);border-left:4px solid var(--slate)}.kl .t.n{border-style:dashed}
+.kl .t.na{opacity:.3;border-style:dashed}.kl .t.ol{outline:2px solid var(--lens);outline-offset:-2px}.kl .t.lt{box-shadow:0 0 0 2px var(--ink)}.kl .t.ed{box-shadow:0 0 0 2px var(--ink);outline:2px dashed var(--bg);outline-offset:-4px;opacity:.75}
+.kl .sq{display:inline-block;width:11px;height:11px}
+.kl .dot{width:8px;height:8px;border-radius:50%;background:var(--red);margin:0 16px}
+.kl .dia{width:10px;height:10px;background:var(--p4);transform:rotate(45deg);margin:0 15px}
+.kl .lab{display:inline-block;font-size:10px;font-weight:700;padding:0 4px}
+.kl .lab.mt{color:var(--red);border:1px solid var(--red)}.kl .lab.gp{border:1px dashed var(--red);color:var(--red);text-transform:uppercase}
+.hv .t.lt{box-shadow:0 0 0 2px var(--ink)}
+@media (max-width:1150px),(max-height:620px){.grid{overflow:visible;grid-template-rows:repeat(9,minmax(84px,auto))}.ovg{grid-template-columns:1fr}.fcols{grid-template-columns:1fr 1fr}.kgrid{grid-template-columns:1fr 1fr}.top{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* filter row with one dropdown per group, side peek detail */
+.fbar{gap:6px;padding:6px 16px;position:relative;z-index:20}
+.fbar .flab{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-right:2px}
+.dd{position:relative;display:inline-flex}
+.ddb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--card);padding:3px 10px;min-height:30px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.ddb:hover{border-color:var(--ink)}
+.ddb .cv{font-size:10px;opacity:.6}
+.ddb .v{font-weight:500;max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd.on .ddb{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dd.on.lz .ddb{background:var(--lens);border-color:var(--lens);color:#fff}
+.dd.on .ddb .v::before{content:": "}
+.ddx{display:none;border:1px solid var(--ink);border-left:0;background:var(--ink);color:var(--bg);padding:0 8px;font-size:15px;line-height:1}
+.dd.on .ddx{display:inline-block}.dd.on.lz .ddx{background:var(--lens);border-color:var(--lens);color:#fff}
+.dd.on .ddx:hover{opacity:.8}
+.ddb[aria-expanded=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.ddm{position:absolute;top:calc(100% + 6px);left:0;z-index:40;width:330px;max-height:calc(100vh - var(--top,90px) - 24px);overflow-y:auto;background:var(--bg);border:1px solid var(--ink);box-shadow:0 14px 36px rgb(0 0 0/.28);padding:10px 12px 12px}
+.ddm.wide{width:440px}
+.ddm .mh{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.ddm .mh b{font-size:13px}
+.ddm .mh .clr{margin-left:auto;font-size:11.5px;color:var(--mut);text-decoration:underline;padding:0 2px}
+.ddm .mh .clr:hover{color:var(--ink)}
+.ddm .note{font-size:11.5px;color:var(--mut);margin:0 0 6px}
+.ddm h4{font-family:Inter,sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:10px 0 4px}
+.fbar .fstat{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;flex:1 1 260px;margin-left:8px;font-size:12px}
+.fbar .fstat .lensnote{font-size:11.5px}
+.fbar .reset{margin-left:auto;min-height:32px;padding:0 10px;font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--ink);text-decoration:none;background:var(--card)}
+.fbar .reset:hover{background:var(--panel)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr)}
+.main>#ov,.main>#grid,.main>#cov{grid-column:1;grid-row:1;min-height:0}
+.drawer{position:relative;top:auto;right:auto;bottom:auto;grid-column:2;grid-row:1;width:clamp(340px,28vw,460px);min-height:0;overflow-y:auto;z-index:auto;border-left:1px solid var(--ink);box-shadow:none;animation:din .16s ease-out}
+.fab{width:28px;flex:none;display:grid;place-items:center;border:0;background:transparent;padding:0;color:var(--mut);font-size:15px;line-height:1}
+.fab:hover,.fab:focus-visible{color:var(--ink);background:var(--panel)}
+@media (max-width:1150px){.main{grid-template-columns:minmax(0,1fr)}.drawer{position:fixed;top:var(--top,90px);right:0;bottom:0;z-index:30;box-shadow:-14px 0 34px rgb(0 0 0/.22)}}
+
+/* plain title, view descriptions, overview cards */
+.app{grid-template-rows:auto auto auto minmax(0,1fr)}
+.top .brand{align-items:baseline}
+.top .brand h1{font-size:25px;line-height:1.1}
+.top .brand .h1s{display:block;font-family:inherit;font-weight:500;font-size:14.5px;color:var(--mut);letter-spacing:0;margin-top:1px}
+.top .tabs{justify-self:center}
+.top .tools{justify-self:end}
+.vdesc{margin:0;padding:12px 16px;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;color:var(--mut);border-bottom:1px solid var(--rule);background:var(--bg)}
+.vdesc b{color:var(--ink);font-weight:600}
+.ov h2{font-size:27px;max-width:30ch;line-height:1.2}
+.ov .lede{font-size:15.5px;max-width:66ch;margin:10px 0 0}
+.ov h3{margin-top:22px}
+@media (max-width:1150px){}
+
+/* color by weight or evidence, evidence block */
+:root{--evbg:light-dark(#dcefe9,#163a33)}
+.grid.cb-weight .tile{background:var(--card);border-left:4px solid var(--rule)}
+.grid.cb-weight .tile.w3{background:var(--red);border-left-color:var(--red);color:#fff}
+.grid.cb-weight .tile.w3 .tg{color:#fff}
+.grid.cb-weight .tile.w2{background:var(--redbg);border-left-color:var(--red)}
+.grid.cb-weight .tile.w1{background:var(--card);border-left:4px solid color-mix(in srgb,var(--red) 40%,transparent)}
+.grid.cb-weight .tile.w0,.grid.cb-ev .tile.ev-n{background:var(--card);border-left:1px dashed var(--rule);border-style:dashed}
+.grid.cb-ev .tile.ev-s{background:var(--evbg);border-left:4px solid var(--p4)}
+.grid.cb-ev .tile.ev-j{background:repeating-linear-gradient(135deg,var(--card) 0 6px,var(--panel) 6px 9px);border-left:4px solid var(--mut)}
+.dd[data-g=cb] .ddb .v::before{content:": "}
+.fsep{width:1px;align-self:stretch;background:var(--rule);margin:2px 4px}
+.cleg{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--mut)}
+.cleg i{width:14px;height:12px;display:inline-block;border:1px solid var(--rule);margin-left:6px}
+.cleg i:first-child{margin-left:0}
+.cleg .w3{background:var(--red);border-color:var(--red)}.cleg .w2{background:var(--redbg);border-left:3px solid var(--red)}.cleg .w1{background:var(--card);border-left:3px solid color-mix(in srgb,var(--red) 40%,transparent)}.cleg .w0{border-style:dashed}
+.cleg .ev-s{background:var(--evbg);border-left:3px solid var(--p4)}.cleg .ev-j{background:repeating-linear-gradient(135deg,var(--card) 0 3px,var(--panel) 3px 5px);border-left:3px solid var(--mut)}
+.evb{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:10px 0}
+.evb div{border:1px solid var(--rule);background:var(--card);padding:6px 8px;font-size:11px;color:var(--mut);display:flex;flex-direction:column}
+.evb b{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em}
+.evb .big{font-family:"Source Serif 4",Georgia,serif;font-size:18px;color:var(--ink);line-height:1.2}
+
+/* dialogs */
+.top .brand .abtn{font:inherit;font-size:11.5px;color:var(--mut);background:none;border:1px solid transparent;border-radius:999px;padding:2px 8px;cursor:pointer;white-space:nowrap}
+.top .brand .abtn:hover,.top .brand .abtn:focus-visible{color:var(--ink);border-color:var(--rule)}
+.abox{width:min(560px,100%)}
+.abox dl{display:grid;grid-template-columns:130px 1fr;gap:8px 14px;margin:14px 0 4px;font-size:14px}
+.abox dt{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.abox dd{margin:0}
+.abox .stat{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--evbg,rgb(0 0 0/.06));margin-right:6px}
+
+
+/* public version: start page, role views, footer */
+.top .brand .by{font-size:12px;color:var(--mut);white-space:nowrap}
+.ov{padding:20px 28px 26px}
+.story{max-width:1400px}
+.story .pf{font-size:13.5px;color:var(--mut);margin:0 0 12px;padding:6px 10px;border-left:3px solid var(--slate);background:var(--panel);max-width:84ch}
+.story .pf b{color:var(--ink)}
+.story .kick{font-size:12px;font-weight:600;color:var(--red);letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+.story .sh{font-size:clamp(26px,2.6vw,34px);max-width:30ch;line-height:1.22;margin:0 0 10px}
+.story .slede{font-size:16px;max-width:70ch;color:var(--mut);margin:0 0 12px}
+.story .ph{margin:20px 0 4px}
+.rcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0 4px}
+.rcard{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1px solid var(--rule);background:var(--card);padding:10px 14px;min-height:44px}
+.rcard:hover,.rcard:focus-visible{border-color:var(--ink)}
+.rcard .pn{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:17px}
+.rcard .pd{font-size:13px}
+.rcard .pv{font-size:12px;color:var(--mut)}
+.scards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.scard{border:1px solid var(--rule);background:var(--card);padding:12px 14px}
+.scard h3{margin:0 0 6px}
+.scard .big{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:28px;font-weight:600;line-height:1.1}
+.scard p{margin:6px 0;font-size:13.5px}
+.scard.gapc{border-top:3px solid var(--red)}
+.scard .lab{display:inline-block;font-family:Inter,system-ui,sans-serif;font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:0 5px;border:1px solid var(--rule);color:var(--mut);vertical-align:2px}
+.flow{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:5px}
+.flow li{display:flex;gap:8px;align-items:baseline;font-size:13.5px}
+.flow b{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--panel);font-size:11px}
+.lkt{text-decoration:underline;text-underline-offset:2px}
+.lkt:hover{color:var(--red)}
+.story .ovg{margin-top:14px}
+.foot{margin-top:26px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--mut);max-width:1400px}
+.foot .fli{color:inherit;text-underline-offset:2px}
+.vrow{background:var(--bg)}
+.pbn{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:6px 16px;font-size:12.5px;background:var(--slbg);border-bottom:1px solid var(--rule)}
+.pbn[hidden]{display:none}
+.pbn button{font-size:12px;border:1px solid var(--ink);background:var(--bg);padding:2px 10px;min-height:28px}
+.tabs [role=tab].rec::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-left:7px;vertical-align:1px}
+.rate.r1{grid-template-columns:1fr}
+.bbox{width:min(760px,100%)}
+.bbox p{max-width:none}
+.bbox ul{margin:4px 0 10px;padding-left:18px}
+.bbox li{margin:5px 0;font-size:13.5px}
+.bbox h3{margin:14px 0 2px}
+body[data-view=start] .app>.vrow,body[data-view=start] .app>.bar2{display:none}
+.ovcta .pri.big{font-size:15px;padding:10px 20px;min-height:44px}
+.story .scard h3{font-size:16px}
+.story .scard p{font-size:14.5px}
+.story .scard .mini{font-size:13px;font-weight:600;padding:4px 10px;margin-top:8px;min-height:32px;border-color:var(--ink);background:var(--card)}
+.stats>button:hover{border-color:var(--ink)}
+ol.spine{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:6px 0 4px;counter-reset:sp}
+ol.spine li{display:flex;align-items:center;gap:6px;counter-increment:sp}
+ol.spine li+li::before{content:"\203A";color:var(--mut);font-size:18px}
+ol.spine button{border:1px solid var(--rule);background:var(--card);padding:6px 10px;font-size:13.5px;min-height:36px}
+ol.spine button::before{content:counter(sp) ". ";color:var(--mut)}
+ol.spine button:hover{border-color:var(--ink)}
+.foot .fbuilt{font:inherit;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;margin-left:6px}
+ol.vsteps,ol.hsteps{margin:0;padding:0;list-style:none;counter-reset:vs;display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--ink)}
+ol.vsteps li,ol.hsteps li{counter-increment:vs;display:flex;gap:7px;align-items:baseline}
+ol.vsteps li::before,ol.hsteps li::before{content:counter(vs);flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:11.5px;font-weight:700}
+ol.hsteps{flex-direction:column;gap:12px;font-size:15px;margin:10px 0 16px}
+.vdesc .vlink{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;margin-left:auto;min-height:28px}
+.tbtn.qbtn{width:34px;min-height:34px;padding:0;justify-content:center;border-radius:50%;font-weight:700}
+.tbtn.qbtn span{background:none!important;color:inherit!important;font-size:15px}
+.story .sfor{margin:-4px 0 12px;font-size:15px}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin:16px 0 6px;align-items:start}
+.sample{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;border:1px solid var(--ink);background:var(--card);padding:14px 16px;box-shadow:4px 4px 0 var(--rule)}
+.sample:hover{background:var(--panel)}
+.sample .slab{font-size:12px;font-weight:600;color:var(--mut)}
+.sample .stt{font-family:"Source Serif 4",Georgia,serif;font-size:19px;font-weight:600}
+.sample .smeta{font-size:13px;color:var(--mut)}
+.sample .spain{font-size:14px;display:flex;gap:6px;align-items:baseline}
+.sample .sev{font-size:11px;padding:0 5px;border:1px solid currentColor}
+.sample .sev.h{color:var(--red)}
+.sample .stools{font-size:13.5px}
+.sample .sgo{font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;margin-top:2px}
+ul.acts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.acts button{width:100%;text-align:left;border:1px solid var(--rule);background:var(--card);padding:10px 14px;font-size:15px;font-weight:600;min-height:44px}
+ul.acts button::after{content:" \2192";color:var(--mut)}
+ul.acts button:hover{border-color:var(--ink)}
+.story .nx{margin:0 0 10px;font-size:14px}
+@media (max-width:760px){.sgrid{grid-template-columns:1fr}}
+details.more{margin:22px 0 0;border-top:1px solid var(--rule);padding-top:10px}
+details.more>summary{cursor:pointer;font-weight:600;font-size:14.5px;min-height:32px}
+details.more[open]>summary{margin-bottom:6px}
+@media (max-width:900px){.top{grid-template-columns:1fr auto}.top .tabs{grid-column:1/-1;grid-row:2}}
+@media (max-width:760px){.top .brand h1{white-space:normal}}
+@media (max-width:1150px){.scards{grid-template-columns:1fr}.ov{padding:16px 16px 22px}}
+@media (max-width:1150px),(max-height:620px){.app>.top,.app>.vrow,.app>.bar2{position:sticky;z-index:20}.app>.top{top:0}.app>.vrow{top:var(--h1,0px)}.app>.bar2{top:calc(var(--h1,0px) + var(--h2,0px))}}
+
+/* one page: intro, pain points panel, theme toggle, phone layout */
+.app{display:block;height:auto;min-height:100vh}
+.top{display:flex;align-items:center;gap:16px;padding:12px 20px;border-bottom:1px solid var(--rule)}
+.top .brand h1{font-size:32px;line-height:1.05;white-space:normal}
+.top .brand .h1s{font-size:15.5px;margin-top:4px}
+.top .tools{margin-left:auto}
+.thbtn span{font-size:14px}
+.intro{border-bottom:1px solid var(--rule);background:var(--bg)}
+.inw{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;padding:16px 20px 18px 20px;max-width:1600px}
+.ilab{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.ilede{font-size:17px;line-height:1.45;margin:0 0 4px;max-width:62ch}
+.ifor{font-size:14px;color:var(--mut);margin:0 0 12px}
+ol.isteps{flex-direction:column;gap:7px;font-size:14px}
+.ih{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.ient+.ient{margin-top:14px}
+.ient.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.irole{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.irole .rcard{padding:8px 12px}
+.irole .rcard .pn{font-size:16px}
+.irole .rcard .pd{font-size:12.5px;color:var(--mut)}
+.irole .rcard[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--panel)}
+.ipick{width:100%;display:flex;justify-content:space-between;gap:8px;border:1px solid var(--rule);background:var(--card);padding:9px 12px;font-size:13.5px;font-weight:500;min-height:42px}
+.ipick:hover{border-color:var(--ink)}
+.ix{position:absolute;top:10px;right:12px;font-size:24px;line-height:1;padding:4px 9px;color:var(--mut)}
+.ix:hover{color:var(--ink)}
+.vrow .vdesc{padding:10px 20px}
+.fbar{position:sticky;top:0;z-index:20;padding:7px 20px}
+.ppb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);background:var(--card);padding:3px 12px;min-height:30px;font-size:12.5px;font-weight:600}
+.ppb::before{content:"";width:10px;height:10px;background:var(--red)}
+.ppb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ppb:hover{background:var(--panel)}.ppb[aria-pressed=true]:hover{background:var(--ink)}
+.shh,.mbar,.shbd,.pabout,.dback,.prow .plc:empty,.prow .chev{display:none}
+.ddm{max-height:min(70vh,560px)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;align-items:start}
+.mapcol{grid-column:1;grid-row:1;min-width:0}
+.prow{display:contents}
+.grid{display:grid;grid-template-rows:repeat(9,minmax(58px,1fr));min-height:calc(100vh - var(--gt,170px));overflow:visible}
+.prow .plc{font-size:11px;font-weight:600;color:var(--red)}
+.drawer{position:sticky;top:var(--barh,46px);right:auto;bottom:auto;grid-column:2;grid-row:1;align-self:start;height:calc(100vh - var(--barh,46px));overflow-y:auto;z-index:5}
+.footw .foot{margin:0;padding:10px 20px 18px;max-width:none}
+.pp{border-bottom:1px solid var(--rule);background:var(--panel);padding:12px 20px 10px}
+.pph{display:flex;gap:16px;align-items:flex-start;position:relative;padding-right:40px}
+.pph h2{font-size:20px;margin:0 0 3px}
+.pph p{margin:0 0 8px;font-size:13.5px;max-width:100ch}
+.pph .ix{top:-4px;right:0}
+.ppc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.ppcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;border:1px solid var(--rule);background:var(--card);padding:6px 10px;text-align:left}
+.ppcard:hover{border-color:var(--ink)}
+.ppcard[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.ppn{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ppn b{display:inline-grid;place-items:center;min-width:18px;height:18px;background:var(--ink);color:var(--bg);font-size:11px;margin-right:4px}
+.ppm{grid-column:1;font-size:11.5px;color:var(--mut)}
+.pps{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:repeat(9,15px);gap:2px}
+.pps i{display:grid;place-items:center;height:15px;font-style:normal;font-size:9.5px;font-weight:700;border:1px solid var(--rule);background:var(--bg)}
+.pps i.c1{background:var(--slbg)}.pps i.c2{background:light-dark(#b9d2de,#23485a)}.pps i.c3{background:var(--redbg)}.pps i.c4{background:light-dark(#f6b3ae,#6a2522)}
+.pp>.note{margin:8px 0 0;font-size:12px}
+@media (max-width:1150px){
+ .grid{grid-template-rows:repeat(9,minmax(72px,auto));min-height:0}
+ .drawer{position:fixed;top:0;right:0;bottom:0;height:auto;width:min(460px,92vw);z-index:45;box-shadow:-14px 0 34px rgb(0 0 0/.22)}
+ .inw{grid-template-columns:1fr;gap:16px}
+}
+@media (max-width:760px){
+ .top{flex-wrap:wrap;padding:10px 14px;gap:8px}
+ .top .brand h1{font-size:27px}
+ .top .tools{margin-left:0}
+ .inw{padding:14px 44px 16px 14px}
+ .ilede{font-size:16px}
+ .irole,.ient.two{grid-template-columns:1fr}
+ .vrow .vdesc{padding:10px 14px}
+ .vdesc .vlink{margin-left:0}
+ .mbar{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:20;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--rule)}
+ .mbar .mfb{border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;padding:0 14px;min-height:40px;font-size:14px}
+ .mbar .ppb{min-height:40px;font-size:14px}
+ .mbar .mstat{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--red)}
+ .fbar{display:none}
+ body.sheet .fbar{display:block;position:fixed;top:auto;left:0;right:0;bottom:0;z-index:60;max-height:82vh;overflow-y:auto;padding:0 14px 16px;border-top:1px solid var(--ink);box-shadow:0 -16px 40px rgb(0 0 0/.3);background:var(--bg)}
+ body.sheet .shbd{display:block;position:fixed;inset:0;z-index:55;background:rgb(0 0 0/.4)}
+ .fbar .shh{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);padding:12px 0 8px;margin-bottom:4px;border-bottom:1px solid var(--rule);z-index:2}
+ .fbar .shh b{font-size:16px}
+ .fbar .shdone{background:var(--ink);color:var(--bg);font-weight:600;padding:0 16px;min-height:40px}
+ .fbar .ppb,.fbar .fsep,.fbar .flab{display:none}
+ .fbar .dd{display:flex;flex-wrap:wrap;width:100%;margin:6px 0}
+ .fbar .ddb{flex:1;min-height:44px;font-size:14px}
+ .fbar .ddm{position:static;width:100%;max-height:none;box-shadow:none;margin-top:4px}
+ .fbar .fstat{margin:10px 0 0;flex:none}
+ .fbar .reset{display:block;width:100%;margin:10px 0 0;min-height:44px;text-align:center}
+ .grid{display:block;padding:10px 14px;min-height:0}
+ .prow{display:block;border:1px solid var(--rule);background:var(--card);margin:0 0 8px}
+ .prow>.plab{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 10px;width:100%;border-left:4px solid var(--rule);padding:10px 12px;min-height:56px}
+ .prow>.plab .pn{grid-column:1;font-size:16px}.prow>.plab .pk{grid-column:1}
+ .prow>.plab .plc{grid-column:2;grid-row:1/3;display:block}
+ .prow .chev{display:block;grid-column:3;grid-row:1/3;width:10px;height:10px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin:0 4px 4px}
+ .prow.open .chev{transform:rotate(-135deg);margin-top:6px}
+ .prow .cell,.prow .endm{display:none}
+ .prow.open .cell{display:flex;padding:0 12px 6px 26px}
+ .prow.open .cell:first-of-type{padding-top:2px}
+ .prow.open .pabout{display:block;margin:4px 12px 12px 26px;font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+ .cell.fl::after{display:none}
+ .cell.ho::before{left:10px}
+ .prow .tile{min-height:50px;padding:7px 10px}
+ .prow .tile .tt{font-size:14px;-webkit-line-clamp:3}
+ .drawer{inset:0;width:auto;z-index:70;border-left:0;animation:none}
+ .dh .dback{display:block;font-size:14px;font-weight:600;padding:6px 0;min-height:40px}
+ .dh{flex-wrap:wrap}.dh .kick{flex-basis:100%;order:2}.dh .dx{display:none}
+ .pp{padding:12px 14px}
+ .ppc{grid-template-columns:1fr}
+ .footw .foot{padding:10px 14px 24px}
+}
+@media (max-width:1150px),(max-height:620px){.app>.top,.app>.vrow{position:static}.app>.bar2{top:0}}
+
+/* round 3: collapsible intro, key in the side panel, hand-off tooltips, selected step lift */
+.intro{position:relative}
+.ilab .itog{display:inline-grid;place-items:center;vertical-align:middle;width:24px;height:24px;margin:-4px 0 0 6px;padding:0;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.ilab .itog svg{width:14px;height:14px}
+.itog:hover,.itog:focus-visible{border-color:var(--ink)}
+.ibar{display:none;width:100%;align-items:center;justify-content:flex-start;gap:6px;padding:9px 20px;background:none;border:0;text-align:left;min-height:42px}
+.ibx{display:inline-grid!important;place-items:center;width:24px;height:24px;border:1px solid var(--rule);background:var(--card)}
+.ibx svg{width:14px;height:14px}
+.ibar:hover .ibx,.ibar:focus-visible .ibx{border-color:var(--ink)}
+.ibar .ilab{margin:0}
+.ibx{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
+.ibx svg{transform:rotate(180deg)}
+.intro.col .inw{display:none}
+.intro.col .ibar{display:flex}
+.fbar .oqsep{margin:4px 4px 4px 10px}
+
+.fbar .oqb{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 4px;font-size:13px;font-weight:500;color:var(--ink);border:0;background:none}
+.fbar .oqb span{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.fbar .oqb:hover span,.fbar .oqb:focus-visible span{text-decoration-color:var(--ink)}
+.fbar .oqb[aria-pressed=true] span{font-weight:600;text-decoration-color:var(--ink)}
+.kbtn{display:inline-flex;align-items:center;gap:6px}
+.kbtn .kic{flex:none}
+.srch small{font-family:Inter,sans-serif;font-size:12px;font-weight:400;color:var(--mut);margin-left:8px;letter-spacing:0}
+.helpbtn{gap:6px}
+/* key in the side panel: one icon column, one label column, same in every section */
+.gkey{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px 24px;margin-top:12px}
+.gkey .ksec h3{margin:0 0 6px}
+.gkey .kl{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;column-gap:10px;margin:0;padding:4px 6px;min-height:32px;font-size:13px;line-height:1.3;border-radius:2px}
+.gkey .kl[data-gh]{cursor:default}
+.gkey .kl[data-gh]:hover,.gkey .kl[data-gh]:focus-visible{background:var(--slbg);outline:none}
+.gkey .ki{display:flex;align-items:center;justify-content:center;width:64px;gap:4px}
+.gkey .ki .t{min-width:0;width:52px;padding:2px 0}
+.gkey .ki .dot,.gkey .ki .dia{margin:0}
+.gkey .ki .sq{width:12px;height:12px}
+.gkey .ki .pc{font-size:10.5px}
+.gkey .tri{font-size:12px}.gkey .tri.up{color:var(--red)}.gkey .tri.dn{color:var(--p1)}
+.kl .t.sl{border-color:color-mix(in srgb,var(--ink) 55%,transparent);box-shadow:0 6px 14px -4px rgb(0 0 0/.35);transform:translateY(-2px)}
+.gfoot{margin-top:16px}.gfoot kbd{font-size:11px;border:1px solid var(--rule);padding:0 4px;border-radius:3px}
+@media (hover:none){.gnote{display:none}}
+/* guide highlights on the map */
+.grid[data-gh] .tile{opacity:.18!important;box-shadow:none!important}
+.grid[data-gh=h] .tile.h,.grid[data-gh=m] .tile.m,.grid[data-gh=n] .tile.n,
+.grid[data-gh=p0] .tile[data-pt="0"],.grid[data-gh=p1] .tile[data-pt="1"],.grid[data-gh=p2] .tile[data-pt="2"],.grid[data-gh=p3] .tile[data-pt="3"],
+.grid[data-gh=gk] .tile.gk,.grid[data-gh=ho] .cell.ho .tile,
+.grid[data-gh=w3] .tile.w3,.grid[data-gh=w2] .tile.w2,.grid[data-gh=w1] .tile.w1,
+.grid[data-gh=ev-s] .tile.ev-s,.grid[data-gh=ev-j] .tile.ev-j{opacity:1!important;box-shadow:0 0 0 2px var(--ink)!important}
+.grid[data-gh=ho] .hod::before{transform:scale(1.6)}
+/* hand-off dot with tooltip */
+.cell.ho::before{display:none}
+.hod{position:absolute;left:-14px;top:50%;width:16px;height:16px;margin-top:-8px;padding:0;border:0;background:none;z-index:4;cursor:pointer}
+.hod::before{content:"";position:absolute;left:4px;top:4px;width:8px;height:8px;border-radius:50%;background-color:var(--red);background-repeat:no-repeat;background-position:center;background-size:10px 10px;transition:left .12s,top .12s,width .12s,height .12s}
+.hod:hover::before,.hod:focus-visible::before,.hod.on::before{left:-1px;top:-1px;width:18px;height:18px;box-shadow:0 0 0 2px var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5h6.5M5.5 2.2L8.3 5 5.5 7.8' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.hot{display:none;position:absolute;left:50%;top:22px;opacity:1;isolation:isolate;transform:translateX(-50%);width:max-content;max-width:240px;padding:8px 10px;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.35;text-align:left;box-shadow:0 8px 20px rgb(0 0 0/.25);pointer-events:none}
+.hot b{display:block;font-weight:600;margin-bottom:3px}
+.hot span{display:block;color:color-mix(in srgb,var(--bg) 85%,var(--ink))}
+.hot i{font-style:normal;font-weight:600;color:color-mix(in srgb,var(--bg) 70%,var(--ink));margin-right:4px}
+.hod:hover .hot,.hod:focus-visible .hot,.hod.on .hot{display:block}
+.hod:hover,.hod:focus-visible,.hod.on{z-index:50}
+.cell:has(.hod:hover),.cell:has(.hod:focus-visible),.cell:has(.hod.on){z-index:50}
+/* selected step lifts; the rest fade a little */
+.tile.sel{box-shadow:0 10px 22px -6px rgb(0 0 0/.38),0 0 0 1px color-mix(in srgb,var(--ink) 60%,transparent)!important;border-color:color-mix(in srgb,var(--ink) 60%,transparent);transform:translateY(-3px);opacity:1!important;z-index:3}
+.tile{transition:opacity .15s,transform .12s ease-out,box-shadow .12s ease-out}
+.grid.hasel .cell:not(.selc)>.tile{filter:opacity(.62)}
+:root[data-theme=dark] .tile.sel{box-shadow:0 12px 26px -6px rgb(0 0 0/.75),0 0 0 1px color-mix(in srgb,var(--ink) 70%,transparent)!important}
+@media (prefers-reduced-motion:reduce){.tile,.hod::before{transition:none}.tile.sel{transform:none}}
+@media (max-width:760px){
+ .ibar{padding:9px 14px}
+ .hod{left:2px}
+ .hot{left:0;transform:none;max-width:min(260px,80vw)}
+ .fbar .oqb{display:block;width:100%;margin:8px 0 0;min-height:44px;text-align:center}
+ .gkey{grid-template-columns:1fr}
+}
+/* row end cap: same gray as the start bar on the process label */
+.ecap{position:absolute;top:0;bottom:0;right:-7px;width:3px;background:var(--rule);pointer-events:none}
+@media (max-width:760px){.ecap{display:none}}
+
+/* step panel: arrows beside the title, process name as link */
+.sth{display:flex;align-items:flex-start;gap:10px}
+.sth h2{flex:1;min-width:0}
+.snav{display:flex;gap:4px;flex:none;margin-top:2px}
+.snav button{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:16px;line-height:1;padding:0;cursor:pointer}
+.snav button:hover:not([disabled]){border-color:var(--ink)}
+.snav button[disabled]{opacity:.35;cursor:default}
+.klink{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px;cursor:pointer}
+.klink:hover{color:var(--ink);text-decoration-color:currentColor}
+
+/* Reset always on the filter row, dimmed when there's nothing to clear */
+.fbar .reset[disabled]{opacity:.4;cursor:default}
+.fbar .reset[disabled]:hover{background:var(--card)}
+
+/* layout fixes: filter row fits, no space before the colon, clean truncation */
+.fbar .fstat:empty{display:none}
+.dd.on .ddb .v,.dd[data-g=cb] .ddb .v{margin-left:-6px}
+.tile .tg{min-width:0}
+.tile .mtag{flex:none}
+.tile .tgn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .tt{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+/* PEO Lagematrix: six stages, workflow groups, automation, roles and opportunity colors */
+:root{--o1:light-dark(#9c4a8c,#d68ac6);--o2:light-dark(#2e6f8e,#7fb6d1);--o3:light-dark(#121212,#e8edf0);--o4:light-dark(#1f7a6b,#5fc4b0);--o5:light-dark(#b0640c,#f0a84f);--o6:light-dark(#6b757c,#a8b4bb);--o7:light-dark(#b8326b,#f07aa8);--o8:light-dark(#8a6d1f,#d6b35a);
+--ag:light-dark(#1f7a4d,#4fc48a);--agbg:light-dark(#e2f2e9,#16302a);--vn:light-dark(#6a4cc9,#ab97ff);--vnbg:light-dark(#eee9fb,#241d3d);--opbg:light-dark(#fff3dc,#33280f);--op:light-dark(#c98a14,#e0aa4a)}
+.grid{grid-template-columns:190px repeat(6,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(58px,auto);min-height:0;padding:6px 16px 12px}
+.ghd{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:16px;padding:10px 0 2px;border-bottom:1px solid var(--ink);min-height:0}
+.ghd .gi{display:inline-flex;width:18px;height:18px;color:var(--mut)}
+.ghd .gi svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ghd .gn{font-family:Inter,sans-serif;font-size:11.5px;font-weight:500;color:var(--mut)}
+.sth0{display:contents}
+.sthc{position:sticky;top:var(--barh,46px);z-index:6;background:var(--bg);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);padding:6px 2px 5px;border-bottom:1px solid var(--rule);align-self:end;min-height:0}
+.sthc small{display:block;font-size:11px;font-weight:400;letter-spacing:0;text-transform:none}
+.sthc.ax{text-transform:none;letter-spacing:0;font-weight:500}
+.grid{row-gap:6px}
+.plab .pn .star{color:var(--red)}
+.plab .pk{font-size:11.5px;color:var(--mut);line-height:1.25}
+.tile .stg{display:none}
+.tile .agb{margin-left:auto;flex:none;font-size:9px;font-weight:700;letter-spacing:.03em;color:var(--ag);border:1px solid var(--ag);padding:0 3px;line-height:12px}
+.tile .agb.ann{color:var(--mut);border-color:var(--mut);border-style:dashed}
+.tile .rl{display:none;font-size:11px;line-height:1.25;color:var(--mut)}
+.tile .rl b{color:var(--ink);font-weight:600}
+.tile .rl i{display:inline-block;width:7px;height:7px;margin-right:4px;vertical-align:0}
+.tile .ra{display:inline-block;font-size:9.5px;font-weight:700;padding:0 4px;margin-right:4px;background:var(--ag);color:#fff}
+.tile .pls .pc{font-size:10.5px;padding:0 4px;--b:var(--slate)}
+/* color: automation */
+.grid.cb-auto .tile{background:var(--card);border-left:4px solid var(--rule)}
+.grid.cb-auto .tile.aW{background:var(--agbg);border-left-color:var(--ag)}
+.grid.cb-auto .tile.aP{background:var(--slbg);border-left-color:var(--slate)}
+.grid.cb-auto .tile.aV{background:var(--vnbg);border-left-color:var(--vn)}
+.grid.cb-auto .tile.aA{background:var(--card);border-left:4px dotted var(--mut)}
+.grid.cb-auto .tile.aM{border-style:dashed;border-left:4px solid var(--rule)}
+/* color: pain */
+.grid.cb-pain .tile{background:var(--card);border-left:4px solid var(--rule)}
+.grid.cb-pain .tile.ph{background:var(--redbg);border-left-color:var(--red)}
+.grid.cb-pain .tile.pm{background:var(--slbg);border-left-color:var(--slate)}
+.grid.cb-pain .tile.pl .tt{color:var(--mut)}
+/* color: roles */
+.grid.cb-roles .tile{background:var(--card);border-left:4px solid var(--rc)}
+.grid.cb-roles .tile.aW{background:var(--agbg)}
+.grid.cb-roles .tile .tg{display:none}
+.grid.cb-roles .tile .rl{display:block}
+.grid.cb-roles .tile .tt{-webkit-line-clamp:2}
+/* color: opportunity */
+.grid.cb-opp .tile{background:var(--card);border-left:4px solid var(--rule)}
+.grid.cb-opp .tile.O3{background:var(--agbg);border-left-color:var(--ag)}
+.grid.cb-opp .tile.O2{background:var(--opbg);border-left-color:var(--op)}
+.grid.cb-opp .tile.O1 .tt{color:var(--mut)}
+.grid.cb-opp .plab.O3{border-left-color:var(--ag)}
+.grid.hl .tile{opacity:.22}
+.grid.hl .tile.lit{opacity:1}
+.cleg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:11.5px}
+.cleg i{display:inline-block;width:14px;height:11px;margin-right:4px;vertical-align:-1px;border:1px solid var(--rule)}
+.cleg .aW{background:var(--agbg);border-left:4px solid var(--ag)}.cleg .aP{background:var(--slbg);border-left:4px solid var(--slate)}.cleg .aV{background:var(--vnbg);border-left:4px solid var(--vn)}.cleg .aA{border-left:4px dotted var(--mut)}.cleg .aM{border-style:dashed}
+.cleg .ph{background:var(--redbg);border-left:4px solid var(--red)}.cleg .pm{background:var(--slbg);border-left:4px solid var(--slate)}.cleg .pl{background:var(--card)}
+.cleg .O3{background:var(--agbg);border-left:4px solid var(--ag)}.cleg .O2{background:var(--opbg);border-left:4px solid var(--op)}.cleg .O1{background:var(--card)}
+.cleg .rq{border:0;width:9px;height:9px}
+/* intro: count line and sample step */
+.icount{font-family:"Source Serif 4",Georgia,serif;font-size:21px;font-weight:600;line-height:1.25;margin:0 0 6px;max-width:44ch}
+.isamp{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:12px;align-items:center}
+.isamp .tile{min-height:62px;background:var(--card);border-left:4px dashed var(--rule);border-style:dashed}
+.isamp .tile:hover{border-color:var(--ink)}
+.isamp p{font-size:13px;color:var(--mut);margin:0}
+.ipick .ipd{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+/* header help icon */
+.hlpq{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--rule);background:var(--card);border-radius:50%;font-weight:700;font-size:14px}
+.hlpq:hover{border-color:var(--ink)}
+.hlpq[aria-expanded=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools{display:flex;gap:8px;align-items:center}
+.linkb{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 4px;min-height:30px;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.linkb:hover{text-decoration-color:var(--ink)}
+.linkb[aria-pressed=true]{text-decoration-color:var(--red)}
+/* drawer extras */
+.panel .lane{display:block;width:100%;height:auto;margin:4px 0 2px}
 .lane text{font:11px Inter,sans-serif;fill:var(--mut)}
 .lane .ln{fill:none;stroke:var(--mut);stroke-width:1.5}
-.lane .lk{stroke:var(--g);stroke-width:2;stroke-dasharray:3 2}
+.lane .lk2{stroke:var(--ag);stroke-width:2;stroke-dasharray:3 2}
 .lane .gl{stroke:var(--rule);stroke-width:1}
-.duo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:14px;margin:4px 0}
-.duo dt{font-weight:600}
-.duo dd{margin:0}
-.c .pl{display:none;font-size:11.5px;color:var(--ppb);font-weight:600;line-height:1.2}
-.showp .c .pl{display:block}
-.c.hand::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;border:2px solid var(--o5);background:var(--card)}
-.c:hover{border-color:var(--ink)}
-.c.sel{outline:3px solid var(--ink);outline-offset:1px}
-.L-auto .c.W{background:var(--pw);border-color:var(--g);border-left:4px solid var(--g)}
-.L-auto .c.P{background:var(--pp);border-left:4px solid var(--ppb)}
-.L-auto .c.V{background:var(--pv);border-left:4px solid var(--pvb)}
-.L-auto .c.A{background:var(--pa);border-left:4px dotted var(--ppb)}
-.L-auto .c.M{border-style:dashed}
-.L-pain .c.h{background:var(--hot);border:1px solid var(--hotb);border-left:5px solid var(--hotb)}
-.L-pain .c.m{background:var(--mid);border-left:4px solid var(--midb)}
-.L-pain .c.l .tx{color:var(--mut)}
-.grid.dim .c:not(.lit){opacity:1;filter:saturate(0);background:var(--warm);color:var(--mut);border-color:var(--rule)}
-.grid.dim .c:not(.lit) .tx{color:var(--mut);font-weight:400}
-.grid.dimr .rh:not(.lit){opacity:.55}
-aside{position:sticky;top:calc(var(--bh) + 10px);background:var(--mist);border-radius:6px;padding:16px 18px 20px;max-height:calc(100vh - var(--bh) - 20px);overflow:auto}
-.dclose{display:none}
-.ovb{display:none}
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:29}
-.scrim[hidden]{display:none}
-aside .k{font-size:12.5px;font-weight:600;color:var(--mut)}
-aside h2{font-size:22px;margin:3px 0 8px}
-aside h3{font-family:Inter,sans-serif;font-size:12.5px;font-weight:600;color:var(--mut);margin:14px 0 4px}
-aside p,aside li{font-size:14.3px}
-aside ul,aside ol{margin:0;padding-left:18px}
-aside li{margin:3px 0}
-.tags{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
-.tag{font-size:12px;font-weight:600;padding:2px 7px;border-radius:3px;border:1px solid var(--rule);background:var(--card)}
-.ev{display:inline-block;font-size:11px;font-weight:600;padding:0 5px;border-radius:3px;vertical-align:1px;border:1px solid}
-.ev.S{color:var(--gd);border-color:var(--gd)}.ev.X{color:var(--ppb);border-color:var(--ppb)}.ev.J{color:var(--o5);border-color:var(--o5);border-style:dashed}.ev.C{color:var(--pvb);border-color:var(--pvb)}
-.ws{background:var(--card);border-left:4px solid var(--g);padding:8px 10px;border-radius:0 5px 5px 0;margin-top:6px}
-.ws p{margin:.2em 0}
-.math{background:var(--card);border-left:4px solid var(--hotb);padding:8px 10px;border-radius:0 5px 5px 0}
-.src{font-size:12.5px;color:var(--mut)}
-.src a{color:var(--mut)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
-.stats div{background:var(--card);padding:7px 10px;border-radius:5px}
-.stats b{display:block;font-family:"Space Grotesk",sans-serif;font-size:24px;line-height:1}
-.stats span{font-size:12.3px;color:var(--mut)}
-.score{display:inline-flex;gap:3px}
-.score span{font-size:11px;font-weight:600;padding:1px 5px;border-radius:3px;background:var(--card);border:1px solid var(--rule)}
-.score span.H{background:var(--hotb);color:var(--onhot);border-color:var(--hotb)}
-.lnk{font-size:13.5px;font-weight:600;color:var(--ink);text-decoration-color:var(--g);text-underline-offset:3px;min-height:30px;text-decoration:underline}
-.wedge{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12.5px;font-weight:600;margin:6px 0}
-.wedge span{background:var(--card);border:1px solid var(--g);padding:3px 7px;border-radius:4px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin:14px 0 24px}
-.card{border:1px solid var(--rule);border-radius:6px;padding:14px 16px;background:var(--card)}
-.card h3{font-size:19px;margin:4px 0 6px}
-.tier{font-size:12px;font-weight:600;padding:2px 8px;border-radius:3px;display:inline-block}
-.tier.D{background:var(--ink);color:var(--bg)}.tier.E{border:1px solid var(--ink)}.tier.C{background:var(--pv);color:var(--pvb);border:1px solid var(--pvb)}.tier.N{border:1px dashed var(--mut);color:var(--mut)}.tier.W{background:var(--g);color:#04160d}.tier.R{border:1px dashed var(--ink)}
-.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:8px 0 0;font-size:14px}
-.card dt{font-weight:600;color:var(--mut);font-size:12.5px;padding-top:2px}
-.card dd{margin:0}
-.ctx{background:var(--warm);border-radius:6px;padding:14px 16px;margin-top:16px}
-.ctx .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
-.ctx .nums b{display:block;font-family:"Space Grotesk",sans-serif;font-size:28px;line-height:1.05}
-.ctx .nums span{font-size:13px;color:var(--mut)}
-.conc{display:flex;height:28px;border-radius:4px;overflow:hidden;margin:6px 0 4px;font-size:12px;font-weight:600}
-.conc div{display:flex;align-items:center;padding:0 8px;white-space:nowrap}
-.ag{border:1px solid var(--rule);border-top:5px solid var(--g);border-radius:6px;padding:16px 18px;background:var(--card)}
-.ag .num{font-family:"Space Grotesk",sans-serif;font-size:34px;font-weight:600;color:var(--gd);line-height:1}
-.ag h3{font-size:20px;margin:6px 0 4px}
-.ag dl{display:grid;grid-template-columns:132px minmax(0,1fr);gap:6px 12px;margin:10px 0;font-size:14px}
-.ag dt{font-weight:600;font-size:12.5px;color:var(--mut);padding-top:2px}
-.ag dd{margin:0}
-.lede{max-width:82ch;font-size:15.5px;margin:16px 0 6px}
-.ah2{font-size:22px;margin:24px 0 4px}
-.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:14px;margin:12px 0 8px}
-.split .card p.src{margin:0 0 4px}
-.wl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:9px}
-.wl li{border-top:1px solid var(--rule);padding-top:8px}
-.wl .sr{display:inline-block;width:1.15em;color:var(--hotb)}
-.wl .wt{display:flex;justify-content:space-between;gap:6px 10px;align-items:center;flex-wrap:wrap}
-.wl p{font-size:13.5px;margin:2px 0 0;color:var(--mut)}
-.wl p b{color:var(--ink);font-weight:600}
-.strip{display:inline-flex;gap:2px;flex:none}.strip i{width:14px;height:10px;border-radius:2px}
-ul.plain{font-size:14.5px;padding-left:18px;columns:2 360px}
-ul.plain li{margin:3px 0;break-inside:avoid}
-footer{padding:14px 0 30px;font-size:13px;color:var(--mut);border-top:1px solid var(--rule);margin-top:20px}footer .fli{color:inherit;text-underline-offset:2px}footer .fli:hover{color:var(--ink)}
-.hbs{flex-wrap:wrap;justify-content:flex-end}
-.story{padding:14px 0 8px}
-.story .kick{font-size:12.5px;font-weight:600;color:var(--gd);letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
-.story .sh{font-size:clamp(22px,2.3vw,30px);max-width:46ch;margin:0 0 8px}
-.story .sp{max-width:84ch;font-size:15.5px;margin:0 0 12px}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:0 0 18px}
-.sgrid .card h3{font-size:19px;margin:0 0 8px}
-.sgrid .card p{font-size:14.5px;margin:0 0 8px}
-.sgrid .card .big{font-family:"Space Grotesk",sans-serif;font-size:30px;font-weight:600;line-height:1.05;display:block;margin:2px 0 4px}
-.sgrid .gap{border-color:var(--o5);border-style:dashed}
-.flow{list-style:none;padding:0;margin:4px 0 10px;display:grid;gap:4px}
-.flow li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;font-size:14px;align-items:start}
-.flow li b{font-family:"Space Grotesk",sans-serif;color:var(--gd)}
-.flow li.hu b{color:var(--o5)}
-.go{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;text-decoration:none}
-.go:hover{opacity:.9}
-.ph{font-size:18px;margin:14px 0 2px}
-.pcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0 6px}
-.pc{display:flex;flex-direction:column;gap:3px;border:1px solid var(--rule);border-radius:8px;padding:10px 14px;background:var(--card);min-height:44px}
-.pc:hover,.pc:focus-visible{border-color:var(--g);background:var(--mist)}
-.pc .pn{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:17px}
-.pc .pd{font-size:13.5px;color:var(--mut);line-height:1.35}
-.pc .pv{font-size:12.5px;font-weight:600;color:var(--gd)}
-.skip{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:4px 0 20px}
-.lk2{display:inline-flex;align-items:center;color:var(--ink);min-height:44px;font-size:14.5px;font-weight:600;text-decoration:underline;text-decoration-color:var(--g);text-underline-offset:3px}
-.pbn{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:8px 12px;margin:10px 0 0;border:1px solid var(--g);border-radius:6px;background:var(--mist);font-size:14px}
-.pbn[hidden]{display:none}
-.pbn button{min-height:36px;font-weight:600;font-size:13.5px;text-decoration:underline;text-decoration-color:var(--g);text-underline-offset:3px}
-nav a[hidden]{display:none}
-body[data-tab=start] header p.find{display:none}
-.pf{font-size:13.5px;color:var(--mut);margin:0 0 10px;padding:6px 10px;border-left:3px solid var(--g);background:var(--mist);border-radius:0 5px 5px 0;max-width:80ch}
-.pf b{color:var(--ink)}
-.cta{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:0 0 6px}
-.gi{display:inline-flex;width:20px;height:20px;margin-right:9px;vertical-align:-3px;color:var(--gd)}
-.gi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.L-opp .c.O3{background:var(--pw);border-left:5px solid var(--g)}
-.L-opp .c.O2{background:var(--mid);border-left:4px solid var(--midb)}
-.L-opp .c.O1 .tx{color:var(--mut)}
-.L-opp .rh.O3{border-left-color:var(--g)}
-.oppb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:13.5px;margin:4px 0}
+.duo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:13.5px;margin:4px 0}
+.duo dt{font-weight:600}.duo dd{margin:0}
+.oppb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:13px;margin:4px 0}
 .oppb dt{font-weight:600}.oppb dd{margin:0}
-.slab{font-size:12px;color:var(--mut);margin:6px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.hl{display:block;margin:6px 0 2px}
-.hl b{font-family:"Space Grotesk",sans-serif;font-size:24px;line-height:1.1;display:block}
-.hl span{font-size:13px;color:var(--mut)}
-.sgrp{font-size:17px;margin:18px 0 6px}
-ul.src2{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:14.5px}
-ul.src2 .m{display:block;font-size:12.5px;color:var(--mut)}
-ul.gaps1{font-size:14.5px;padding-left:18px;margin:0}
-ul.gaps1 li{margin:4px 0}
-
-#db li{list-style:disc;margin-left:18px}
-#db ul{display:block}
-#db li+li{margin-top:5px}
-@media(min-width:1201px) and (max-width:1440px){.lay{grid-template-columns:minmax(0,1fr) 320px}.grid{grid-template-columns:150px repeat(6,minmax(0,1fr))}}
-@media(max-width:1200px){.lay{grid-template-columns:minmax(0,1fr)}
-aside{position:fixed;top:0;right:0;bottom:0;width:min(440px,92vw);max-height:none;z-index:30;border-radius:0;transform:translateX(105%);visibility:hidden;transition:transform .2s,visibility .2s;box-shadow:-12px 0 40px rgba(0,0,0,.3);padding-top:10px}
-aside.open{transform:none;visibility:visible}
-.dclose{display:block;position:sticky;top:0;z-index:2;margin:0 0 6px}
-.ovb{display:inline-flex}}
-@media(max-width:820px){.bar{position:static}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ch{display:none}.rh{grid-column:1/-1;margin-top:6px}.c::before{content:attr(data-st);font-size:10.5px;font-weight:600;color:var(--mut)}.ag dl{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.c,.tgl::before,.tgl::after,aside{transition:none}}
+.evt{display:inline-block;font-size:10.5px;font-weight:600;padding:0 5px;border:1px solid;vertical-align:1px}
+.evt.S{color:var(--ag);border-color:var(--ag)}.evt.X{color:var(--slate);border-color:var(--slate)}.evt.J{color:var(--op);border-color:var(--op);border-style:dashed}.evt.C{color:var(--vn);border-color:var(--vn)}
+.math{background:var(--card);border-left:3px solid var(--red);padding:7px 10px;margin:6px 0;font-size:13.5px}
+.wsb{background:var(--card);border-left:3px solid var(--ag);padding:7px 10px;margin:6px 0;font-size:13.5px}
+.wsb p{margin:.2em 0}
+.wedge{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12.5px;font-weight:600;margin:6px 0}
+.wedge span{background:var(--card);border:1px solid var(--ag);padding:3px 7px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:8px 0}
+.nums div{background:var(--card);padding:8px 10px;font-size:12.5px;color:var(--mut)}
+.nums b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:21px;line-height:1.1;color:var(--ink)}
+.strip{display:inline-flex;gap:2px;flex:none;vertical-align:middle;margin-left:6px}.strip i{width:12px;height:9px}
+.strip .aW{background:var(--ag)}.strip .aP{background:var(--slate)}.strip .aV{background:var(--vn)}.strip .aA{background:var(--mut)}.strip .aM{background:var(--rule)}
+.agc{border:1px solid var(--rule);border-top:4px solid var(--ag);background:var(--card);padding:10px 12px;margin:10px 0}
+.agc .num{font-family:"Source Serif 4",Georgia,serif;font-size:26px;font-weight:600;color:var(--ag);line-height:1}
+.agc h4{font-family:"Source Serif 4",Georgia,serif;font-size:17px;margin:4px 0 2px}
+.agc dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:5px 10px;margin:8px 0 0;font-size:13px}
+.agc dt{font-weight:600;font-size:11.5px;color:var(--mut);padding-top:1px}.agc dd{margin:0}
+.plc2{border:1px solid var(--rule);background:var(--card);padding:10px 12px;margin:8px 0}
+.plc2 h4{font-family:"Source Serif 4",Georgia,serif;font-size:17px;margin:4px 0 2px}
+.plc2 .hlx b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:19px}
+.plc2 .hlx span{font-size:12px;color:var(--mut)}
+.plc2 dl{display:grid;grid-template-columns:70px minmax(0,1fr);gap:4px 10px;margin:8px 0 0;font-size:13px}
+.plc2 dt{font-weight:600;font-size:11.5px;color:var(--mut);padding-top:1px}.plc2 dd{margin:0}
+.tierb{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border:1px solid var(--ink)}
+.tierb.D{background:var(--ink);color:var(--bg)}.tierb.C{border-color:var(--vn);color:var(--vn)}.tierb.N,.tierb.R{border-style:dashed;color:var(--mut);border-color:var(--mut)}.tierb.W{background:var(--ag);border-color:var(--ag);color:#fff}
+.conc{display:flex;height:24px;overflow:hidden;margin:6px 0 4px;font-size:11.5px;font-weight:600}
+.conc div{display:flex;align-items:center;padding:0 6px;white-space:nowrap}
+ol.src2{padding-left:18px;margin:4px 0;font-size:13px}
+ol.src2 li{margin:4px 0}
+ol.src2 .m{display:block;font-size:11.5px;color:var(--mut)}
+.flow{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:4px}
+.flow li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px;font-size:13px}
+.flow li b{font-family:"Source Serif 4",Georgia,serif;color:var(--ag)}
+.flow li.hu b{color:var(--op)}
+.hbox ul{padding-left:18px}.hbox li{margin:5px 0}
+.helpv ul{padding-left:18px;margin:4px 0}.helpv li{margin:5px 0;font-size:13.5px}
+@media (min-width:1151px) and (max-width:1440px){.grid{grid-template-columns:160px repeat(6,minmax(0,1fr));column-gap:10px}}
+@media (max-width:1150px){.grid{grid-template-rows:none;grid-auto-rows:minmax(64px,auto)}}
+@media (max-width:760px){
+ .sth0,.sthc{display:none}
+ .ghd{display:flex;margin:14px 0 6px;border-bottom:0}
+ .tile .stg{display:block;font-size:10px;font-weight:600;color:var(--mut);letter-spacing:.03em;text-transform:uppercase}
+ .isamp{grid-template-columns:1fr}
+ .icount{font-size:19px}
+}
+.legrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px 0;font-size:12px;color:var(--mut)}
+.legrow .lgl{font-weight:600;color:var(--ink)}
+@media (max-width:760px){.legrow{padding:8px 14px 0}}
 </style>
 </head>
 <body>
-<header><div class="hw">
-<div class="htop"><div>
-<div class="by">Bilaal Ahmed · December 2026</div>
-<h1>PEO Workflow Map</h1>
-<p class="find"><span id="fm"></span> of <span id="ft"></span> PEO service steps are still manual.</p>
-<p>An interactive map of the service work a PEO runs for its clients: 17 workflows across six stages, who owns each step, what is automated today, and where the next agent should go.</p>
-</div><div class="hbs"><button class="hbtn" id="hu" aria-haspopup="dialog">How to use</button><button class="hbtn" id="hk" aria-haspopup="dialog">Key</button><button class="hbtn" id="hb" aria-haspopup="dialog">How I built this</button></div></div>
-<nav aria-label="Sections"><a href="#start">Start</a><a href="#map">Map</a><a href="#agents">Agents</a><a href="#players">Players</a><a href="#sources">Sources</a></nav>
-</div></header>
-
-<main class="wrap">
-<section id="s-start" hidden>
-<div class="story">
-<p class="pf"><b>What this shows:</b> how I go from discovery to a workflow map, then to priorities and an agent spec, using public sources.</p>
-<p class="kick">Start here</p>
-<h2 class="sh">Small businesses hand HR and payroll to a PEO. Much of that work still runs on email and rekeying.</h2>
-<p class="sp">A professional employer organization (PEO) runs payroll, benefits and HR for its client businesses. Clients send requests as emails, spreadsheets and scans, and PEO staff key them into the HR and payroll system. Below is where that work stands today, what the happy path looks like, and where the biggest gap is.</p>
-<div class="cta"><a class="go" href="#map" id="gofull">Explore the map</a><button class="lk2" id="hb2" aria-haspopup="dialog">How I built this</button></div>
-<h3 class="ph">Or start from your seat</h3>
-<div class="pcs" id="pcs"></div>
-<p class="src">Each view sets the map’s colors and filters for that role and marks the tabs worth reading. You can switch views or see everything at any time.</p>
-<div class="sgrid" style="margin-top:16px">
-<div class="card"><h3>Where the work is today</h3>
-<span class="big"><span id="xm"></span> of <span id="xt"></span></span>
-<p>service steps on this map are still done by hand, and <b id="xh"></b> of them hand work between parties: client, PEO, carrier or agency.</p>
-<p>About 10% of Spirit HR’s clients emailed timesheets, each taking 1.5 to 2 hours to key. <span class="src">(<span data-cite="sp"></span>)</span></p>
-<p class="src">Across the US, 502 PEOs serve 233,000 businesses and 5.4M worksite employees. (<span data-cite="nap"></span>)</p></div>
-<div class="card"><h3>What the happy path looks like</h3>
-<ol class="flow"><li><b>1</b><span>A client request arrives, in any format.</span></li><li><b>2</b><span>An agent reads it and checks it against the employee record and the PEO’s procedures.</span></li><li><b>3</b><span>The change is staged in the HR and payroll system.</span></li><li class="hu"><b>4</b><span>A specialist approves it.</span></li><li><b>5</b><span>The client is told and the case is closed.</span></li></ol>
-<p>Parts of this already run. Xenium HR’s leave requests went from 60 to 70 minutes each to about 20, and Infiniti HR automated 34.5% of inquiries in its first four weeks. <span class="ev C">Vendor claim</span> <span class="src">(<span data-cite="lv"></span>; <span data-cite="inf"></span>)</span></p></div>
-<div class="card gap"><h3>The biggest gap <span class="ev J">Judgment</span></h3>
-<p>Agents already handle intake: <b id="xi"></b> of 17 intake steps run on one today. Most of the work after intake is still manual, including <b id="xe"></b> of 17 steps that update the system and <b id="xc"></b> of 17 close-out steps.</p>
-<p>The next agents belong there, where a request turns into a payroll change, a carrier correction or a tax filing. Those are the three starred rows on the map and the three agents proposed under Agents.</p></div>
+<div class="app">
+<header class="top" id="top">
+<div class="brand"><h1>HR Tech Lagematrix: Running a PEO<span class="h1s">Workflows, Agents &amp; Players</span></h1></div>
+<div class="tools">
+<button class="tbtn thbtn" id="thbtn" data-themet="1" aria-pressed="false"><span aria-hidden="true">&#9790;</span> Dark</button>
+<button class="tbtn kbtn" id="keybtn" data-keyopen="1" aria-expanded="false" aria-controls="drawer" title="What the colors and marks mean"><svg class="kic" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.5" y="2" width="5" height="3" fill="var(--ag)"/><rect x="1.5" y="6.5" width="5" height="3" fill="var(--red)"/><rect x="1.5" y="11" width="5" height="3" fill="none" stroke="var(--mut)" stroke-dasharray="1.5 1"/><path d="M8.5 3.5h6M8.5 8h6M8.5 12.5h6" stroke="currentColor" stroke-width="1.3"/></svg>Key</button>
+<button class="hlpq" id="helpq" data-helpopen="1" aria-expanded="false" aria-controls="drawer" aria-label="How to use this map" title="How to use this map">?</button>
 </div>
+</header>
+<section class="intro" id="intro" aria-labelledby="introl"></section>
+<div class="vrow"><p class="vdesc" id="vdesc" hidden></p><div class="pbn" id="pbn" hidden><span id="pbt"></span><button data-pbc="1">Change role</button><button data-pba="1">Clear role</button></div></div>
+<div class="mbar" id="mbar"><button class="mfb" data-sheet="1" aria-controls="bar2">Filters<span id="mcnt"></span></button><button class="ppb" data-pp="1" aria-pressed="false" aria-controls="pp">Pain points</button><span class="mstat" id="mstat" aria-live="polite"></span></div>
+<div class="bar2 fbar" id="bar2" role="toolbar" aria-label="Filters"></div>
+<div class="shbd" id="shbd" hidden></div>
+<main class="main">
+<div class="mapcol">
+<section class="pp" id="pp" aria-label="Pain points by area" hidden></section>
+<div class="legrow" id="legrow" aria-live="polite"></div>
+<div class="grid" id="grid" role="region" aria-label="PEO map"></div>
+<div id="foot" class="footw"></div>
 </div>
-</section>
-
-<section id="s-map">
-<div class="pbn" id="pbn" hidden><span id="pbt"></span><button id="pbc">Change view</button><button id="pba">Show everything</button></div>
-<div class="bar" role="group" aria-label="Map controls">
-<span class="cg"><span class="lab">Color by</span>
-<span class="seg"><button class="chip" data-l="auto" aria-pressed="false">Automation</button><button class="chip" data-l="pain" aria-pressed="false">Pain and volume</button><button class="chip" data-l="roles" aria-pressed="false">Roles and handoffs</button><button class="chip" data-l="opp" aria-pressed="false">Opportunity</button></span></span>
-<span class="cg"><button class="tgl" id="tp" aria-pressed="false">Show players on steps</button></span>
-<span class="cg"><span class="lab">Show only</span>
-<button class="chip" data-f="star" aria-pressed="false">★ Top targets</button>
-<button class="chip" data-f="M" aria-pressed="false">Still manual</button>
-<button class="chip" data-f="hand" aria-pressed="false">Cross-party handoff</button>
-<button class="chip" data-f="W" aria-pressed="false">Agent steps</button></span>
-<button class="chip ovb" id="ovb">Overview</button><button class="rst" id="rs">Reset</button>
-</div>
-<div class="key" id="key"></div>
-<div class="lay">
-<div class="grid L-auto" id="grid"></div>
-<aside id="side" aria-label="Detail"><button class="x dclose" id="dclose">Close</button><div id="panel" aria-live="polite"></div></aside><div class="scrim" id="scrim" hidden></div>
-</div>
-</section>
-
-<section id="s-players" hidden>
-<p class="lede">Who already works these steps. Tiers show each company’s position in the PEO market. Scale figures are as each source states them.</p>
-<div class="cards" id="pcards"></div>
-<div class="ctx" id="ctx"></div>
-</section>
-
-<section id="s-agents" hidden>
-<p class="lede">Where agents already run PEO work today, where the work is still open, and the next three agents to build.</p>
-<div id="aov"></div>
-<h2 class="ah2">The next three agents to build</h2>
-<p class="lede" style="margin-top:4px">Each card takes a starred row on the map and specs an agent for it: trigger, data in, action out, human checkpoint and success metric. I picked these three because pain is highest, the work is still manual, and the pattern Wayside has proven (a client request comes in, the system gets updated, a person approves) applies. They are my proposals, backed by the sources on each card. <span class="ev J">Judgment</span></p>
-<div class="cards" id="acards"></div>
-</section>
-
-<section id="s-sources" hidden>
-<p class="lede">Public sources behind the map. Vendor results are as each vendor reports them.</p>
-<div id="srcs"></div>
-<h2 style="font-size:20px;margin:20px 0 6px">Not yet sourced</h2>
-<ul class="gaps1" id="gaps"></ul>
-</section>
+<aside class="panel drawer" id="drawer" aria-label="Detail" tabindex="-1" hidden></aside>
 </main>
-<dialog id="du" aria-labelledby="dut">
-<button class="x" data-x>Close</button>
-<h2 id="dut">How to use this map</h2>
-<p>A map of the service work a professional employer organization (PEO) runs for its client businesses, built from public sources: vendor pages, case studies and NAPEO’s 2026 industry data. It shows who does each step, where the work is still manual and where AI agents already run it, so you can decide what to build next.</p>
-<h3>Reading the grid</h3><ul>
-<li class="hint"><span class="ar">↓</span><span><b>Rows</b> are workflows, grouped by client lifecycle: Onboard, Pay, Benefits, Employee events, Compliance, Retain.</span></li>
-<li class="hint"><span class="ar">→</span><span><b>Columns</b> are six stages every workflow shares, so one stage reads down the whole business.</span></li>
-<li class="hint"><span class="ar">★</span><span><b>Top targets</b> are starred. Each row names its open gap.</span></li>
-<li class="hint"><span class="ar">●</span><span><b>Click</b> a workflow or any step for detail, players, who does what and the math.</span></li></ul>
-<h3>Controls</h3><ul>
-<li class="hint"><span class="ar">1</span><span><b>Color by</b> starts on automation. You can switch to pain and volume, roles, or opportunity. Opportunity is my judgment score for each workflow, combining pain, how much is still manual, and whether an outside request turns into a system update. Roles shows who does each step, and on agent steps, what the agent does and what the person does. Click the selected option again to clear the color.</span></li>
-<li class="hint"><span class="ar">2</span><span><b>Show players on steps</b> names the vendors working each step.</span></li>
-<li class="hint"><span class="ar">3</span><span><b>Show only</b> highlights top targets, manual steps, cross-party handoffs or agent steps.</span></li>
-<li class="hint"><span class="ar">4</span><span><b>Reset</b> returns to the default view.</span></li></ul>
-<h3>Other tabs</h3><p><b>Agents</b> turns the top targets into the next three agents to build. <b>Players</b> covers who already works these steps. <b>Sources</b> lists every public source.</p>
-</dialog>
-<dialog id="dk" aria-labelledby="dkt">
-<button class="x" data-x>Close</button>
-<h2 id="dkt">Key</h2>
-<h3>Automation</h3><ul id="k-auto"></ul>
-<h3>Pain and volume</h3><ul id="k-pain"></ul>
-<h3>Roles and handoffs</h3><ul id="k-roles"></ul>
-<h3>Opportunity</h3><ul id="k-opp"></ul>
-<p class="src">On agent steps, the person’s part comes from the vendor page or case study when it’s stated there. Otherwise I inferred it from how the step works.</p>
-<h3>Other marks</h3><ul>
-<li><i style="background:transparent;border:2px solid var(--o5);border-radius:50%;width:11px;height:11px"></i>Cross-party handoff: work passes between the client, the PEO, a carrier or an agency. Errors and rework collect here.</li>
-<li><span style="color:var(--hotb);font-weight:600;margin-right:7px">★</span>Top target. Its pain, value and fixability scores are in the workflow detail.</li></ul>
-<h3>Evidence tags</h3><ul>
-<li><span class="ev S">Sourced</span> backed by cited public data</li>
-<li><span class="ev X">Mechanics</span> how PEO and HRIS systems work</li>
-<li><span class="ev J">Judgment</span> product inference</li>
-<li><span class="ev C">Vendor claim</span> the vendor’s own figure, unverified</li></ul>
-</dialog>
-<dialog id="db" aria-labelledby="dbt">
-<button class="x" data-x>Close</button>
-<h2 id="dbt">How I built this</h2>
+</div>
+<div class="help" id="built" role="dialog" aria-modal="true" aria-labelledby="builtt" hidden>
+<div class="hbox bbox">
+<button class="hx" data-ovx="1" aria-label="Close How I built this">&times;</button>
+<h2 id="builtt">How I built this</h2>
+<p>This map is a Lagematrix, my format for a one-screen picture of how work actually runs inside a business. Lage is German for the situation as it actually stands. Workflows run down the rows and steps across, and layers on top (roles, automation, opportunity) change how you read the facts without changing them. Think of it as the next step for the PRD: the problem and the current process, turned into one view that product teams and clients can both point at.</p>
 <p>I built this map to answer one question: where in a PEO’s service work should the next agent go? I made the first version in an afternoon from public sources with AI tools, then checked it against primary sources over eight rounds of review. Each round changed what is on the page.</p>
 <h3>What I added</h3><ul>
 <li><b>The same six stages on every row.</b> I put 17 workflows down the side and six stages across the top, so you can read one stage across the whole business and see where the gaps line up.</li>
 <li><b>An evidence tag on every step.</b> I marked each step as sourced, mechanics, judgment or vendor claim so you know what to trust, and I checked each vendor figure against the vendor’s own page.</li>
 <li><b>A roles view.</b> I added it so you can see who does what. On agent steps it shows the agent’s part and the person’s part, because most automated steps still have a person in them.</li>
 <li><b>Three agent specs.</b> I wrote one for each starred row, with a trigger, data in, action out, a human checkpoint and a metric, so the map ends in something you could build.</li>
-<li><b>This start page and the role views.</b> I added them after a reviewer said the full grid was too much to take in cold.</li></ul>
+<li><b>The intro and the role views.</b> I added them after a reviewer said the full grid was too much to take in cold.</li></ul>
 <h3>What I cut, and why</h3><ul>
 <li><b>A section on market forces.</b> It covered mergers, premiums and platform moves. None of it helped anyone decide what to build.</li>
-<li><b>Priority boxes on every row.</b> They repeated the star and made every row look urgent. Now a row has a star or it doesn’t, plus one line naming its gap.</li>
+<li><b>Priority boxes on every row.</b> They repeated the star and made every row look urgent. Now a row has a star or it doesn’t, and its open gap sits in its detail and under Open questions.</li>
 <li><b>Figures I couldn’t confirm on a primary source,</b> including one platform’s market share and one specialist’s customer count. Where a source gave a different number, I used the source.</li>
 <li><b>A fourth star.</b> I unstarred Separations so the three stars match the three agent specs. It’s listed as the next one after them.</li>
 <li><b>A wrong label.</b> I had marked new-hire data entry as automated. Spirit HR named it as its next automation, so it’s now marked manual.</li></ul>
@@ -401,14 +909,12 @@ aside.open{transform:none;visibility:visible}
 <li><b>Public sources for real volumes.</b> I used only public sources so I could build this without a PEO’s data. That means pain is my estimate from how each workflow runs. Request volumes per workflow are the first thing I’d ask a PEO for.</li></ul>
 <h3>Trade-offs in how it reads</h3><ul>
 <li><b>My judgment, tagged.</b> I tagged my own inferences so you can see which parts to challenge, at the cost of a busier page.</li>
-<li><b>A short start before the full grid.</b> I open on a story and a role picker so a first look answers one question. The role views hide nothing. They set colors and filters, and the whole map is one click away.</li>
+<li><b>A short intro above the full grid.</b> I traded some screen space on first view for a short intro and a role picker so that a first look answers one question. You can collapse the intro, and the role views hide nothing. They set colors and highlights, and Reset clears them.</li>
 <li><b>Which workflows, before whether to build.</b> The map shows which workflows are worth an agent. Whether to build one depends on volume, integration effort and what customers will pay, and I can’t see those from public data.</li></ul>
-</dialog>
-<footer><div class="wrap">Draft by <a class="fli" href="https://linkedin.com/in/bilaal" target="_blank" rel="noopener">Bilaal Ahmed</a> from public information with AI assistance, December 2026.</div></footer>
-
+</div>
+</div>
 <script>
 {
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const S={
 ws:['Wayside homepage (integrations, customers)','https://wayside.io'],ag:['Wayside agent library','https://wayside.io/agents'],
 inf:['Wayside case study: Infiniti HR','https://www.wayside.io/case-studies/infiniti-hr'],sp:['Wayside case study: Spirit HR','https://www.wayside.io/case-studies/spirit-hr'],
@@ -423,8 +929,6 @@ adp:['ADP Assist agents','https://www.adp.com/what-we-offer/ai-solutions/ai-agen
 ch:['Champ AI for PEOs','https://champ.ai/peo'],nay:['Nayya for PEOs','https://www.nayya.com/get-nayya-peo'],abs:['AbsenceSoft for PEOs','https://absencesoft.com/peos/'],
 exp:['Experian unemployment management for PEOs','https://www.experian.com/content/dam/marketing/na/employer-services/assets/product-briefs/evh-es-unemployment-management-peos.pdf'],
 sides:['NASWA: UI SIDES','https://www.naswa.org/uisides']};
-const cite=k=>{const s=S[k];return s?`<a href="${esc(s[1])}">${esc(s[0])}</a>`:''};
-document.querySelectorAll('[data-cite]').forEach(e=>{e.innerHTML=cite(e.dataset.cite)});
 const O={ee:['Employee','var(--o1)','c'],cl:['Client admin','var(--o2)','c'],rep:['PEO service rep','var(--o3)','p'],sp:['PEO specialist','var(--o4)','p'],ld:['PEO leadership','var(--o5)','p'],sys:['HRIS','var(--o6)',''],cr:['Carrier','var(--o7)','r'],gov:['Agency or court','var(--o8)','g']};
 const A={W:['Wayside agent live','var(--g)'],P:['Platform tool live','var(--ppb)'],V:['Specialist vendor or AI challenger','var(--pvb)'],A:['Announced, not yet live','var(--mut)'],M:['Manual today','var(--rule)']};
 const RO={ee:'emp',cl:'cli',rep:'peo',sp:'peo',ld:'peo',cr:'ext',gov:'ext',sys:'sys'};
@@ -442,8 +946,6 @@ const role=c=>c[3]==='W'?'agt':RO[c[1]];
 const EV={S:'Sourced',X:'Mechanics',J:'Judgment',C:'Vendor claim'};
 const PN={h:'High',m:'Moderate',l:'Light'};
 const ST=[['Trigger','what starts it'],['Intake','data comes in'],['Validate','rules applied'],['Execute','system updated'],['Notify','people told'],['Close-out','tracked to done']];
-// cell: [text, owner, pain, automation, evidence, note, players]
-// row: [group, name, sub, priority, gap, star|null, cells, detail]
 const R=[
 ['Onboard','Client onboarding','New client to first payroll','H','carrier and comp setup',null,[
 ['Service agreement signed','ld','l','M','X','Sales hands the new client to onboarding.',''],
@@ -615,112 +1117,7 @@ gap:'Turning a flagged change into actions across every affected client.',ws:'No
 {why:'Retention is PEO revenue, and showing a client the service it received is the strongest renewal argument.',cx:'Medium. The data exists in the inbox and HRIS but isn’t connected to account management.',math:'',
 who:[['Wayside','Analytics dashboard by client and service tier; Spirit HR used it to find its next automation','sp','live'],['isolved The Signal','Retention risk for an employer’s own staff. It doesn’t cover PEO clients.','iso','announced']],
 gap:'Flagging at-risk PEO clients from service patterns: volume spikes, slow responses, escalations.',ws:'The analytics dashboard already holds this data.',wsrc:'sp'}]];
-
-const grid=document.getElementById('grid'),panel=document.getElementById('panel');
-const org=k=>O[k][2];
-R.forEach((r,i)=>{let prev='';r[6].forEach((c,j)=>{const o=org(c[1]);c.hand=!!(o&&prev&&o!==prev);if(o)prev=o;if(c[3]==='W')c.ah=AH[i+'-'+j]})});
-let lens='auto',filt=null,selEl=null;
-const EXT={cl:1,ee:1,cr:1,gov:1};
-R.forEach((r,i)=>{const cs=r[6],pain=cs.reduce((s,c)=>s+({h:2,m:1}[c[2]]||0),0),man=cs.filter(c=>c[3]==='M').length,fit=EXT[cs[1][1]]?(cs[3][3]==='M'||cs[3][3]==='A'?1:.5):0;
-r.opp={pain,man,fit,s:pain/12*.4+man/6*.4+fit*.2}});
-{const ss=R.map(r=>r.opp.s).sort((a,b)=>b-a),hi=ss[5],lo=ss[11];R.forEach(r=>{r.opp.t=r.opp.s>=hi?3:r.opp.s>=lo?2:1})}
-const OT={3:'High',2:'Medium',1:'Lower'};
-const isDash=(i,j)=>R[i][1]==='Client reporting and renewal'&&R[i][6][j][3]==='W';
-R.forEach((r,i)=>r[6].forEach((c,j)=>{c.dash=isDash(i,j)}));
-const rlh=c=>c.ah?`<span class="rl"><span class="ra">${c.dash?'Dashboard':'Agent'}</span>${esc(c.ah[0])}</span><span class="rl"><i style="background:${RL[RO[c.ah[1]]][1]}"></i><b>${esc(O[c.ah[1]][0])}:</b> ${esc(c.ah[2])}</span>`:`<span class="rl"><i style="background:${RL[RO[c[1]]][1]}"></i><b>${esc(O[c[1]][0])}</b> ${esc(TOOL[c[3]]||'')}</span>`;
-let h='<div class="ch ax">Workflow ↓ · Stage →</div>'+ST.map((s,i)=>`<div class="ch">${i+1}. ${esc(s[0])}<small>${esc(s[1])}</small></div>`).join('');
-const SV=d=>`<span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></span>`;
-const GI={Onboard:SV('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M19 8v6M16 11h6"/>'),
-Pay:SV('<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>'),
-Benefits:SV('<path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.3a4.1 4.1 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>'),
-'Employee events':SV('<circle cx="8.5" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M2.5 19.5c0-3.1 2.7-5.2 6-5.2s6 2.1 6 5.2"/><path d="M15 14.4c.5-.1 1-.1 1.5-.1 3.3 0 6 2.1 6 5.2"/>'),
-Compliance:SV('<path d="M12 3l7.5 3v5.2c0 4.6-3.1 8.2-7.5 9.8-4.4-1.6-7.5-5.2-7.5-9.8V6z"/><path d="M8.8 12l2.2 2.2 4.3-4.4"/>'),
-Retain:SV('<path d="M20 11a8 8 0 0 0-14.6-4.5"/><path d="M4.5 3v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5"/><path d="M19.5 21v-4h-4"/>')};
-let g='';R.forEach((r,i)=>{if(r[0]!==g){g=r[0];h+=`<div class="grp">${GI[g]||''}${esc(g)}</div>`}
-h+=`<button class="rh O${r.opp.t}${r[5]?' st':''}" data-r="${i}"><span class="n">${r[5]?'<span class="star">★ </span>':''}${esc(r[1])}</span><span class="s">${esc(r[2])}</span><span class="gp">Gap: ${esc(r[4])}</span></button>`;
-h+=r[6].map((c,j)=>`<button class="c ${c[3]} ${c[2]} O${r.opp.t}${c.hand?' hand':''}" style="--oc:${O[c[1]][1]};--rc:${RL[role(c)][1]}" data-r="${i}" data-j="${j}" data-st="${j+1}. ${esc(ST[j][0])}" aria-label="${esc(r[1])}, ${esc(ST[j][0])}: ${esc(c[0])}"><span class="tx">${esc(c[0])}</span>${c[6]?`<span class="pl">${esc(c[6])}</span>`:''}<span class="ow"><i style="background:${O[c[1]][1]}"></i>${esc(O[c[1]][0])}</span>${rlh(c)}</button>`).join('');
-});
-grid.innerHTML=h;
-const all=R.flatMap(r=>r[6]);
-const BH={x:R.filter(r=>r[6][3][3]==='M').length,c:R.filter(r=>r[6][5][3]==='M').length};
-const DA=(()=>{let a=0,d=0;R.forEach((r,i)=>r[6].forEach((c,j)=>{if(c[3]==='W')isDash(i,j)?d++:a++}));return{a,d}})();
-document.getElementById('fm').textContent=all.filter(c=>c[3]==='M').length;document.getElementById('ft').textContent=all.length;
-const ring='<span><i style="background:transparent;border:2px solid var(--o5);border-radius:50%;width:10px;height:10px"></i>Cross-party handoff</span>';
-const KEYS={plain:'<span>No coloring. Pick a view under Color by to color the steps, and click it again to clear.</span>',auto:Object.values(A).map(a=>`<span><i style="background:${a[1]}"></i>${esc(a[0])}</span>`).join(''),
-pain:'<span><i style="background:var(--hotb)"></i>High: frequent, slow and costly when wrong</span><span><i style="background:var(--midb)"></i>Moderate</span><span><i style="background:var(--rule)"></i>Light</span>',
-roles:Object.values(RL).map(o=>`<span><i style="background:${o[1]}"></i>${esc(o[0])}</span>`).join('')+'<span><span class="ra">Agent</span>step: the agent’s part, then the person’s</span>',
-opp:'<span><i style="background:var(--g)"></i>High opportunity</span><span><i style="background:var(--midb)"></i>Medium</span><span><i style="background:var(--rule)"></i>Lower</span><span>Per workflow: pain, share still manual, and intake fit</span> <span class="ev J">Judgment</span>'};
-const apply=()=>{const cellF=filt==='M'||filt==='hand'||filt==='W';grid.className='grid L-'+lens+(cellF?' dim':'')+(filt==='star'?' dim dimr':'')+(tp.getAttribute('aria-pressed')==='true'?' showp':'');
-document.getElementById('key').innerHTML=KEYS[lens]+ring;
-grid.querySelectorAll('.c').forEach(e=>{const r=R[e.dataset.r],c=r[6][e.dataset.j];let ok=true;if(filt==='M')ok=c[3]==='M';if(filt==='hand')ok=c.hand;if(filt==='W')ok=c[3]==='W'&&!c.dash;if(filt==='star')ok=!!r[5];e.classList.toggle('lit',ok)});
-grid.querySelectorAll('.rh').forEach(e=>e.classList.toggle('lit',!!R[e.dataset.r][5]))};
-const mark=e=>{selEl&&selEl.classList.remove('sel');selEl=e;e&&e.classList.add('sel')};
-const ev=k=>`<span class="ev ${k}">${EV[k]}</span>`;
-const score=s=>`<span class="score"><span class="${s.p}">Pain ${s.p}</span><span class="${s.v}">Value ${s.v}</span><span class="${s.f}">Fixable ${s.f}</span></span>`;
-const stat={live:'Live',announced:'Announced','vendor claim':'Vendor claim'};
-const lane=cs=>{const ord=['emp','cli','peo','agt','ext','sys'];const used=ord.filter(k=>cs.some(c=>role(c)===k||(c.ah&&RO[c.ah[1]]===k)));
-const L=96,W=340,cw=(W-L)/6,lh=24,top=18,y=k=>top+used.indexOf(k)*lh+lh/2,x=j=>L+cw*j+cw/2;
-let v=`<svg class="lane" viewBox="0 0 ${W} ${top+used.length*lh+4}" role="img" aria-label="Who does each of the six steps">`;
-v+=ST.map((s,j)=>`<text x="${x(j)}" y="12" text-anchor="middle">${j+1}</text>`).join('');
-v+=used.map(k=>`<line class="gl" x1="${L-4}" x2="${W}" y1="${y(k)}" y2="${y(k)}"/><text x="0" y="${y(k)+4}">${esc(RL[k][0])}</text>`).join('');
-const pts=cs.map((c,j)=>[x(j),y(role(c))]);
-v+=`<polyline class="ln" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
-cs.forEach((c,j)=>{if(c.ah)v+=`<line class="lk" x1="${x(j)}" x2="${x(j)}" y1="${y('agt')}" y2="${y(RO[c.ah[1]])}"/><circle cx="${x(j)}" cy="${y(RO[c.ah[1]])}" r="4.5" fill="${RL[RO[c.ah[1]]][1]}"/>`});
-cs.forEach((c,j)=>{v+=`<circle cx="${x(j)}" cy="${y(role(c))}" r="${role(c)==='agt'?6:5}" fill="${RL[role(c)][1]}"${c.hand?' stroke="var(--o5)" stroke-width="2.5"':''}/>`});
-return v+'</svg><p class="src">The line follows the work step by step. Green dashes join an agent to the person it works with.</p>'};
-const showRow=i=>{const r=R[i],d=r[7],cs=r[6];mark(grid.querySelector(`.rh[data-r="${i}"]`));
-const n=k=>cs.filter(c=>c[3]===k).length;
-panel.innerHTML=`<div class="k">${esc(r[0])} · workflow</div><h2>${r[5]?'★ ':''}${esc(r[1])}</h2>
-<div class="tags"><span class="tag">${cs.filter((c,j)=>c[3]==='W'&&!isDash(i,j)).length} of 6 steps with a Wayside agent${cs.some((c,j)=>isDash(i,j))?', 1 on its analytics dashboard':''}</span><span class="tag">${n('M')} manual</span><span class="tag">${cs.filter(c=>c.hand).length} handoff${cs.filter(c=>c.hand).length===1?'':'s'}</span></div>
-<h3>Opportunity: ${OT[r.opp.t]} ${ev('J')}</h3><dl class="oppb"><dt>Pain</dt><dd>${r.opp.pain} of 12 (high-pain steps count double)</dd><dt>Still manual</dt><dd>${r.opp.man} of 6 steps</dd><dt>Pattern fit</dt><dd>${r.opp.fit===1?'Request comes in from outside and the system update is still manual':r.opp.fit?'Request comes in from outside; the system update is already covered':'Starts inside the PEO or its system'}</dd></dl>
-<h3>Who does each step</h3>${lane(cs)}
-${r[5]?`<p>${score(r[5])} ${ev('J')}</p>`:''}
-<h3>Why it matters now</h3><p>${esc(d.why)}</p>
-<h3>Complexity</h3><p>${esc(d.cx)}</p>
-${d.math?`<h3>Measured pain and results</h3><div class="math"><p>${esc(d.math)}</p></div>`:''}
-<h3>Who handles it today</h3>${d.who.length?`<ul>${d.who.map(w=>`<li><b>${esc(w[0])}</b> <span class="tag">${stat[w[3]]}</span> ${esc(w[1])} <span class="src">(${cite(w[2])})</span></li>`).join('')}</ul>`:'<p>No agent or vendor coverage found in public sources.</p>'}
-<h3>Gap: ${esc(r[4])}</h3><p>${esc(d.gap)}</p>
-<h3>Wayside today</h3><div class="ws"><p>${esc(d.ws)}</p>${d.wsrc?`<p class="src">${cite(d.wsrc)}</p>`:''}</div>`};
-const showCell=(i,j)=>{const r=R[i],c=r[6][j];mark(grid.querySelector(`.c[data-r="${i}"][data-j="${j}"]`));
-panel.innerHTML=`<div class="k">${esc(r[1])} · stage ${j+1} of 6: ${esc(ST[j][0])}</div><h2>${esc(c[0])}</h2>
-<div class="tags"><span class="tag">Owner: ${esc(O[c[1]][0])}</span><span class="tag">Pain: ${PN[c[2]]}</span><span class="tag">${isDash(i,j)?'Wayside analytics dashboard, live':esc(A[c[3]][0])}</span>${ev(c[4])}${c.hand?'<span class="tag">Cross-party handoff</span>':''}</div>
-<h3>Who does it</h3>${c.ah?`<dl class="duo"><dt><span class="ra">Agent</span></dt><dd>${esc(c.ah[0])}</dd><dt>${esc(O[c.ah[1]][0])}</dt><dd>${esc(c.ah[2])}</dd></dl>`:`<p>${esc(O[c[1]][0])}, ${esc(TOOL[c[3]])}.</p>`}
-<h3>Detail</h3><p>${esc(c[5])}</p>${c[6]?`<h3>Players on this step</h3><p>${esc(c[6])}</p>`:''}
-${r[7].math&&c[2]==='h'?`<h3>The math</h3><div class="math"><p>${esc(r[7].math)}</p></div>`:''}
-<p style="margin-top:14px"><button class="lnk" data-go="${i}">Open the whole ${esc(r[1].toLowerCase())} workflow</button></p>`};
-const overview=()=>{mark(null);const n=k=>all.filter(c=>c[3]===k).length,e=k=>all.filter(c=>c[4]===k).length;
-panel.innerHTML=`<div class="k">Overview</div><h2>${R.length} workflows, ${all.length} steps</h2>
-<div class="stats"><div style="grid-column:1/-1"><b>${BH.x} of 17 and ${BH.c} of 17</b><span>Execute and Close-out steps still manual. Most open work is in the back half.</span></div><div><b>${DA.a}</b><span>steps run by a Wayside agent, plus ${DA.d} on its analytics dashboard</span></div><div><b>${n('V')+n('P')}</b><span>platform tools or specialist vendors</span></div></div>
-<p class="src">${n('M')} steps are manual, and ${all.filter(c=>c.hand).length} across the map pass work between parties.</p>
-<h3>The pattern Wayside has proven</h3>
-<div class="wedge"><span>Client request in any format</span>→<span>HRIS or portal update</span>→<span>A person approves</span></div>
-<p>Wayside runs it live in time entry, leave, separations, client onboarding, benefits guides and the inbox. The open steps on this map are where it can go next.</p>
-<h3>Top targets</h3><ul>${R.map((r,i)=>r[5]?`<li><button class="lnk" data-go="${i}">★ ${esc(r[1])}</button></li>`:'').join('')}</ul>
-<h3>Evidence quality</h3><p>${ev('S')} ${e('S')} steps &nbsp; ${ev('X')} ${e('X')} &nbsp; ${ev('J')} ${e('J')} &nbsp; ${ev('C')} ${e('C')}</p>
-<p class="src">Scores for each top target are in its workflow detail. <b>How to use</b> and <b>Key</b> at the top explain every control and mark.</p>`};
-const side=document.getElementById('side'),scrim=document.getElementById('scrim');let lastF=null;
-const narrow=()=>innerWidth<=1200;
-const openD=()=>{if(!narrow())return;lastF=document.activeElement;side.classList.add('open');scrim.hidden=false;document.getElementById('dclose').focus()};
-const closeD=()=>{if(!side.classList.contains('open'))return;side.classList.remove('open');scrim.hidden=true;lastF&&lastF.focus&&lastF.focus()};
-document.getElementById('dclose').addEventListener('click',closeD);scrim.addEventListener('click',closeD);
-addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
-addEventListener('resize',()=>{if(!narrow()){side.classList.remove('open');scrim.hidden=true}});
-grid.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('rh'))showRow(+b.dataset.r);else showCell(+b.dataset.r,+b.dataset.j);openD()});
-panel.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){showRow(+b.dataset.go);side.scrollTop=0}});
-document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{lens=lens===b.dataset.l?'plain':b.dataset.l;document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===lens));apply()}));
-document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{filt=filt===b.dataset.f?null:b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filt));apply()}));
-const tp=document.getElementById('tp');tp.addEventListener('click',()=>{tp.setAttribute('aria-pressed',tp.getAttribute('aria-pressed')!=='true');apply()});
-document.getElementById('rs').addEventListener('click',()=>{lens='auto';filt=null;tp.setAttribute('aria-pressed','false');document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===lens));document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed','false'));apply();overview()});
-document.getElementById('ovb').addEventListener('click',()=>{overview();openD()});
-const li=(c,t)=>`<li><i style="background:${c}"></i>${esc(t)}</li>`;
-document.getElementById('k-auto').innerHTML=Object.values(A).map(a=>li(a[1],a[0])).join('');
-document.getElementById('k-pain').innerHTML=li('var(--hotb)','High: frequent, slow and costly when wrong')+li('var(--midb)','Moderate')+li('var(--rule)','Light');
-document.getElementById('k-opp').innerHTML=li('var(--g)','High opportunity')+li('var(--midb)','Medium')+li('var(--rule)','Lower')+'<li>Scored per workflow from data on this map: pain (40%, high-pain steps count double), share of the six steps still manual (40%), and fit (20%) when the request comes in from a client, employee, carrier or agency and the system update is still manual. Workflows are ranked and split into thirds. <span class="ev J">Judgment</span></li>';
-document.getElementById('k-roles').innerHTML=Object.values(RL).map(o=>li(o[1],o[0])).join('')+'<li><span class="ra">Agent</span>On an agent step, the first line is the agent’s part and the second is the person it works with.</li>';
-const op=d=>{d.showModal?d.showModal():d.setAttribute('open','')},cl=d=>{d.close?d.close():d.removeAttribute('open')};
-[['hu','du'],['hk','dk']].forEach(([b,d])=>{const D=document.getElementById(d);document.getElementById(b).addEventListener('click',()=>op(D));D.querySelector('[data-x]').addEventListener('click',()=>cl(D));D.addEventListener('click',e=>{if(e.target===D)cl(D)})});
-
-const P=[
+const PLY=[
 ['Wayside','W','Direct AI challenger, PEO-only','Six live agents: Client Onboarding, Time Entry, Email Triage, Benefits Guide, Leave, Separation Notices.','Integrates with PrismHR, PRO Software and isolved, Outlook, and ClientSpace or Salesforce. Logos under “Trusted by top PEOs” include Spirit HR, PEOPLEASE, Xenium, Syndeo, Engage PEO and Worksmart, and Infiniti HR and Spirit HR have published case studies.','ws'],
 ['PrismHR (Pi, Prisma)','D','Dominant PEO platform','PrismHR says 60% of the industry uses its technology. Pi’s named surfaces: Communication Hub, HR Compliance, ATS, Onboarding, Performance, Report Center. Payroll processing is not among them.','Combined with Vensure, itself a large PEO, in 2022. Independent PEOs run on software tied to a competing PEO.','prh'],
 ['ADP TotalSource and ADP Assist','D','Dominant PEO and platform','ADP calls TotalSource the nation’s largest PEO and cites 732,000 employees in its benefits pool.','ADP Assist agents (payroll and time variance, policy Q&A, insights) are described for employers, with no PEO mention.','adpt'],
@@ -734,13 +1131,6 @@ const P=[
 const TN={W:'Subject',D:'Dominant',E:'Established',C:'Direct AI challenger',N:'Niche'};
 const HL={Wayside:['6 live agents','for PEO service work'],'PrismHR (Pi, Prisma)':['60% of the industry','uses its technology, per PrismHR'],'ADP TotalSource and ADP Assist':['732,000 employees','in its benefits pool'],isolved:['200,000+ employers','served, 9 million employees'],'Champ AI':['80% time saved','per workflow, its own claim with no method given'],AbsenceSoft:['200+ state leave laws','in its PEO leave program'],'Experian Employer Services':['No scale given','unemployment claims, from filing to hearings'],Nayya:['Tier 1 tickets','benefits questions from worksite employees'],Workday:['Reference point','enterprise HCM that buyers compare against'],'UI SIDES':['Public rails','for unemployment claims, built with the US Department of Labor']};
 const TO={D:0,E:1,W:2,C:3,N:4,R:5};
-document.getElementById('pcards').innerHTML=[...P].sort((a,b)=>TO[a[1]]-TO[b[1]]).map(p=>{const h=HL[p[0]];return `<div class="card"><span class="tier ${p[1]==='W'?'C':p[1]}">${esc(p[1]==='W'?'Direct AI challenger':p[2])}</span>${p[1]==='W'?' <span class="tier W">Subject of this map</span>':''}<h3>${esc(p[0])}</h3>${h?`<p class="hl"><b>${esc(h[0])}</b><span>${esc(h[1])}</span></p>`:''}<dl><dt>Covers</dt><dd>${esc(p[3])}</dd><dt>Note</dt><dd>${esc(p[4])}</dd><dt>Source</dt><dd class="src">${p[5]?cite(p[5]):'Judgment, no single source'}</dd></dl></div>`}).join('');
-document.getElementById('ctx').innerHTML=`<h3 style="font-size:19px">The PEO market these players serve</h3>
-<div class="nums"><div><b>502</b><span>PEOs in the US</span></div><div><b>5.4M</b><span>worksite employees</span></div><div><b>233,000</b><span>client businesses, 23.2 employees on average</span></div><div><b>~14%</b><span>of US businesses with 20 to 499 employees use a PEO</span></div></div>
-<p style="font-size:14px;margin:10px 0 0">Share of worksite employees</p>
-<div class="conc"><div style="width:37%;background:var(--ink);color:var(--bg)">Top 5: 37%</div><div style="width:27%;background:var(--mut);color:var(--bg)">Next 25: 27%</div><div style="width:36%;background:var(--g);color:#04160d">Other 472: 36%</div></div>
-<p class="src">End-2025 data. ${cite('nap')}. Wayside’s named customers sit outside the top five, in the independent and mid-market base ${ev('J')}.</p>`;
-
 const AG=[
 ['Payroll Changes and Deduction Validation','Payroll changes and deductions',
 'Client email asking for a bonus, deduction, rate or status change, already classified by Email Triage.',
@@ -763,57 +1153,387 @@ const AG=[
 'Tax specialist approves the response and the HRIS change.',
 'Notices closed before the agency deadline; penalties and interest avoided.',
 'Matching and investigation are high-pain steps, and Champ AI already pitches notice retrieval and filing to PEOs. Next after these three: extending Separation Notices into final pay, COBRA and the unemployment claim.','ch']];
-document.getElementById('acards').innerHTML=AG.map((a,i)=>`<div class="ag"><div class="num">${i+1}</div><h3>${esc(a[0])}</h3><p class="src">Map row: ${esc(a[1])}</p><dl><dt>Trigger</dt><dd>${esc(a[2])}</dd><dt>Data in</dt><dd>${esc(a[3])}</dd><dt>Action out</dt><dd>${esc(a[4])}</dd><dt>Human checkpoint</dt><dd>${esc(a[5])}</dd><dt>Success metric</dt><dd>${esc(a[6])}</dd><dt>Grounded in</dt><dd>${esc(a[7])} <span class="src">(${cite(a[8])})</span></dd></dl></div>`).join('');
-
-{const AGN={0:'Client Onboarding agent',2:'Time Entry agent',3:'Email Triage agent',4:'Email Triage agent',6:'Benefits Guide agent',9:'Leave agent',10:'Separation Notices agent',16:'Analytics dashboard'};
-const wn=r=>r[6].filter(c=>c[3]==='W').length,mn=r=>r[6].filter(c=>c[3]==='M').length;
-const strip=cs=>`<span class="strip" title="Six steps, coloured by automation">${cs.map(c=>`<i style="background:${A[c[3]][1]}"></i>`).join('')}</span>`;
-const rows=R.map((r,i)=>[r,i]);
-const isLive=([r,i])=>wn(r)&&!r[5]&&AGN[i]!=='Analytics dashboard';
-const live=rows.filter(isLive).sort((a,b)=>wn(b[0])-wn(a[0]));
-const open=rows.filter(x=>!isLive(x)).sort((a,b)=>(!!b[0][5])-(!!a[0][5])||mn(b[0])-mn(a[0]));
-const item=([r,i],t)=>`<li><div class="wt"><button class="lnk" data-map="${i}"><span class="sr">${r[5]?'★':''}</span>${esc(r[1])}</button>${strip(r[6])}</div><p>${t}</p></li>`;
-const aov=document.getElementById('aov');
-aov.innerHTML=`<div class="ctx" style="margin-top:8px"><div class="nums"><div><b>${live.length} of ${R.length}</b><span>workflows already run by agents</span></div><div><b>${DA.a} of ${all.length}</b><span>steps run by an agent today, plus ${DA.d} on Wayside’s analytics dashboard</span></div><div><b>${BH.x} and ${BH.c} of 17</b><span>Execute and Close-out steps still manual</span></div><div><b>${R.filter(r=>r[5]).length}</b><span>top targets, starred</span></div></div></div>
-<div class="key" style="margin:12px 0 0">${Object.values(A).map(a=>`<span><i style="background:${a[1]}"></i>${esc(a[0])}</span>`).join('')}</div>
-<div class="split"><div class="card"><h3>Already run by agents</h3><p class="src">Live today, with what each agent covers and what it still leaves open.</p><p class="slab">Squares: steps 1 to 6, Trigger to Close-out, colored by automation</p><ul class="wl">${live.map(x=>item(x,`<b>${esc(AGN[x[1]]||'Wayside agent')}</b> runs ${wn(x[0])} of 6 steps. Still open: ${esc(x[0][4])}.`)).join('')}</ul></div>
-<div class="card"><h3>Opportunities for an agent</h3><p class="src">Top targets first, then workflows with no agent yet. In payroll changes, Email Triage routes one step. In client reporting, one step runs on Wayside’s analytics dashboard, which I don’t count as an agent step.</p><p class="slab">Squares: steps 1 to 6, Trigger to Close-out, colored by automation</p><ul class="wl">${open.map(x=>item(x,`<b>${mn(x[0])} of 6 steps manual.</b> Gap: ${esc(x[0][4])}.`)).join('')}</ul></div></div>`;
-aov.addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(!b)return;location.hash='#map';const i=+b.dataset.map;setTimeout(()=>{showRow(i);const el=grid.querySelector(`.rh[data-r="${i}"]`);el&&el.scrollIntoView({block:'center'});openD()},0)})}
-
-{const SG=[['Wayside',['ws','ag','inf','sp','te','lv','ob','bg','sn','et']],['Market data',['nap']],['Platforms',['prh','pr','nam','iso','adp','adpt']],['Specialists and challengers',['ch','nay','abs','exp']],['Public infrastructure',['sides']]];
+/* ---------- derived data ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const cite=k=>{const s=S[k];return s?`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`:''};
+const org=k=>O[k][2];
+R.forEach((r,i)=>{let prev='',pj=-1;r[6].forEach((c,j)=>{const o=org(c[1]);c.hand=!!(o&&prev&&o!==prev);if(c.hand)c.from=pj;if(o){prev=o;pj=j}if(c[3]==='W')c.ah=AH[i+'-'+j]})});
+const EXT={cl:1,ee:1,cr:1,gov:1};
+R.forEach(r=>{const cs=r[6],pain=cs.reduce((s,c)=>s+({h:2,m:1}[c[2]]||0),0),man=cs.filter(c=>c[3]==='M').length,fit=EXT[cs[1][1]]?(cs[3][3]==='M'||cs[3][3]==='A'?1:.5):0;
+r.opp={pain,man,fit,s:pain/12*.4+man/6*.4+fit*.2}});
+{const ss=R.map(r=>r.opp.s).sort((a,b)=>b-a),hi=ss[5],lo=ss[11];R.forEach(r=>{r.opp.t=r.opp.s>=hi?3:r.opp.s>=lo?2:1})}
+const OT={3:'High',2:'Medium',1:'Lower'};
+const isDash=(i,j)=>R[i][1]==='Client reporting and renewal'&&R[i][6][j][3]==='W';
+R.forEach((r,i)=>r[6].forEach((c,j)=>{c.dash=isDash(i,j)}));
+const all=R.flatMap(r=>r[6]);
+const NOTOOL=all.filter(c=>c[3]==='M'||c[3]==='A').length;
+const BH={x:R.filter(r=>r[6][3][3]==='M').length,c:R.filter(r=>r[6][5][3]==='M').length};
+const DA=(()=>{let a=0,d=0;R.forEach((r,i)=>r[6].forEach((c,j)=>{if(c[3]==='W')isDash(i,j)?d++:a++}));return{a,d}})();
+const GROUPS=[...new Set(R.map(r=>r[0]))];
+const AGN={0:'Client Onboarding agent',2:'Time Entry agent',3:'Email Triage agent',4:'Email Triage agent',6:'Benefits Guide agent',9:'Leave agent',10:'Separation Notices agent',16:'Analytics dashboard'};
+const PTOK={'Wayside':['Wayside'],'PrismHR (Pi, Prisma)':['PrismHR','PrismHR Pi'],'ADP TotalSource and ADP Assist':[],'isolved':['isolved','isolved (announced)'],'Champ AI':['Champ AI'],'AbsenceSoft':['AbsenceSoft'],'Experian Employer Services':['Experian'],'Nayya':['Nayya'],'Workday':[],'UI SIDES':['UI SIDES']};
+const plOf=c=>c[6]?c[6].split(/,\s*/):[];
+const plHas=(c,pi)=>plOf(c).some(x=>PTOK[PLY[pi][0]].includes(x));
+const AN={W:'Wayside agent live',P:'Platform tool live',V:'Specialist vendor or AI challenger',A:'Agent announced, not yet live',M:'Manual today'};
+const TOOLD={W:'An agent runs it',P:'A platform tool runs it',V:'A specialist vendor runs it',A:'By hand, agent announced',M:'By hand'};
+const PNL={h:'High',m:'Moderate',l:'Light'};
+const EVN={S:'Sourced',X:'Mechanics',J:'Judgment',C:'Vendor claim'};
+const evt=k=>`<span class="evt ${k}">${EVN[k]}</span>`;
+const stat={live:'Live',announced:'Announced','vendor claim':'Vendor claim'};
+const PARTY=[['cli','Client admin'],['emp','Employee'],['peo','PEO staff'],['sys','HRIS'],['ext','Carrier or agency']];
+const SV=d=>`<span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></span>`;
+const GI={Onboard:SV('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M19 8v6M16 11h6"/>'),
+Pay:SV('<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>'),
+Benefits:SV('<path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.3a4.1 4.1 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>'),
+'Employee events':SV('<circle cx="8.5" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M2.5 19.5c0-3.1 2.7-5.2 6-5.2s6 2.1 6 5.2"/><path d="M15 14.4c.5-.1 1-.1 1.5-.1 3.3 0 6 2.1 6 5.2"/>'),
+Compliance:SV('<path d="M12 3l7.5 3v5.2c0 4.6-3.1 8.2-7.5 9.8-4.4-1.6-7.5-5.2-7.5-9.8V6z"/><path d="M8.8 12l2.2 2.2 4.3-4.4"/>'),
+Retain:SV('<path d="M20 11a8 8 0 0 0-14.6-4.5"/><path d="M4.5 3v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5"/><path d="M19.5 21v-4h-4"/>')};
+const GAPS=['Volume per workflow (requests per worksite employee per month), which would size each target.','Players for garnishments, COBRA and year-end filings.','PRO Software’s AI roadmap.','Whether ADP Assist agents run inside ADP TotalSource operations.','Pricing for PEO automation tools, including Champ AI.'];
+const SG=[['Wayside',['ws','ag','inf','sp','te','lv','ob','bg','sn','et']],['Market data',['nap']],['Platforms',['prh','pr','nam','iso','adp','adpt']],['Specialists and challengers',['ch','nay','abs','exp']],['Public infrastructure',['sides']]];
 const SD={nap:'2026 edition, end-2025 data',pr:'June 2026',nam:'September 2022',iso:'June 2026'};
-const use=k=>{const w=R.filter(r=>r[7].wsrc===k||r[7].who.some(x=>x[2]===k)).length,u=[];if(w)u.push(`${w} workflow${w===1?'':'s'}`);[['players','Players'],['agents','Agents'],['start','Start']].forEach(([s,n])=>{if([...document.querySelectorAll(`#s-${s} a`)].some(x=>x.getAttribute('href')===S[k][1]))u.push(n)});return u.length?'Used in: '+u.join(', '):'Background reading'};
-document.getElementById('srcs').innerHTML=SG.map(([g,ks])=>`<h3 class="sgrp">${esc(g)}</h3><ul class="src2">${ks.map(k=>`<li>${cite(k)}<span class="m">${esc(SD[k]||'Undated page, read December 2026')} · ${esc(use(k))}</span></li>`).join('')}</ul>`).join('')}
-document.getElementById('gaps').innerHTML=['Volume per workflow (requests per worksite employee per month), which would size each target.','Players for garnishments, COBRA and year-end filings.','PRO Software’s AI roadmap.','Whether ADP Assist agents run inside ADP TotalSource operations.','Pricing for PEO automation tools, including Champ AI.'].map(x=>`<li>${esc(x)}</li>`).join('');
-
+const DEPS=[];
 const PER={
-lead:['PEO leader','Where cost and risk sit, and the three agents worth building next.','pain','star',false,['map','agents'],'colored by pain and volume, top targets only'],
-ops:['Service operations','Who does each step, and where work passes between the client, the PEO, carriers and agencies.','roles','hand',false,['map','players'],'colored by roles, cross-party handoffs only'],
-prod:['Product and engineering','What is automated today and by whom, what is still manual, and the build proposals.','auto',null,true,['map','agents','sources'],'colored by automation, with players named on each step']};
-document.getElementById('pcs').innerHTML=Object.entries(PER).map(([k,p])=>`<button class="pc" data-p="${k}"><span class="pn">${esc(p[0])}</span><span class="pd">${esc(p[1])}</span><span class="pv">Opens the map ${esc(p[6])}</span></button>`).join('');
-{const n=(j,k)=>R.filter(r=>r[6][j][3]===k).length;
-document.getElementById('xm').textContent=all.filter(c=>c[3]==='M').length;document.getElementById('xt').textContent=all.length;
-document.getElementById('xh').textContent=all.filter(c=>c.hand&&c[3]==='M').length;
-document.getElementById('xi').textContent=n(1,'W');document.getElementById('xe').textContent=n(3,'M');document.getElementById('xc').textContent=n(5,'M');}
-const pbn=document.getElementById('pbn');
-const setView=(l,f,t)=>{lens=l;filt=f;tp.setAttribute('aria-pressed',String(!!t));document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===lens));document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filt));apply();overview()};
-const clearPer=()=>{pbn.hidden=true;document.querySelectorAll('nav a').forEach(a=>{a.classList.remove('rec');a.removeAttribute('title')})};
-const usePer=k=>{const p=PER[k];setView(p[2],p[3],p[4]);document.getElementById('pbt').innerHTML=`Viewing as <b>${esc(p[0])}</b>: ${esc(p[6])}. Suggested tabs are marked with a dot.`;pbn.hidden=false;
-document.querySelectorAll('nav a').forEach(a=>{const h=a.getAttribute('href').slice(1),on=h!=='map'&&p[5].includes(h);a.classList.toggle('rec',on);on?a.setAttribute('title','Suggested for this view'):a.removeAttribute('title')});location.hash='#map';scrollTo(0,0)};
-document.getElementById('pcs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)usePer(b.dataset.p)});
-const full=()=>{clearPer();setView('auto',null,false)};
-document.getElementById('gofull').addEventListener('click',full);
-document.getElementById('pba').addEventListener('click',full);
-document.getElementById('pbc').addEventListener('click',()=>{location.hash='#start';scrollTo(0,0)});
-document.getElementById('rs').addEventListener('click',clearPer);
-{const D=document.getElementById('db');['hb','hb2'].forEach(b=>document.getElementById(b).addEventListener('click',()=>op(D)));D.querySelector('[data-x]').addEventListener('click',()=>cl(D));D.addEventListener('click',e=>{if(e.target===D)cl(D)})}
+lead:{n:'PEO leader',d:'Where cost and risk sit, and the agents worth building next.',v:'colored by pain, top targets lit',go:()=>{colorBy='pain';hl={k:'f',v:'star'}}},
+ops:{n:'Service operations',d:'Who does each step, and where work passes between parties.',v:'colored by roles, hand-offs lit',go:()=>{colorBy='roles';hl={k:'f',v:'hand'}}},
+prod:{n:'Product and engineering',d:'What runs on a tool today, what is manual, and who sells what.',v:'colored by automation, players named on each step',go:()=>{colorBy='auto';showPl=true}}};
+const SAMPLE=[3,3];
 
-const tabs=['start','map','players','agents','sources'];
-const route=()=>{let hs=location.hash.slice(1);if(hs==='build')hs='agents';const t=tabs.includes(hs)?hs:(hs?'map':'start');document.body.dataset.tab=t;tabs.forEach(x=>{document.getElementById('s-'+x).hidden=x!==t;const a=document.querySelector(`nav a[href="#${x}"]`);x===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})};
-addEventListener('hashchange',()=>{route();closeD()});route();
-{const bar=document.querySelector('.bar'),sb=()=>document.documentElement.style.setProperty('--bh',(document.getElementById('s-map').hidden||getComputedStyle(bar).position!=='sticky'?0:bar.offsetHeight)+'px');sb();addEventListener('resize',sb);addEventListener('hashchange',sb);if(window.ResizeObserver)new ResizeObserver(sb).observe(bar)}
-document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===lens));
-apply();overview();
+/* ---------- state ---------- */
+let hl=null,sel=null,showPl=false,colorBy='auto',per=null,introOn=true,ppOn=false,cbBeforePP=null,openRows=new Set(),lastHL='';
+const mob=()=>!!(window.matchMedia&&window.matchMedia('(max-width:760px)').matches);
+
+/* ---------- tests ---------- */
+function litTest(i,j){
+  if(!hl)return false;const r=R[i],c=r[6][j];
+  if(hl.k==='f'){const v=hl.v;return v==='star'?!!r[5]:v==='M'?c[3]==='M':v==='hand'?c.hand:v==='W'?c[3]==='W'&&!c.dash:false}
+  if(hl.k==='g')return r[0]===hl.v&&(c[2]==='h'||c[2]==='m');
+  if(hl.k==='p')return role(c)===hl.v||(c[3]==='W'&&RO[c[1]]===hl.v);
+  if(hl.k==='y')return plHas(c,hl.v);
+  return false;
+}
+const FN={star:'Top targets',M:'Still manual',hand:'Cross-party hand-offs',W:'Agent steps'};
+const FD={star:'The three starred workflows, my picks for the next agents.',M:'Steps done by hand today, with no tool.',hand:'Steps where work passes between the client, the PEO, a carrier or an agency.',W:'Steps a Wayside agent runs today.'};
+
+/* ---------- markup ---------- */
+function fo(attr,label,sub){return `<div class="fo"><button class="fopt" ${attr} aria-pressed="false"><span class="fl">${label}</span>${sub?`<small>${sub}</small>`:''}</button></div>`}
+function ddHTML(g,n,body,o={}){return `<div class="dd" data-g="${g}"><button class="ddb" data-dd="${g}" aria-haspopup="true" aria-expanded="false" aria-controls="ddm-${g}">${n}<span class="v"></span><span class="cv" aria-hidden="true">&#9662;</span></button><button class="ddx" data-unset="${g}" aria-label="Clear the ${n} filter">&times;</button><div class="ddm${o.wide?' wide':''}" id="ddm-${g}" role="group" aria-label="${n}" hidden><div class="mh"><b>${n}</b>${o.nocl?'':`<button class="clr" data-unset="${g}">Clear</button>`}</div>${o.note?`<p class="note">${o.note}</p>`:''}${body}</div></div>`}
+const CBO=[['auto','Automation','Green where an agent runs it, blue for a platform tool, violet for a vendor, dashed where it’s manual.'],['pain','Pain level','Red for high pain, blue for moderate. Pain is my estimate from how each workflow runs.'],['roles','Roles','Who does each step. On agent steps, the agent’s part and the person’s part.'],['opp','Opportunity','My score for each workflow: pain, how much is still manual, and whether an outside request turns into a system update.']];
+const CBN={auto:'Automation',pain:'Pain level',roles:'Roles',opp:'Opportunity'};
+function barHTML(){
+  const one='Lights the map. Show only, party and player light one at a time, so picking one replaces the other.';
+  const fs=Object.keys(FN).map(k=>fo(`data-show="${k}"`,(k==='star'?'<span style="color:var(--red)">&#9733;</span> ':'')+esc(FN[k]),esc(FD[k]))).join('');
+  const ps=PARTY.map(([k,n])=>fo(`data-party="${k}"`,`<i class="sq" style="background:${RL[k][1]}"></i>${esc(n)}`,'')).join('');
+  const pls=PLY.map((p,i)=>PTOK[p[0]].length?fo(`data-player="${i}"`,esc(p[0]),''):'').join('');
+  return `<div class="shh"><b>Filters</b><button class="shdone" data-sheetx="1">Done</button></div><button class="ppb" data-pp="1" aria-pressed="false" aria-controls="pp">Pain points</button><span class="fsep" aria-hidden="true"></span><span class="flab">Filter</span>`
+  +ddHTML('show','Show only',fs,{note:one})
+  +ddHTML('party','Party',ps,{note:one+' On agent steps, the person the agent works with counts too.'})
+  +ddHTML('pl','Players',`<button class="sw" data-pl="1" aria-pressed="false">Show players on steps<span class="tk" aria-hidden="true"></span></button><h4>Light one player’s steps</h4><div class="f2">${pls}</div><p class="note" style="margin-top:8px">ADP and Workday don’t appear on any step, so they’re only in the Players view.</p>`,{wide:1})
+  +`<span class="fsep" aria-hidden="true"></span>`+ddHTML('cb','Color',`<p class="note">How the steps on the map are shaded.</p>${CBO.map(([k,n,d])=>`<div class="fo"><button class="fopt" data-cb="${k}" aria-pressed="false"><span class="fl">${n}</span><small>${d}</small></button></div>`).join('')}`,{nocl:1})
+  +`<span class="fstat" id="fstat"></span><button class="reset" id="resetb" data-reset="1">Reset</button><span class="fsep oqsep" aria-hidden="true"></span><button class="oqb" data-view="gaps" aria-pressed="false"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="2.5" y="1.5" width="11" height="13" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 5h6M5 8h6M5 11h3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Open questions</span></button><button class="linkb" data-view="agents" aria-pressed="false">Agents to build</button><button class="linkb" data-view="players" aria-pressed="false">Players</button>`;
+}
+function sampleTile(){const[i,j]=SAMPLE,c=R[i][6][j];return `<button class="tile" data-tile="${i}-${j}" aria-label="Sample step: ${esc(R[i][1])}, ${esc(c[0])}"><span class="tg"><i style="background:${O[c[1]][1]}"></i><span class="tgn">${esc(O[c[1]][0])}</span></span><span class="tt">${esc(c[0])}</span></button>`}
+function introHTML(){
+  return `<div class="inw"><div class="inl">
+<p class="ilab" id="introl">How to use this map<button class="itog" data-introt="1" aria-expanded="true" aria-controls="intro" aria-label="Collapse the intro" title="Collapse the intro"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 10l4.5-4.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>
+<p class="icount">No live tool serves ${NOTOOL} of the ${all.length} steps in a PEO’s service work yet.</p>
+<p class="ilede">Follow a client request through a PEO, from the moment it arrives to the moment the case closes, and see who does each step, what runs it today and where it gets stuck.</p>
+<p class="ifor">It’s for PEO leaders, service teams and the people who build tools for them.</p>
+<ol class="vsteps isteps"><li>Read each row left to right, from the request coming in to the case closing.</li><li>Click a step to see who owns it, what runs it today and where it gets stuck.</li><li>Use the filters below to narrow the map, and Reset to clear them.</li><li>Turn on Pain points to see which areas hurt most, with their steps lit on the map.</li></ol>
+</div><div class="inr">
+<div class="ient"><p class="ih">View by role</p><div class="irole">${Object.entries(PER).map(([k,p])=>`<button class="rcard" data-per="${k}" aria-pressed="false"><span class="pn">${esc(p.n)}</span><span class="pd">${esc(p.d)}</span></button>`).join('')}</div></div>
+<div class="ient"><p class="ih">Try a step</p><div class="isamp">${sampleTile()}<p>A starred workflow’s step that’s still keyed by hand. Click it, or any step on the map, to see who owns it and what runs it today.</p></div></div>
+<div class="ient two"><div><p class="ih">What to build next</p><button class="ipick" data-view="agents"><span>The next three agents<span class="ipd">Specs for the starred rows</span></span><span aria-hidden="true">&rarr;</span></button></div>
+<div><p class="ih">Who’s already here</p><button class="ipick" data-view="players"><span>Players and the market<span class="ipd">Platforms, vendors and AI challengers</span></span><span aria-hidden="true">&rarr;</span></button></div></div>
+</div></div>
+<button class="ibar" data-introt="1" aria-expanded="false" aria-controls="intro" aria-label="Expand the intro: How to use this map" title="Expand the intro"><span class="ilab">How to use this map</span><span class="ibx"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 10l4.5-4.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`;
+}
+const FOOT=`<footer class="foot">Built by <a class="fli" href="https://linkedin.com/in/bilaal" target="_blank" rel="noopener">Bilaal Ahmed</a> from public information with AI assistance, December 2026. <button class="fbuilt" data-built="1" aria-haspopup="dialog">How I built this</button> <span aria-hidden="true">&middot;</span> <button class="fbuilt" data-view="sources">Sources</button></footer>`;
+function rlh(c){return c.ah?`<span class="rl"><span class="ra">${c.dash?'Dashboard':'Agent'}</span>${esc(c.ah[0])}</span><span class="rl"><i style="background:${RL[RO[c.ah[1]]][1]}"></i><b>${esc(O[c.ah[1]][0])}:</b> ${esc(c.ah[2])}</span>`:`<span class="rl"><i style="background:${RL[RO[c[1]]][1]}"></i><b>${esc(O[c[1]][0])}</b> ${esc(TOOLD[c[3]].toLowerCase())}</span>`}
+function gridHTML(){
+  let g=`<div class="sth0"><div class="sthc ax" style="grid-row:1;grid-column:1">Workflow &darr; &middot; Stage &rarr;</div>${ST.map((s,j)=>`<div class="sthc" style="grid-row:1;grid-column:${j+2}">${j+1}. ${esc(s[0])}<small>${esc(s[1])}</small></div>`).join('')}</div>`;
+  let row=2,gp='';
+  R.forEach((r,i)=>{
+    if(r[0]!==gp){gp=r[0];const n=R.filter(x=>x[0]===gp).length;g+=`<div class="ghd" style="grid-row:${row}">${GI[gp]||''}${esc(gp)}<span class="gn">${n} workflow${n===1?'':'s'}</span></div>`;row++}
+    const cs=r[6],nh=cs.filter(c=>c.hand).length;
+    g+=`<div class="prow${openRows.has(i)?' open':''}" data-row="${i}"><button class="plab O${r.opp.t}" data-proc="${i}" aria-pressed="false" aria-expanded="${openRows.has(i)}" style="grid-row:${row};grid-column:1"><span class="pn">${r[5]?'<span class="star" aria-label="Top target">&#9733; </span>':''}${esc(r[1])}</span><span class="pk">${esc(r[2])} &middot; ${nh} hand-off${nh===1?'':'s'}</span><span class="plc"></span><span class="chev" aria-hidden="true"></span></button>`;
+    cs.forEach((c,j)=>{
+      const fc=c.hand?cs[c.from]:null;
+      const hod=c.hand?`<button class="hod" data-hod="${i}-${j}" aria-label="${esc(O[fc[1]][0])} hands off to ${esc(O[c[1]][0])}" aria-expanded="false"><span class="hot" role="tooltip"><b>${esc(O[fc[1]][0])} hands off to ${esc(O[c[1]][0])}</b><span><i>From</i> ${esc(fc[0])}</span><span><i>To</i> ${esc(c[0])}</span></span></button>`:'';
+      const ps=plOf(c);
+      const pls=showPl?`<span class="pls">${ps.length?`<span class="pc">${esc(ps[0])}</span>`+(ps.length>1?`<span class="more" aria-label="${ps.length-1} more players">+${ps.length-1}</span>`:''):'<span class="nop">No player found</span>'}</span>`:'';
+      const agb=c[3]==='W'?`<span class="agb">${c.dash?'Dash':'Agent'}</span>`:c[3]==='A'?'<span class="agb ann">Soon</span>':'';
+      g+=`<div class="cell${c.hand?' ho':''}${j>0?' fl':''}" style="grid-row:${row};grid-column:${j+2}">${hod}${j===5?'<span class="ecap" aria-hidden="true"></span>':''}<button class="tile a${c[3]} p${c[2]} O${r.opp.t}" style="--rc:${RL[role(c)][1]}" data-tile="${i}-${j}" title="${esc(c[0])}" aria-label="${esc(r[1])}, step ${j+1}, ${esc(ST[j][0])}: ${esc(c[0])}. ${esc(O[c[1]][0])}, ${esc(AN[c[3]].toLowerCase())}, ${PNL[c[2]].toLowerCase()} pain${c.hand?', hand-off':''}"><span class="stg">${j+1}. ${esc(ST[j][0])}</span><span class="tg"><i style="background:${O[c[1]][1]}"></i><span class="tgn">${esc(O[c[1]][0])}</span>${agb}</span><span class="tt">${esc(c[0])}</span>${rlh(c)}${pls}</button></div>`;
+    });
+    g+=`<button class="pabout" data-proc="${i}">About this workflow</button></div>`;row++;
+  });
+  return g;
+}
+function ppHTML(){
+  const rows=GROUPS.map(gp=>{const rs=R.filter(r=>r[0]===gp);const per=ST.map((s,j)=>rs.reduce((n,r)=>n+(r[6][j][2]==='h'||r[6][j][2]==='m'?1:0),0));const hi=ST.map((s,j)=>rs.some(r=>r[6][j][2]==='h'));
+    const h=rs.reduce((n,r)=>n+r[6].filter(c=>c[2]==='h').length,0),m=rs.reduce((n,r)=>n+r[6].filter(c=>c[2]==='m').length,0);return {gp,per,hi,h,m,nw:rs.length,score:h*3+m}}).sort((a,b)=>b.score-a.score);
+  return `<div class="pph"><div><h2>Pain points by area</h2><p>Where the work hurts across the six areas of PEO service. The step colors on the map show each step’s own pain; this panel adds it up by area. Pick one to light its painful steps on the map below.</p></div><button class="ix" data-pp="1" aria-label="Close Pain points" title="Close Pain points">&times;</button></div>
+<div class="ppc">${rows.map(x=>`<button class="ppcard" data-ppc="${esc(x.gp)}" aria-pressed="false"><span class="ppn">${esc(x.gp)}</span><span class="ppm">${x.h?`${x.h} high and `:''}${x.m} moderate in ${x.nw} workflow${x.nw===1?'':'s'}</span><span class="pps" aria-hidden="true">${x.per.map((n,j)=>`<i class="${x.hi[j]?'c3':n?'c'+Math.min(n,2):''}" title="${esc(ST[j][0])}: ${n}">${n||''}</i>`).join('')}</span></button>`).join('')}</div>
+<p class="note">Each row of squares follows the six stages, Trigger to Close-out, with the number of high or moderate pain steps at that stage. Red marks a stage with a high-pain step. Pain is my estimate from how each workflow runs, because request volumes aren’t public.</p>`;
+}
+
+/* ---------- drawer views ---------- */
+function lane(cs){const ord=['emp','cli','peo','agt','ext','sys'];const used=ord.filter(k=>cs.some(c=>role(c)===k||(c.ah&&RO[c.ah[1]]===k)));
+  const L=96,W=340,cw=(W-L)/6,lh=24,top=18,y=k=>top+used.indexOf(k)*lh+lh/2,x=j=>L+cw*j+cw/2;
+  let v=`<svg class="lane" viewBox="0 0 ${W} ${top+used.length*lh+4}" role="img" aria-label="Who does each of the six steps">`;
+  v+=ST.map((s,j)=>`<text x="${x(j)}" y="12" text-anchor="middle">${j+1}</text>`).join('');
+  v+=used.map(k=>`<line class="gl" x1="${L-4}" x2="${W}" y1="${y(k)}" y2="${y(k)}"/><text x="0" y="${y(k)+4}">${esc(RL[k][0])}</text>`).join('');
+  v+=`<polyline class="ln" points="${cs.map((c,j)=>[x(j),y(role(c))].join(',')).join(' ')}"/>`;
+  cs.forEach((c,j)=>{if(c.ah)v+=`<line class="lk2" x1="${x(j)}" x2="${x(j)}" y1="${y('agt')}" y2="${y(RO[c.ah[1]])}"/><circle cx="${x(j)}" cy="${y(RO[c.ah[1]])}" r="4.5" fill="${RL[RO[c.ah[1]]][1]}"/>`});
+  cs.forEach((c,j)=>{v+=`<circle cx="${x(j)}" cy="${y(role(c))}" r="${role(c)==='agt'?6:5}" fill="${RL[role(c)][1]}"${c.hand?' stroke="var(--red)" stroke-width="2.5"':''}/>`});
+  return v+'</svg><p class="note">The line follows the work step by step. Green dashes join an agent to the person it works with. A red ring marks a hand-off.</p>'}
+const score=s=>`<span class="se" style="grid-template-columns:repeat(3,1fr)"><div><b>Pain</b><span class="big">${s.p}</span></div><div><b>Value</b><span class="big">${s.v}</span></div><div><b>Fixable</b><span class="big">${s.f}</span></div></span>`;
+function vTile(i,j){
+  const r=R[i],c=r[6][j],prev=j>0?r[6][j-1]:null,next=j<5?r[6][j+1]:null;
+  let h=`<div class="kick"><button class="klink" data-proc="${i}" title="See the whole workflow">${esc(r[1])}</button> &middot; step ${j+1} of 6, ${esc(ST[j][0])}</div><div class="sth"><h2>${esc(c[0])}</h2><span class="snav"><button data-tile="${i}-${j-1}" ${prev?`aria-label="Previous step: ${esc(prev[0])}" title="Previous step: ${esc(prev[0])}"`:'disabled aria-label="No previous step"'}>&larr;</button><button data-tile="${i}-${j+1}" ${next?`aria-label="Next step: ${esc(next[0])}" title="Next step: ${esc(next[0])}"`:'disabled aria-label="No next step"'}>&rarr;</button></span></div>
+<span class="ptag"><i style="background:${O[c[1]][1]}"></i>${esc(O[c[1]][0])} owns this step</span>
+<div class="evb"><div><b>Pain</b><span class="big">${PNL[c[2]]}</span><small>My estimate</small></div><div><b>Today</b><span class="big">${c.dash?'Dashboard':c[3]==='W'?'Agent':c[3]==='P'?'Platform':c[3]==='V'?'Vendor':'By hand'}</span><small>${c.dash?'Wayside analytics dashboard, live':esc(AN[c[3]])}</small></div></div>
+<p>${esc(c[5])} ${evt(c[4])}</p>`;
+  if(c.hand){const fc=r[6][c.from];h+=`<div class="ho-line">Hand-off in: ${esc(O[fc[1]][0])} passes work to ${esc(O[c[1]][0])} after “${esc(fc[0])}”.</div>`}
+  const nx=r[6].findIndex((x,k)=>k>j&&x.hand&&x.from===j);if(nx>-1)h+=`<div class="ho-line">Hand-off out: ${esc(O[c[1]][0])} passes work to ${esc(O[r[6][nx][1]][0])} for “${esc(r[6][nx][0])}”.</div>`;
+  h+=`<h3>Who does it</h3>${c.ah?`<dl class="duo"><dt><span class="ra" style="background:var(--ag);color:#fff;font-size:10px;padding:0 4px">${c.dash?'Dashboard':'Agent'}</span></dt><dd>${esc(c.ah[0])}</dd><dt>${esc(O[c.ah[1]][0])}</dt><dd>${esc(c.ah[2])}</dd></dl>`:`<p>${esc(O[c[1]][0])}, ${esc(TOOLD[c[3]].toLowerCase())}.</p>`}`;
+  const ps=plOf(c);
+  h+=`<h3>Players on this step (${ps.length})</h3>`+(ps.length?`<ul class="lk">${ps.map(x=>{const pi=PLY.findIndex(p=>PTOK[p[0]].includes(x));return pi>-1?`<li><button class="lkb" data-player="${pi}">${esc(x)}<small>${esc(TN[PLY[pi][1]]||PLY[pi][2])}</small></button></li>`:`<li><span class="lkb" style="cursor:default">${esc(x)}<small>Platform without a player card</small></span></li>`}).join('')}</ul>`:`<div class="gap">No platform or vendor found covering this step. Either the work is manual or a player exists that this map hasn’t found.</div>`);
+  if(r[7].math&&c[2]==='h')h+=`<h3>The math</h3><div class="math">${esc(r[7].math)}</div>`;
+  h+=`<p style="margin-top:12px"><button class="mini" data-proc="${i}">See the whole ${esc(r[1].toLowerCase())} workflow</button></p>`;
+  return h;
+}
+function vProc(i){
+  const r=R[i],d=r[7],cs=r[6],n=k=>cs.filter(c=>c[3]===k).length,nh=cs.filter(c=>c.hand).length;
+  return `<div class="kick">${esc(r[0])} &middot; workflow</div><h2>${r[5]?'&#9733; ':''}${esc(r[1])}</h2><p>${esc(r[2])}.</p>
+<div class="se"><div><b>Agent steps</b><span class="big">${cs.filter((c,j)=>c[3]==='W'&&!c.dash).length} of 6</span>${cs.some(c=>c.dash)?'plus 1 on Wayside’s dashboard':''}</div><div><b>Still manual</b><span class="big">${n('M')} of 6</span>${nh} hand-off${nh===1?'':'s'}</div></div>
+<h3>Steps</h3><ul class="lk">${cs.map((c,j)=>`<li><button class="lkb" data-tile="${i}-${j}">${j+1}. ${esc(c[0])}<small>${esc(O[c[1]][0])}${c.hand?', hand-off':''} &middot; ${esc(AN[c[3]])} &middot; ${PNL[c[2]]} pain</small></button></li>`).join('')}</ul>
+<h3>Who does each step</h3>${lane(cs)}
+<h3>Opportunity: ${OT[r.opp.t]} ${evt('J')}</h3><dl class="oppb"><dt>Pain</dt><dd>${r.opp.pain} of 12 (high-pain steps count double)</dd><dt>Still manual</dt><dd>${r.opp.man} of 6 steps</dd><dt>Pattern fit</dt><dd>${r.opp.fit===1?'Request comes in from outside and the system update is still manual':r.opp.fit?'Request comes in from outside; the system update is already covered':'Starts inside the PEO or its system'}</dd></dl>
+${r[5]?`<h3>Top target scores ${evt('J')}</h3>${score(r[5])}`:''}
+<h3>Why it matters now</h3><p>${esc(d.why)}</p>
+<h3>Complexity</h3><p>${esc(d.cx)}</p>
+${d.math?`<h3>Measured pain and results</h3><div class="math">${esc(d.math)}</div>`:''}
+<h3>Who handles it today</h3>${d.who.length?`<ul class="lk">${d.who.map(w=>`<li><span class="lkb" style="cursor:default"><b>${esc(w[0])}</b> &middot; ${stat[w[3]]}<small>${esc(w[1])}. ${cite(w[2])}</small></span></li>`).join('')}</ul>`:'<p>No agent or vendor coverage found in public sources.</p>'}
+<h3>Still open</h3><div class="gap">${esc(d.gap)}</div>
+<h3>Wayside today</h3><div class="wsb"><p>${esc(d.ws)}</p>${d.wsrc?`<p class="note">${cite(d.wsrc)}</p>`:''}</div>`;
+}
+function vGroup(gp){
+  const hits=[];R.forEach((r,i)=>{if(r[0]===gp)r[6].forEach((c,j)=>{if(c[2]==='h'||c[2]==='m')hits.push([i,j])})});
+  hits.sort((a,b)=>(R[b[0]][6][b[1]][2]==='h')-(R[a[0]][6][a[1]][2]==='h'));
+  return `<div class="kick">Pain points &middot; area</div><h2>${esc(gp)}</h2><p>${hits.filter(([i,j])=>R[i][6][j][2]==='h').length} high and ${hits.filter(([i,j])=>R[i][6][j][2]==='m').length} moderate pain steps, lit on the map.</p>
+<ul class="lk">${hits.map(([i,j])=>{const c=R[i][6][j];return `<li><button class="lkb" data-tile="${i}-${j}"><span class="sev ${c[2]}">${PNL[c[2]]}</span> ${esc(c[0])}<small>${esc(R[i][1])}, step ${j+1}: ${esc(ST[j][0])} &middot; ${esc(AN[c[3]])}</small></button></li>`}).join('')}</ul>
+<p class="note">Pain is my estimate from how each workflow runs. Request volumes per workflow aren’t public, so treat the levels as a starting point to test with a PEO.</p>`;
+}
+function vParty(k){
+  const steps=[];R.forEach((r,i)=>r[6].forEach((c,j)=>{if(litTest(i,j))steps.push([i,j])}));
+  return `<div class="kick">Party</div><h2>${esc(PARTY.find(p=>p[0]===k)[1])}</h2><p>${steps.length} steps across ${new Set(steps.map(s=>s[0])).size} workflows, lit on the map.</p>
+<ul class="lk">${steps.map(([i,j])=>`<li><button class="lkb" data-tile="${i}-${j}">${esc(R[i][6][j][0])}<small>${esc(R[i][1])}, step ${j+1} &middot; ${esc(AN[R[i][6][j][3]])}</small></button></li>`).join('')}</ul>`;
+}
+function plCard(p,i){const h=HL[p[0]],t=p[1]==='W'?'C':p[1];return `<div class="plc2"><span class="tierb ${t}">${esc(p[1]==='W'?'Direct AI challenger':p[2])}</span>${p[1]==='W'?' <span class="tierb W">Subject of this map</span>':''}<h4>${esc(p[0])}</h4>${h?`<p class="hlx"><b>${esc(h[0])}</b><span>${esc(h[1])}</span></p>`:''}<dl><dt>Covers</dt><dd>${esc(p[3])}</dd><dt>Note</dt><dd>${esc(p[4])}</dd><dt>Source</dt><dd class="note">${p[5]?cite(p[5]):'Judgment, no single source'}</dd></dl>${PTOK[p[0]].length?`<button class="mini" data-player="${i}">Light its steps on the map</button>`:''}</div>`}
+function vPlayer(i){
+  const p=PLY[i],steps=[];R.forEach((r,ri)=>r[6].forEach((c,j)=>{if(plHas(c,i))steps.push([ri,j])}));
+  return `<div class="kick">Player</div><h2>${esc(p[0])}</h2>${plCard(p,-1).replace(/<button class="mini"[\s\S]*?<\/button>/,'')}
+<h3>Steps it works on (${steps.length})</h3>${steps.length?`<ul class="lk">${steps.map(([ri,j])=>`<li><button class="lkb" data-tile="${ri}-${j}">${esc(R[ri][6][j][0])}<small>${esc(R[ri][1])}, step ${j+1}</small></button></li>`).join('')}</ul>`:'<p class="note">Not named on any step.</p>'}
+<p class="note"><button class="mini" data-view="players">All players</button></p>`;
+}
+function vPlayers(){
+  return `<div class="kick">Players</div><h2>Who already works these steps</h2><p>Tiers show each company’s position in the PEO market. Scale figures are as each source states them.</p>
+${[...PLY].map((p,i)=>[p,i]).sort((a,b)=>TO[a[0][1]]-TO[b[0][1]]).map(([p,i])=>plCard(p,i)).join('')}
+<h3>The PEO market these players serve</h3>
+<div class="nums"><div><b>502</b>PEOs in the US</div><div><b>5.4M</b>worksite employees</div><div><b>233,000</b>client businesses, 23.2 employees on average</div><div><b>~14%</b>of US businesses with 20 to 499 employees use a PEO</div></div>
+<p class="note" style="margin:8px 0 0">Share of worksite employees</p>
+<div class="conc"><div style="width:37%;background:var(--ink);color:var(--bg)">Top 5: 37%</div><div style="width:27%;background:var(--mut);color:var(--bg)">Next 25: 27%</div><div style="width:36%;background:var(--ag);color:#fff">Other 472: 36%</div></div>
+<p class="note">End-2025 data. ${cite('nap')}. Wayside’s named customers sit outside the top five, in the independent and mid-market base. ${evt('J')}</p>`;
+}
+function vAgents(){
+  const wn=r=>r[6].filter(c=>c[3]==='W').length,mn=r=>r[6].filter(c=>c[3]==='M').length;
+  const strip=cs=>`<span class="strip" title="Six steps, colored by automation">${cs.map(c=>`<i class="a${c[3]}"></i>`).join('')}</span>`;
+  const rows=R.map((r,i)=>[r,i]);const isLive=([r,i])=>wn(r)&&!r[5]&&AGN[i]!=='Analytics dashboard';
+  const live=rows.filter(isLive).sort((a,b)=>wn(b[0])-wn(a[0])),open=rows.filter(x=>!isLive(x)).sort((a,b)=>(!!b[0][5])-(!!a[0][5])||mn(b[0])-mn(a[0]));
+  const item=([r,i],t)=>`<li><button class="lkb" data-proc="${i}">${r[5]?'&#9733; ':''}${esc(r[1])}${strip(r[6])}<small>${t}</small></button></li>`;
+  const n=j=>R.filter(r=>r[6][1][3]==='W').length;
+  return `<div class="kick">Agents</div><h2>Where agents run today, and the next three to build</h2>
+<div class="nums"><div><b>${live.length} of ${R.length}</b>workflows already run by agents</div><div><b>${DA.a} of ${all.length}</b>steps run by an agent, plus ${DA.d} on Wayside’s dashboard</div><div><b>${BH.x} and ${BH.c} of 17</b>Execute and Close-out steps still manual</div><div><b>${R.filter(r=>r[5]).length}</b>top targets, starred</div></div>
+<h3>The biggest gap ${evt('J')}</h3><p>Agents already handle intake: ${n()} of 17 intake steps run on one today. Most of the work after intake is still manual, including ${BH.x} of 17 steps that update the system and ${BH.c} of 17 close-out steps. The next agents belong where a request turns into a payroll change, a carrier correction or a tax filing.</p>
+<h3>The pattern Wayside has proven</h3><div class="wedge"><span>Client request in any format</span>&rarr;<span>HRIS or portal update</span>&rarr;<span>A person approves</span></div>
+<p>Wayside runs it live in time entry, leave, separations, client onboarding, benefits guides and the inbox. Xenium HR’s leave requests went from 60 to 70 minutes each to about 20, and Infiniti HR automated 34.5% of inquiries in its first four weeks. ${evt('C')} <span class="note">(${cite('lv')}; ${cite('inf')})</span></p>
+<h3>The next three agents ${evt('J')}</h3><p class="note">Each spec takes a starred row and names a trigger, data in, action out, a human checkpoint and a metric. I picked these three because pain is highest, the work is still manual, and the pattern above applies.</p>
+${AG.map((a,k)=>`<div class="agc"><div class="num">${k+1}</div><h4>${esc(a[0])}</h4><p class="note">Map row: <button class="mini" data-proc="${R.findIndex(r=>r[1].toLowerCase()===a[1].toLowerCase())}">${esc(a[1])}</button></p><dl><dt>Trigger</dt><dd>${esc(a[2])}</dd><dt>Data in</dt><dd>${esc(a[3])}</dd><dt>Action out</dt><dd>${esc(a[4])}</dd><dt>Human checkpoint</dt><dd>${esc(a[5])}</dd><dt>Success metric</dt><dd>${esc(a[6])}</dd><dt>Grounded in</dt><dd>${esc(a[7])} <span class="note">(${cite(a[8])})</span></dd></dl></div>`).join('')}
+<h3>Already run by agents</h3><p class="note">Squares are the six steps, Trigger to Close-out, colored by automation.</p><ul class="lk">${live.map(x=>item(x,`${esc(AGN[x[1]]||'Wayside agent')} runs ${wn(x[0])} of 6 steps. Still open: ${esc(x[0][4])}.`)).join('')}</ul>
+<h3>Open for an agent</h3><p class="note">Top targets first, then workflows with no agent yet. In payroll changes, Email Triage routes one step. In client reporting, one step runs on Wayside’s analytics dashboard, which I don’t count as an agent step.</p><ul class="lk">${open.map(x=>item(x,`${mn(x[0])} of 6 steps manual. Open: ${esc(x[0][4])}.`)).join('')}</ul>`;
+}
+function vGaps(){
+  return `<div class="kick">Open questions</div><h2>What isn’t known yet</h2><p>Each stays open until someone in a PEO answers it.</p>
+<h3>Across the map</h3>${GAPS.map(x=>`<div class="gap">${esc(x)}</div>`).join('')}
+${DEPS.length?`<h3>Dependencies to map</h3><p class="note">Links between workflows that the map doesn’t show yet. All are my judgment, with no direct source.</p>${DEPS.map(([a,b])=>`<div class="gap"><b>${esc(a)}:</b> ${esc(b)}</div>`).join('')}`:''}
+<h3>By workflow</h3>${R.map((r,i)=>`<div class="gap"><button class="mini" data-proc="${i}" style="margin:0 6px 4px 0">${esc(r[1])}</button><br>${esc(r[7].gap)}</div>`).join('')}`;
+}
+function vSources(){
+  const use=k=>{const w=R.filter(r=>r[7].wsrc===k||r[7].who.some(x=>x[2]===k)).length,u=[];if(w)u.push(`${w} workflow${w===1?'':'s'}`);if(PLY.some(p=>p[5]===k))u.push('Players');if(AG.some(a=>a[8]===k)||['lv','inf'].includes(k))u.push('Agents');return u.length?'Used in: '+u.join(', '):'Background reading'};
+  return `<div class="kick">About this map</div><h2 class="srch">Sources <small>Read December 2026</small></h2><p class="note">Vendor results are as each vendor reports them.</p>
+${SG.map(([g,ks])=>`<h3>${esc(g)}</h3><ol class="src2">${ks.map(k=>`<li>${cite(k)}<span class="m">${esc(SD[k]||'Undated page, read December 2026')} &middot; ${esc(use(k))}</span></li>`).join('')}</ol>`).join('')}
+<p class="note">What isn’t sourced yet is under Open questions. <button class="mini" data-view="gaps">Open questions</button></p>`;
+}
+function vGuide(){
+  const T=(c,s,t)=>`<span class="t ${c}"${s?` style="${s}"`:''}>${t||'Step'}</span>`;
+  const Rw=(ic,lab)=>`<div class="kl"><span class="ki">${ic}</span><span class="kt">${lab}</span></div>`;
+  const sq=c=>`<i class="sq" style="background:${c}"></i>`;
+  const sec=(h,rows)=>`<section class="ksec"><h3>${h}</h3>${rows.join('')}</section>`;
+  return `<div class="kick">Key</div><h2>What the colors and marks mean</h2><div class="kgrid gkey" style="grid-template-columns:1fr 1fr">
+${sec('Color: automation',[Rw(T('','background:var(--agbg);border-left:4px solid var(--ag)'),'Wayside agent live'),Rw(T('','background:var(--slbg);border-left:4px solid var(--slate)'),'Platform tool live'),Rw(T('','background:var(--vnbg);border-left:4px solid var(--vn)'),'Specialist vendor or AI challenger'),Rw(T('','border-left:4px dotted var(--mut)'),'Agent announced, not yet live'),Rw(T('n'),'Manual today')])}
+${sec('Color: pain level',[Rw(T('h'),'High: frequent, slow and costly when wrong'),Rw(T('m'),'Moderate'),Rw(T(''),'Light')])}
+${sec('Color: roles',PARTY.map(([k,n])=>Rw(sq(RL[k][1]),esc(n))).concat([Rw(sq('var(--ag)'),'Agent'),Rw('<span class="lab" style="background:var(--ag);color:#fff">Agent</span>','The agent’s part, then the person’s')]))}
+${sec('Color: opportunity',[Rw(T('','background:var(--agbg);border-left:4px solid var(--ag)'),'High'),Rw(T('','background:var(--opbg);border-left:4px solid var(--op)'),'Medium'),Rw(T(''),'Lower'),Rw('','Scored per workflow: pain (40%, high-pain steps count double), share of steps still manual (40%), and fit (20%) when an outside request needs a manual system update. Ranked and split into thirds. My judgment.')])}
+${sec('Marks',[Rw('<span class="dot"></span>','Hand-off to another party. Point at it for who and what.'),Rw('<span style="color:var(--red);font-weight:700;margin:0 12px">&#9733;</span>','Top target'),Rw('<span class="lab" style="color:var(--ag);border:1px solid var(--ag)">AGENT</span>','An agent runs the step'),Rw('<span class="lab" style="color:var(--mut);border:1px dashed var(--mut)">SOON</span>','An agent is announced'),Rw('<span style="display:inline-block;width:3px;height:18px;background:var(--rule);margin:0 18px"></span>','End of the workflow'),Rw(T('sl'),'Selected step')])}
+${sec('Evidence tags',[Rw(evt('S'),'Backed by cited public data'),Rw(evt('X'),'How PEO and HRIS systems work'),Rw(evt('J'),'My product judgment'),Rw(evt('C'),'The vendor’s own figure, unverified')])}
+</div><p class="note">On agent steps, the person’s part comes from the vendor page or case study when it’s stated there. Otherwise I inferred it from how the step works.</p><p class="note gfoot"><kbd>Esc</kbd> closes this panel.</p>`;
+}
+function vHelp(){
+  return `<div class="kick">How to use</div><h2>Reading this map</h2><div class="helpv">
+<p>A map of the service work a professional employer organization (PEO) runs for its client businesses, built from public sources: vendor pages, case studies and NAPEO’s 2026 industry data.</p>
+<h3>The grid</h3><ul><li><b>Rows</b> are 17 workflows, grouped by client lifecycle: Onboard, Pay, Benefits, Employee events, Compliance and Retain.</li><li><b>Columns</b> are six stages every workflow shares, so one stage reads down the whole business.</li><li><b>Red dots</b> between steps mark a hand-off between the client, the PEO, a carrier or an agency. Point at one to see who passes what.</li><li><b>Stars</b> mark the three top targets.</li></ul>
+<h3>The filter row</h3><ul><li><b>Pain points</b> adds up pain by area and lights the painful steps.</li><li><b>Show only, Party and Players</b> light part of the map. Players can also name the vendors on each step.</li><li><b>Color</b> switches between automation, pain level, roles and opportunity.</li><li><b>Reset</b> clears filters, the role view and the color.</li></ul>
+<h3>More views</h3><ul><li><b>Agents to build</b> covers where agents run today and specs the next three.</li><li><b>Players</b> covers who already works these steps.</li><li><b>Open questions</b> lists what isn’t known yet.</li><li><b>Key</b> explains every color and mark.</li></ul></div>`;
+}
+
+/* ---------- render ---------- */
+function renderGrid(){const g=$('#grid');g.innerHTML=gridHTML();g.setAttribute('aria-label',showPl?'PEO map with the players on each step':'PEO map: workflows as rows of six steps')}
+function build(){$('#bar2').innerHTML=barHTML();$('#intro').innerHTML=introHTML();$('#pp').innerHTML=ppHTML();$('#foot').innerHTML=FOOT;renderGrid()}
+function nActive(){return (hl?1:0)+(showPl?1:0)}
+function ddVal(g){
+  if(g==='show')return hl&&hl.k==='f'?FN[hl.v]:'';
+  if(g==='party')return hl&&hl.k==='p'?PARTY.find(p=>p[0]===hl.v)[1]:'';
+  if(g==='pl')return [hl&&hl.k==='y'?PLY[hl.v][0]:'',showPl?'shown':''].filter(Boolean).join(', ');
+  if(g==='cb')return CBN[colorBy];
+}
+function unsetG(g){if(g==='show'&&hl&&hl.k==='f')hl=null;else if(g==='party'&&hl&&hl.k==='p')hl=null;else if(g==='pl'){if(hl&&hl.k==='y')hl=null;if(showPl){showPl=false;renderGrid()}}}
+function applyHL(){
+  const grid=$('#grid');grid.classList.toggle('hl',!!hl);grid.classList.toggle('hasel',!!sel&&sel.k==='t');
+  ['auto','pain','roles','opp'].forEach(k=>grid.classList.toggle('cb-'+k,colorBy===k));grid.classList.toggle('players',showPl);
+  let lit=0;const rows=new Set();
+  grid.querySelectorAll('.tile').forEach(t=>{const[i,j]=t.dataset.tile.split('-').map(Number);const L1=litTest(i,j);t.classList.toggle('lit',L1);if(L1){lit++;rows.add(i)}
+    const on=!!sel&&sel.k==='t'&&sel.i===i&&sel.j===j;t.classList.toggle('sel',on);t.parentNode.classList.toggle('selc',on);if(on)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')});
+  grid.querySelectorAll('.plab').forEach(b=>{const i=+b.dataset.proc;b.classList.toggle('lit',!!hl&&rows.has(i));b.setAttribute('aria-pressed',String(!!sel&&(sel.k==='proc'||sel.k==='t')&&sel.i===i))});
+  const hk=hl?hl.k+':'+hl.v:'';
+  grid.querySelectorAll('.prow').forEach(r=>{const i=+r.dataset.row,n=r.querySelectorAll('.tile.lit').length;r.querySelector('.plc').textContent=hl&&n?`${n} lit`:'';
+    if(hk!==lastHL&&hl&&mob()){if(n)openRows.add(i);else openRows.delete(i)}const o=openRows.has(i);r.classList.toggle('open',o);r.querySelector('.plab').setAttribute('aria-expanded',String(o))});
+  lastHL=hk;
+  document.querySelectorAll('[data-ppc]').forEach(b=>b.setAttribute('aria-pressed',String(!!hl&&hl.k==='g'&&hl.v===b.dataset.ppc)));
+  document.querySelectorAll('.oqb,.linkb').forEach(b=>b.setAttribute('aria-pressed',String(!!sel&&sel.k==='v'&&sel.v===b.dataset.view)));
+  {const kb=$('#keybtn');if(kb)kb.setAttribute('aria-expanded',String(!!sel&&sel.k==='v'&&sel.v==='guide'));const hb=$('#helpq');if(hb)hb.setAttribute('aria-expanded',String(!!sel&&sel.k==='v'&&sel.v==='help'))}
+  document.querySelectorAll('#intro [data-per]').forEach(b=>b.setAttribute('aria-pressed',String(per===b.dataset.per)));
+  const fb=$('#bar2');
+  fb.querySelectorAll('[data-show]').forEach(b=>b.setAttribute('aria-pressed',String(!!hl&&hl.k==='f'&&hl.v===b.dataset.show)));
+  fb.querySelectorAll('[data-party]').forEach(b=>b.setAttribute('aria-pressed',String(!!hl&&hl.k==='p'&&hl.v===b.dataset.party)));
+  fb.querySelectorAll('[data-player]').forEach(b=>b.setAttribute('aria-pressed',String(!!hl&&hl.k==='y'&&hl.v===+b.dataset.player)));
+  fb.querySelector('[data-pl]').setAttribute('aria-pressed',String(showPl));
+  fb.querySelectorAll('[data-cb]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cb===colorBy)));
+  fb.querySelectorAll('.dd').forEach(d=>{const v=ddVal(d.dataset.g);d.classList.toggle('on',!!v&&d.dataset.g!=='cb');d.querySelector('.v').textContent=v;
+    const n=d.querySelector('.ddb').firstChild.textContent;d.querySelector('.ddb').setAttribute('aria-label',v?`${n} filter: ${v}`:`${n} filter`)});
+  const LEG={auto:'<i class="aW"></i>Agent<i class="aP"></i>Platform<i class="aV"></i>Vendor<i class="aA"></i>Announced<i class="aM"></i>Manual',pain:'<i class="ph"></i>High<i class="pm"></i>Moderate<i class="pl"></i>Light',opp:'<i class="O3"></i>High<i class="O2"></i>Medium<i class="O1"></i>Lower',roles:PARTY.map(([k,n])=>`<i class="rq" style="background:${RL[k][1]}"></i>${esc(n)}`).join('')+'<i class="rq" style="background:var(--ag)"></i>Agent'};
+  $('#legrow').innerHTML=`<span class="lgl">Color: ${CBN[colorBy]}</span><span class="cleg">${LEG[colorBy]}</span>`;
+  $('#fstat').innerHTML=hl?`<span class="lit-note">${lit} steps lit in ${rows.size} workflows.</span>`:'';{const rb=$('#resetb'),can=!!(nActive()||colorBy!=='auto'||per);rb.disabled=!can;rb.title=can?'Clear filters, role and color':'Nothing to reset yet'}
+  $('#mcnt').textContent=nActive()?` (${nActive()})`:'';$('#mstat').textContent=hl?`${lit} steps lit`:'';
+  sizeTop();
+}
+function renderDrawer(){
+  const d=$('#drawer');if(!sel){d.hidden=true;return}
+  let h;
+  if(sel.k==='v')h=({gaps:vGaps,sources:vSources,guide:vGuide,help:vHelp,agents:vAgents,players:vPlayers}[sel.v]||vGaps)();
+  else if(sel.k==='t')h=vTile(sel.i,sel.j);
+  else if(sel.k==='proc')h=vProc(sel.i);
+  else if(sel.k==='g')h=vGroup(sel.v);
+  else if(sel.k==='p')h=vParty(sel.v);
+  else if(sel.k==='y')h=vPlayer(sel.v);
+  const m=h.match(/^<div class="kick">([\s\S]*?)<\/div>/);const kick=m?m[1]:'Detail';if(m)h=h.slice(m[0].length);
+  d.innerHTML=`<div class="dh"><button class="dback" data-dx="1">&larr; Back to the map</button><div class="kick">${kick}</div><button class="dx" data-dx="1" aria-label="Close detail" title="Close (Esc)">&times;</button></div>`+h;
+  d.hidden=false;d.scrollTop=0;closeDD(false);
+}
+function update(){applyHL();renderDrawer()}
+function closeDrawer(){const f=sel&&sel.k==='t'?sel.i+'-'+sel.j:null;sel=null;update();if(f){const t=document.querySelector(`#grid .tile[data-tile="${f}"]`);if(t)t.focus()}}
+function sizeTop(){const r=document.documentElement.style,t=$('#top'),b=$('#bar2');if(!t||!b)return;r.setProperty('--barh',b.offsetHeight+'px');r.setProperty('--gt',(t.offsetHeight+(introOn?0:$('#intro').offsetHeight)+b.offsetHeight+44)+'px')}
+addEventListener('resize',sizeTop);
+function setIntro(on,save){introOn=on;$('#intro').classList.toggle('col',!on);if(save){try{localStorage.setItem('peomap_intro',on?'open':'closed')}catch(e){}}sizeTop()}
+function setPP(on){ppOn=on;$('#pp').hidden=!on;document.querySelectorAll('[data-pp]').forEach(b=>{if(!b.closest('#pp'))b.setAttribute('aria-pressed',String(on))});
+  if(on){if(colorBy!=='pain'){cbBeforePP=colorBy;colorBy='pain'}}else{if(cbBeforePP&&colorBy==='pain')colorBy=cbBeforePP;cbBeforePP=null;if(hl&&hl.k==='g'){hl=null;if(sel&&sel.k==='g')sel=null}}
+  const h=on?'#pain':'';if(location.hash!==h)history.replaceState(null,'',location.pathname+location.search+h);sizeTop()}
+function setSheet(on){document.body.classList.toggle('sheet',on);$('#shbd').hidden=!on;if(on){const f=$('#bar2 .shdone');if(f)f.focus()}else{closeDD(false);const m=$('#mbar [data-sheet]');if(m)m.focus()}}
+function setTheme(t,save){const r=document.documentElement;if(t==='dark')r.dataset.theme='dark';else delete r.dataset.theme;const b=$('#thbtn');if(b){const dk=t==='dark';b.setAttribute('aria-pressed',String(dk));b.innerHTML=dk?'<span aria-hidden="true">&#9728;</span> Light':'<span aria-hidden="true">&#9790;</span> Dark';b.setAttribute('aria-label',dk?'Switch to light background':'Switch to dark background')}
+  if(save){try{localStorage.setItem('peomap_theme',t)}catch(e){}}}
+function clearPer(){per=null;$('#pbn').hidden=true;sizeTop()}
+function usePer(k){const p=PER[k];sel=null;hl=null;showPl=false;colorBy='auto';if(ppOn)setPP(false);p.go();per=k;
+  $('#pbt').innerHTML=`Viewing as <b>${esc(p.n)}</b>: ${esc(p.v)}.`;$('#pbn').hidden=false;renderGrid();update()}
+function resetAll(){if(per)clearPer();colorBy='auto';hl=null;if(showPl){showPl=false;renderGrid()}if(ppOn)setPP(false);update()}
+let ovFrom=null;
+function openDD(g){closeDD(false);const d=document.querySelector(`.dd[data-g="${g}"]`);d.querySelector('.ddm').hidden=false;d.querySelector('.ddb').setAttribute('aria-expanded','true');const f=d.querySelector('.fopt[aria-pressed=true],.sw[aria-pressed=true]')||d.querySelector('.ddm .fopt,.ddm .sw');if(f)f.focus()}
+function openDDg(){const m=document.querySelector('.ddm:not([hidden])');return m?m.closest('.dd'):null}
+function closeDD(back){const d=openDDg();if(!d)return;d.querySelector('.ddm').hidden=true;const b=d.querySelector('.ddb');b.setAttribute('aria-expanded','false');if(back)b.focus()}
+function openOv(){closeDD(false);const o=$('#built');ovFrom=document.activeElement;o.hidden=false;o.querySelector('.hx').focus()}
+function closeOv(){const o=$('#built');if(o.hidden)return;o.hidden=true;if(ovFrom&&ovFrom.focus&&document.body.contains(ovFrom))ovFrom.focus()}
+function openView(v){if(sel&&sel.k==='v'&&sel.v===v){closeDrawer();return}closeDD(false);if(mob())setSheet(false);sel={k:'v',v};update();const d=$('#drawer');if(d&&d.focus)d.focus()}
+function setHL(k,v,inMenu){if(inMenu&&hl&&hl.k===k&&hl.v===v)hl=null;else hl={k,v};if(!inMenu)sel={k,v};update()}
+function hodOff(){document.querySelectorAll('.hod.on').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-expanded','false')})}
+$('#built').addEventListener('click',e=>{if(e.target.id==='built'||e.target.closest('[data-ovx]'))closeOv()});
+document.addEventListener('click',e=>{
+  if(e.target.closest('#built'))return;
+  if(!e.target.closest('.hod'))hodOff();
+  if(e.target.closest('#shbd')){setSheet(false);return}
+  const b=e.target.closest('button'),inDD=!!e.target.closest('.ddm'),inD=!!e.target.closest('#drawer'),od=openDDg();
+  if(od&&!od.contains(e.target))closeDD(false);
+  if(!b){if(!inD&&!inDD&&!e.target.closest('#bar2')&&!e.target.closest('a')&&sel)closeDrawer();return}
+  if(b.disabled)return;const d=b.dataset;
+  if(d.hod){const on=b.getAttribute('aria-expanded')!=='true';hodOff();if(on){b.classList.add('on');b.setAttribute('aria-expanded','true')}return}
+  if(d.dx){closeDrawer();return}
+  if(d.sheetx){setSheet(false);return}
+  if(d.sheet){setSheet(true);return}
+  if(d.pp){setPP(!ppOn);update();if(ppOn&&mob())setSheet(false);return}
+  if(d.ppc){const k=d.ppc;if(hl&&hl.k==='g'&&hl.v===k){hl=null;if(sel&&sel.k==='g')sel=null}else{hl={k:'g',v:k};if(!mob())sel={k:'g',v:k}}update();return}
+  if(d.introt){setIntro(!introOn,true);const f=document.querySelector(introOn?'#intro .itog':'#intro .ibar');if(f)f.focus();return}
+  if(d.themet){setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true);return}
+  if(b.classList.contains('plab')&&mob()){const i=+d.proc;openRows.has(i)?openRows.delete(i):openRows.add(i);update();return}
+  if(d.dd){const was=od&&od.dataset.g===d.dd;was?closeDD(true):openDD(d.dd);return}
+  if(d.keyopen){openView('guide');return}
+  if(d.helpopen){openView('help');return}
+  if(d.built){openOv();return}
+  if(d.per){usePer(d.per);return}
+  if(d.pbc){setIntro(true,true);window.scrollTo&&window.scrollTo(0,0);return}
+  if(d.pba){clearPer();resetAll();closeDrawer();return}
+  if(d.reset){resetAll();return}
+  if(d.unset){const ddb=b.closest('.dd').querySelector('.ddb');unsetG(d.unset);closeDD(false);update();ddb.focus();return}
+  if(d.tile){const[i,j]=d.tile.split('-').map(Number);if(!R[i]||!R[i][6][j])return;sel={k:'t',i,j};update();const t=document.querySelector(`#grid .tile[data-tile="${i}-${j}"]`);if(t)t.focus({preventScroll:!!b.closest('#intro')||inD?false:true});return}
+  if(d.proc!==undefined){sel={k:'proc',i:+d.proc};update();return}
+  const pick=inDD;
+  if(d.show){setHL('f',d.show,true);if(pick)closeDD(true);return}
+  if(d.party){setHL('p',d.party,pick);if(pick)closeDD(true);return}
+  if(d.player!==undefined){setHL('y',+d.player,pick);if(pick)closeDD(true);return}
+  if(d.cb){colorBy=d.cb;update();closeDD(true);return}
+  if(d.pl){showPl=!showPl;renderGrid();update();return}
+  if(d.view){openView(d.view);return}
+});
+function moveTile(t,k){let[i,j]=t.dataset.tile.split('-').map(Number);if(k==='ArrowLeft')j--;else if(k==='ArrowRight')j++;else if(k==='ArrowUp')i--;else if(k==='ArrowDown')i++;
+  if(i<0||i>=R.length)return;j=Math.max(0,Math.min(j,5));const n=document.querySelector(`#grid .tile[data-tile="${i}-${j}"]`);if(!n)return;sel={k:'t',i,j};update();n.focus()}
+function trap(e,box){const f=[...box.querySelectorAll('button,a,input')].filter(x=>!x.closest('[hidden]'));const i=f.indexOf(document.activeElement);
+  if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}
+document.addEventListener('keydown',e=>{
+  const ov=$('#built');if(!ov.hidden){if(e.key==='Escape'){e.preventDefault();closeOv()}else if(e.key==='Tab')trap(e,ov);return}
+  const m=e.target.closest&&e.target.closest('.ddm');
+  if(m&&(e.key==='ArrowDown'||e.key==='ArrowUp')){const f=[...m.querySelectorAll('.fopt,.sw')];let i=f.indexOf(e.target.closest('.fopt,.sw'));i=i<0?0:(i+(e.key==='ArrowDown'?1:-1)+f.length)%f.length;f[i].focus();e.preventDefault();return}
+  const ddb=e.target.closest&&e.target.closest('.ddb');if(ddb&&e.key==='ArrowDown'){e.preventDefault();openDD(ddb.dataset.dd);return}
+  const t=e.target.closest&&e.target.closest('#grid .tile');if(t&&/^Arrow/.test(e.key)){e.preventDefault();moveTile(t,e.key);return}
+  if(e.key==='?'&&!/input|textarea/i.test(e.target.tagName)){openView('help');return}
+  if(e.key!=='Escape')return;
+  if(openDDg()){closeDD(true);return}
+  if(document.body.classList.contains('sheet')){setSheet(false);return}
+  if(sel){closeDrawer();return}
+  if(hl){hl=null;update();return}
+  if(nActive())resetAll();
+});
+build();
+{let t='light',io='open';try{t=localStorage.getItem('peomap_theme')||'light';io=localStorage.getItem('peomap_intro')||'open'}catch(e){}setTheme(t,false);setIntro(io!=='closed',false)}
+{const h=location.hash.slice(1);if(h==='pain')setPP(true);else if(['agents','players','sources','gaps','help'].includes(h))sel={k:'v',v:h}}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='pain'&&!ppOn){setPP(true);update()}else if(['agents','players','sources','gaps','help'].includes(h)){sel={k:'v',v:h};update()}});
+update();
 }
 </script>
 </body>
