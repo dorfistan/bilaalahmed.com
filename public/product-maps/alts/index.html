@@ -1370,10 +1370,18 @@ ${profHTML(l)}<h3>What it touches</h3>${touchHTML(steps)}
 <h3>Known gaps</h3>${pf.gaps.map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}
 <p class="note">Profile written from public information and market knowledge. Treat it as a hypothesis to test with people in the role.</p>`;
 }
+const DEPS=[
+["Eligibility before access","an investor's accreditation check has to clear before they can see or subscribe to a deal."],
+["Custody before purchase","an off-platform asset needs the custodian to accept it, or another custody route, before the RIA can place it."],
+["Subscription before funding","a capital call can only be funded once the subscription and KYC have cleared with the sponsor or administrator."],
+["Statements before reporting","the RIA's performance reports wait on the administrator's capital account statements, which often lag a quarter."],
+["Valuation before billing","advisory fees on alts need a current value, so billing waits on the sponsor's valuation."],
+["K-1s before tax filing","the investor's taxes wait on the fund's K-1s."]];
 function vGaps(){
   return `<div class="kick">Open questions</div><h2>What isn't known yet</h2><p>Each one stays open until someone in the market can answer it. I didn't fill any of them with a guess.</p>
 <h3>Across the map</h3>${GAPS.map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}
 <h3>Lenses</h3>${[LENSGAP,STR[3].gap,CH[0].claim].map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}
+<h3>Dependencies to map</h3><p class="note">These are links between steps that the map doesn't show yet. All six are my judgment, with no direct source.</p>${DEPS.map(([a,b])=>`<div class="gap"><b>${esc(a)}:</b> ${esc(b)}</div>`).join("")}
 ${P.map((pr,pi)=>`<h3><button class="mini" data-proc="${pi}" style="font-size:12px">${esc(pr.n)}</button></h3>${gapsHTML(pr)}`).join("")}`;
 }
 function vSources(){
