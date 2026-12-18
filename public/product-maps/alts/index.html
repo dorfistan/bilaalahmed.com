@@ -609,7 +609,6 @@ ol.isteps{flex-direction:column;gap:7px;font-size:14px}
  .fbar .ddm{position:static;width:100%;max-height:none;box-shadow:none;margin-top:4px}
  .fbar .fstat{margin:10px 0 0;flex:none}
  .fbar .reset{display:block;width:100%;margin:10px 0 0;min-height:44px;text-align:center}
- .fbar .reset[hidden]{display:none}
  .grid{display:block;padding:10px 14px;min-height:0}
  .prow{display:block;border:1px solid var(--rule);background:var(--card);margin:0 0 8px}
  .prow>.plab{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 10px;width:100%;border-left:4px solid var(--rule);padding:10px 12px;min-height:56px}
@@ -649,7 +648,7 @@ ol.isteps{flex-direction:column;gap:7px;font-size:14px}
 .intro.col .inw{display:none}
 .intro.col .ibar{display:flex}
 .fbar .oqsep{margin:4px 4px 4px 10px}
-.fbar .reset[hidden]+.oqsep{margin-left:auto}
+
 .fbar .oqb{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 4px;font-size:13px;font-weight:500;color:var(--ink);border:0;background:none}
 .fbar .oqb span{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
 .fbar .oqb:hover span,.fbar .oqb:focus-visible span{text-decoration-color:var(--ink)}
@@ -719,6 +718,10 @@ ol.isteps{flex-direction:column;gap:7px;font-size:14px}
 .snav button[disabled]{opacity:.35;cursor:default}
 .klink{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px;cursor:pointer}
 .klink:hover{color:var(--ink);text-decoration-color:currentColor}
+
+/* Reset always on the filter row, dimmed when there's nothing to clear */
+.fbar .reset[disabled]{opacity:.4;cursor:default}
+.fbar .reset[disabled]:hover{background:var(--card)}
 </style>
 </head>
 <body>
@@ -1476,7 +1479,7 @@ function applyHL(){
   if(!n)s="";
   else if(view==="map"){if(hl)s+=`<span class="lit-note">${lit} steps lit in ${procs.size} processes.</span>`;s+=`<span class="lensnote">${lensNote()}</span>`}
   if(view==="map"&&colorBy!=="pain")s=(colorBy==="weight"?`<span class="cleg"><i class="w3"></i>Heavy<i class="w2"></i>Moderate<i class="w1"></i>Light<i class="w0"></i>None</span>`:`<span class="cleg"><i class="ev-s"></i>Has a public source<i class="ev-j"></i>Judgment only<i class="w0"></i>No pain logged</span>`)+s;
-  $("#fstat").innerHTML=s;$("#resetb").hidden=!n;
+  $("#fstat").innerHTML=s;{const rb=$("#resetb"),can=!!(n||colorBy!=="pain"||per);rb.disabled=!can;rb.title=can?"Clear filters, role and color":"Nothing to reset yet"}
   $("#mcnt").textContent=n?` (${n})`:"";$("#mstat").textContent=hl?`${lit} steps lit`:"";
   sizeTop();
 }
