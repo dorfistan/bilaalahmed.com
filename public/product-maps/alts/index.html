@@ -267,10 +267,11 @@ ul.mm .pair{display:block;font-weight:600}
 .top{display:flex;align-items:center;gap:18px;padding:8px 16px;border-bottom:1px solid var(--rule);background:var(--bg)}
 .top .brand{grid-area:auto;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0;border:0}
 .top .brand h1{font-size:19px;white-space:nowrap}
-.tabs{display:flex;gap:2px;align-self:stretch;margin:-8px 0}
-.tabs [role=tab]{padding:0 14px;font-size:13.5px;font-weight:500;color:var(--mut);border-bottom:3px solid transparent;min-height:44px}
-.tabs [role=tab]:hover{color:var(--ink)}
-.tabs [role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--red)}
+.tabs{display:flex;gap:0;align-self:center;margin:0}
+.tabs [role=tab]{padding:0 16px;font-size:14px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--ink);min-height:36px}
+.tabs [role=tab]+[role=tab]{border-left:0}
+.tabs [role=tab]:hover{background:var(--panel)}
+.tabs [role=tab][aria-selected=true]{color:var(--bg);background:var(--ink)}
 .tools{margin-left:auto;display:flex;gap:6px;align-items:center}
 .tbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--card);padding:4px 10px;font-size:12.5px;font-weight:600;min-height:32px}
 .tbtn:hover{border-color:var(--ink)}
@@ -432,15 +433,15 @@ ul.mm .pair{display:block;font-weight:600}
 .story .pf{font-size:13.5px;color:var(--mut);margin:0 0 12px;padding:6px 10px;border-left:3px solid var(--slate);background:var(--panel);max-width:84ch}
 .story .pf b{color:var(--ink)}
 .story .kick{font-size:12px;font-weight:600;color:var(--red);letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
-.story .sh{font-size:clamp(22px,2.1vw,29px);max-width:46ch;line-height:1.22;margin:0 0 10px}
-.story .sp{font-size:15.5px;max-width:84ch;margin:0 0 12px}
+.story .sh{font-size:clamp(26px,2.6vw,34px);max-width:30ch;line-height:1.22;margin:0 0 10px}
+.story .slede{font-size:16px;max-width:70ch;color:var(--mut);margin:0 0 12px}
 .story .ph{margin:20px 0 4px}
-.pcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0 4px}
-.pc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1px solid var(--rule);background:var(--card);padding:10px 14px;min-height:44px}
-.pc:hover,.pc:focus-visible{border-color:var(--ink)}
-.pc .pn{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:17px}
-.pc .pd{font-size:13px}
-.pc .pv{font-size:12px;color:var(--mut)}
+.rcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0 4px}
+.rcard{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1px solid var(--rule);background:var(--card);padding:10px 14px;min-height:44px}
+.rcard:hover,.rcard:focus-visible{border-color:var(--ink)}
+.rcard .pn{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:17px}
+.rcard .pd{font-size:13px}
+.rcard .pv{font-size:12px;color:var(--mut)}
 .scards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
 .scard{border:1px solid var(--rule);background:var(--card);padding:12px 14px}
 .scard h3{margin:0 0 6px}
@@ -467,6 +468,15 @@ ul.mm .pair{display:block;font-weight:600}
 .bbox ul{margin:4px 0 10px;padding-left:18px}
 .bbox li{margin:5px 0;font-size:13.5px}
 .bbox h3{margin:14px 0 2px}
+body[data-view=start] .app>.vrow,body[data-view=start] .app>.bar2{display:none}
+.ovcta .pri.big{font-size:15px;padding:10px 20px;min-height:44px}
+.story .scard h3{font-size:16px}
+.story .scard p{font-size:14.5px}
+.story .scard .mini{font-size:13px;font-weight:600;padding:4px 10px;margin-top:8px;min-height:32px;border-color:var(--ink);background:var(--card)}
+details.more{margin:22px 0 0;border-top:1px solid var(--rule);padding-top:10px}
+details.more>summary{cursor:pointer;font-weight:600;font-size:14.5px;min-height:32px}
+details.more[open]>summary{margin-bottom:6px}
+@media (max-width:760px){.top .brand{flex-wrap:wrap;row-gap:2px}.top .brand h1{white-space:normal}}
 @media (max-width:1150px){.scards{grid-template-columns:1fr}.ov{padding:16px 16px 22px}}
 @media (max-width:1150px),(max-height:620px){.app>.top,.app>.vrow,.app>.bar2{position:sticky;z-index:20}.app>.top{top:0}.app>.vrow{top:var(--h1,0px)}.app>.bar2{top:calc(var(--h1,0px) + var(--h2,0px))}}
 </style>
@@ -999,29 +1009,28 @@ function ovHTML(){
   const off=all.filter(x=>!playersAt(x.pi,x.si,true).length),offHi=off.filter(x=>sevOf(x.st)==="h");
   const pc=(i,nm,ds,n,col,dia)=>`<div class="pcard"><span class="nm"><i style="background:${col}${dia?";transform:rotate(45deg);width:9px;height:9px":""}"></i>${esc(nm)}</span><span class="ds">${esc(ds)}. ${n}</span><span class="ac"><button class="mini" data-about="p:${i}">Profile</button><button class="mini" data-party="${i}">Show on map</button></span></div>`;
   const src=i=>`<a href="${esc(S[i][1])}" target="_blank" rel="noopener">${esc(S[i][0])}</a>`;
-  const ex=offHi.slice(0,2).map(x=>`<button class="lkt" data-tile="${x.pi}-${x.si}">${esc(x.st.t.toLowerCase())}</button>`).join(" and ");
   return `<div class="story">
-<p class="pf"><b>What this shows:</b> how I map a market's workflows, parties and providers from public sources, and mark what is sourced, what is my judgment and what is still open.</p>
-<p class="kick">Start here</p>
-<h2 class="sh">More advisors want private investments for their clients. Getting the money in, and keeping track of it for years after, still runs on PDFs, email and rekeying.</h2>
-<p class="sp">Alternative investments, or alts, include private equity, private credit, real estate funds and startup deals. The work behind each one is split across the investor, the advisor's firm (an RIA), the fund's sponsor and the custodian that holds the assets. This page maps that work step by step, from finding a deal to reporting on it years later. Below is where the work stands today, what the happy path looks like, and where the biggest gap is.</p>
-<div class="ovcta"><button class="pri" data-full="1">Explore the map</button><button data-built="1" aria-haspopup="dialog">How I built this</button></div>
-<h3 class="ph">Or start from your seat</h3>
-<div class="pcs" id="pcs">${Object.entries(PER).map(([k,p])=>`<button class="pc" data-per="${k}"><span class="pn">${esc(p.n)}</span><span class="pd">${esc(p.d)}</span><span class="pv">Opens the map with ${esc(p.v)}</span></button>`).join("")}</div>
-<p class="note">Each view sets the map's highlights for that role. You can switch views or see everything at any time.</p>
+<h2 class="sh">How a private investment reaches an advisor's client</h2>
+<p class="slede">A step-by-step map of the work behind one investment in a private fund or startup deal, from finding it to reporting on it, with who does each step and where it gets stuck. It's for people who build for advisors, fund managers and their clients.</p>
+<div class="ovcta"><button class="pri big" data-full="1">Open the map &rarr;</button><button data-built="1" aria-haspopup="dialog">How I built this</button></div>
+<h3 class="ph">Three things the map shows</h3>
 <div class="scards">
-<div class="scard"><h3>Where the work is today</h3>
-<span class="big">${nHO} of ${nSteps}</span>
-<p>steps on this map start with a hand-off, where work passes from one party to another: investor, RIA, sponsor or custodian. ${nHi} steps carry at least one high-pain point.</p>
-<p class="note">The big platforms are large. iCapital reported $300.6B of alternative platform assets across 3,300+ wealth firms as of January 31, 2026. (${src(14)})</p></div>
-<div class="scard"><h3>What the happy path looks like</h3>
-<ol class="flow"><li><b>1</b><span>The advisor picks a fund and confirms the client qualifies.</span></li><li><b>2</b><span>The subscription documents fill from data the RIA already holds, and the client e-signs once.</span></li><li><b>3</b><span>The sponsor accepts, the custodian wires the money and books the position.</span></li><li><b>4</b><span>Capital calls and distributions arrive as data, get checked, and move cash on time.</span></li><li><b>5</b><span>Values and tax documents flow into reporting, billing and the client's CPA.</span></li></ol>
-<p>Parts of this already run for funds listed on the big platforms, such as iCapital, CAIS and SEI's Altigo. <span class="lab jd">Judgment</span></p></div>
-<div class="scard gapc"><h3>The biggest gap <span class="lab jd">Judgment</span></h3>
-<p>Off the platforms, <b>${off.length} of ${nSteps}</b> steps have no provider on this map, and ${offHi.length} of them carry a high-pain point, including ${ex}.</p>
-<p>The platforms serve the funds they list. When an advisor buys a fund that isn't listed, or a client joins an angel deal, the paperwork, the cash and the records fall back to email and spreadsheets.</p>
+<div class="scard"><h3>Most steps pass work between firms</h3>
+<p>${nHO} of ${nSteps} steps start with a hand-off between the investor, the advisor, the fund and the custodian.</p>
+<button class="mini" data-full="1">See the steps</button></div>
+<div class="scard"><h3>Big platforms cover the funds they list <span class="lab jd">Judgment</span></h3>
+<p>Parts of this work already run on iCapital, CAIS and similar platforms, for the funds they list.</p>
+<button class="mini" data-per="prod">See who serves each step</button></div>
+<div class="scard gapc"><h3>Off those platforms, many steps have no provider</h3>
+<p>${off.length} of ${nSteps} steps have no provider outside the big platforms, and ${offHi.length} of them carry a high-pain point.</p>
 <button class="mini" data-offmap="1">See where coverage stops</button></div>
 </div>
+<h3 class="ph">Or open the map for your role</h3>
+<div class="rcards" id="pcs">${Object.entries(PER).map(([k,p])=>`<button class="rcard" data-per="${k}"><span class="pn">${esc(p.n)}</span><span class="pd">${esc(p.d)}</span></button>`).join("")}</div>
+<details class="more"><summary>More about the map</summary>
+<h3>What the smooth version looks like <span class="lab jd">Judgment</span></h3>
+<ol class="flow"><li><b>1</b><span>The advisor picks a fund and confirms the client qualifies.</span></li><li><b>2</b><span>The subscription documents fill from data the RIA already holds, and the client e-signs once.</span></li><li><b>3</b><span>The sponsor accepts, the custodian wires the money and books the position.</span></li><li><b>4</b><span>Capital calls and distributions arrive as data, get checked, and move cash on time.</span></li><li><b>5</b><span>Values and tax documents flow into reporting, billing and the client's CPA.</span></li></ol>
+<p class="note">Scale of the biggest platform: iCapital reported $300.6B of alternative platform assets across 3,300+ wealth firms as of January 31, 2026. (${src(14)})</p>
 <div class="ovg">
 <div>
 <h3>Who's involved</h3><div class="pcards">${L.map((l,i)=>pc(i,l[0],l[1],`Runs ${P.reduce((a,p)=>a+p.st.filter(s=>s.l===i).length,0)} steps.`,pcol(i))).join("")}${pc(4,GK.n,"Consultants, OCIOs and placement agents who decide which funds get through",`Weighs in on ${Object.keys(GK.t).length} steps.`,"var(--p4)",1)}</div>
@@ -1031,6 +1040,7 @@ function ovHTML(){
 <h3>What's changing the market</h3><p class="note">Rule changes and industry shifts that make these problems bigger or easier to solve. Click one for detail.</p><div>${F.map((f,i)=>`<button class="mini" data-about="f:${i}">${esc(FSHORT[i])}</button>`).join("")}</div>
 <h3>How solid is this</h3><p>${(()=>{const a=all.flatMap(x=>x.st.p),s=a.filter(x=>typeof x.e==="number").length;return `${s} of ${a.length} pain points rest on a dated public source. The other ${a.length-s} are my judgment, which means reasoning without direct evidence yet. Open questions are left open, with no guesses. Switch Color to Evidence to see which is which on the map.`})()}</p><div><button class="mini" data-view="gaps">Open questions</button><button class="mini" data-view="sources">Sources</button></div>
 </div></div>
+</details>
 ${FOOT}
 </div>`;
 }
@@ -1222,7 +1232,7 @@ const VDESC={start:["Start","What this map covers, where the work stands today, 
   cov:["Coverage","How often each problem area shows up in each process. Darker cells mean more pain points logged. Click a cell to see those steps on the map."]};
 function setView(v){
   view=v;$("#vdesc").innerHTML=`<b>${VDESC[v][0]}.</b> ${VDESC[v][1]}`;["start","map","cov"].forEach(x=>{const t=$("#tab-"+x);t.setAttribute("aria-selected",String(x===v));t.tabIndex=x===v?0:-1});
-  $("#ov").hidden=v!=="start";if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);document.body.dataset.view=v;$("#grid").hidden=v!=="map";$("#cov").hidden=v!=="cov";
+  $("#ov").hidden=v!=="start";if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);document.body.dataset.view=v;sizeTop();$("#grid").hidden=v!=="map";$("#cov").hidden=v!=="cov";
 }
 function nActive(){return (hl?1:0)+(lensS!==null?1:0)+(lensC!==null?1:0)+(showPl?1:0)+(offOnly?1:0)}
 function ddVal(g){
