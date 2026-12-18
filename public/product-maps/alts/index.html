@@ -3,22 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accessing Alternatives: Processes &amp; Players | Bilaal Ahmed</title>
+<script>try{if(localStorage.getItem("altsmap_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<title>Wealthtech Lagematrix: Accessing Alternatives | Bilaal Ahmed</title>
 <meta name="description" content="An interactive map of how private investments reach advisors' clients, family offices and angel investors: 9 processes and 55 steps, who owns each step, where the pain is, and which providers serve it.">
 <link rel="canonical" href="https://bilaalahmed.com/product-maps/alts">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Accessing Alternatives: Processes &amp; Players | Bilaal Ahmed">
+<meta property="og:title" content="Wealthtech Lagematrix: Accessing Alternatives | Bilaal Ahmed">
 <meta property="og:description" content="An interactive map of how private investments reach advisors' clients, family offices and angel investors: 9 processes and 55 steps, who owns each step, where the pain is, and which providers serve it.">
 <meta property="og:url" content="https://bilaalahmed.com/product-maps/alts">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Accessing Alternatives: Processes &amp; Players | Bilaal Ahmed">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://bilaalahmed.com/product-maps/alts/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wealthtech Lagematrix: Accessing Alternatives. A grid of process steps, with high-pain steps in red.">
+<meta name="twitter:image" content="https://bilaalahmed.com/product-maps/alts/og.png">
+<meta name="twitter:title" content="Wealthtech Lagematrix: Accessing Alternatives | Bilaal Ahmed">
 <meta name="twitter:description" content="An interactive map of how private investments reach advisors' clients, family offices and angel investors: 9 processes and 55 steps, who owns each step, where the pain is, and which providers serve it.">
 <meta name="claude:search" content="A one-screen interactive map of how alternative investments move between investors, RIAs, sponsors and custodians. A grid shows nine processes, from finding a deal to exit, as rows of steps colored by pain, with hand-offs between parties marked. Click a problem category or market force to light up every step it touches, click a party to see the steps it owns and where it hands off, and click any step to read its pain points, evidence, who solves it today and the known gaps in a side panel. Process map, problem heat map and drill-down explorer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e8edf0);--mut:light-dark(#4f5a61,#9fb0ba);
 --red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#1a2830);
 --rule:light-dark(#c9d3d9,#2b3b44);--card:light-dark(#ffffff,#14222a);--redbg:light-dark(#fde8e7,#3a1a1a);--slbg:light-dark(#e3ecf0,#18303d);
@@ -264,7 +270,7 @@ ul.mm .pair{display:block;font-weight:600}
 /* navigation */
 [hidden]{display:none!important}
 .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:none}
-.top{display:flex;align-items:center;gap:18px;padding:8px 16px;border-bottom:1px solid var(--rule);background:var(--bg)}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:8px 16px;border-bottom:1px solid var(--rule);background:var(--bg)}
 .top .brand{grid-area:auto;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0;border:0}
 .top .brand h1{font-size:19px;white-space:nowrap}
 .tabs{display:flex;gap:0;align-self:center;margin:0}
@@ -304,7 +310,7 @@ ul.mm .pair{display:block;font-weight:600}
 .pcard .ds{font-size:12.5px;color:var(--mut)}
 .pcard .ac{display:flex;gap:6px;margin-top:auto;padding-top:4px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stats div{border:1px solid var(--rule);background:var(--card);padding:8px 10px;font-size:12px;color:var(--mut)}
+.stats>div,.stats>button{text-align:left;border:1px solid var(--rule);background:var(--card);padding:8px 10px;font-size:12px;color:var(--mut)}
 .stats b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:24px;color:var(--ink);line-height:1.1}
 .drawer{position:fixed;top:var(--top,90px);right:0;bottom:0;width:clamp(360px,31vw,500px);z-index:30;border-left:1px solid var(--ink);box-shadow:-14px 0 34px rgb(0 0 0/.22);animation:din .18s ease-out}
 @keyframes din{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}
@@ -374,7 +380,8 @@ ul.mm .pair{display:block;font-weight:600}
 .ddm h4{font-family:Inter,sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:10px 0 4px}
 .fbar .fstat{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;flex:1 1 260px;margin-left:8px;font-size:12px}
 .fbar .fstat .lensnote{font-size:11.5px}
-.fbar .reset{margin-left:auto}
+.fbar .reset{margin-left:auto;min-height:32px;padding:0 10px;font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--ink);text-decoration:none;background:var(--card)}
+.fbar .reset:hover{background:var(--panel)}
 .main{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr)}
 .main>#ov,.main>#grid,.main>#cov{grid-column:1;grid-row:1;min-height:0}
 .drawer{position:relative;top:auto;right:auto;bottom:auto;grid-column:2;grid-row:1;width:clamp(340px,28vw,460px);min-height:0;overflow-y:auto;z-index:auto;border-left:1px solid var(--ink);box-shadow:none;animation:din .16s ease-out}
@@ -385,9 +392,11 @@ ul.mm .pair{display:block;font-weight:600}
 /* plain title, view descriptions, overview cards */
 .app{grid-template-rows:auto auto auto minmax(0,1fr)}
 .top .brand{align-items:baseline}
-.top .brand h1{font-size:19px}
-.top .brand .h1s{font-weight:400;color:var(--mut)}
-.vdesc{margin:0;padding:6px 16px 5px;font-size:12.5px;color:var(--mut);border-bottom:1px solid var(--rule);background:var(--bg)}
+.top .brand h1{font-size:25px;line-height:1.1}
+.top .brand .h1s{display:block;font-family:inherit;font-weight:500;font-size:14.5px;color:var(--mut);letter-spacing:0;margin-top:1px}
+.top .tabs{justify-self:center}
+.top .tools{justify-self:end}
+.vdesc{margin:0;padding:12px 16px;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;color:var(--mut);border-bottom:1px solid var(--rule);background:var(--bg)}
 .vdesc b{color:var(--ink);font-weight:600}
 .ov h2{font-size:27px;max-width:30ch;line-height:1.2}
 .ov .lede{font-size:15.5px;max-width:66ch;margin:10px 0 0}
@@ -473,35 +482,268 @@ body[data-view=start] .app>.vrow,body[data-view=start] .app>.bar2{display:none}
 .story .scard h3{font-size:16px}
 .story .scard p{font-size:14.5px}
 .story .scard .mini{font-size:13px;font-weight:600;padding:4px 10px;margin-top:8px;min-height:32px;border-color:var(--ink);background:var(--card)}
+.stats>button:hover{border-color:var(--ink)}
+ol.spine{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:6px 0 4px;counter-reset:sp}
+ol.spine li{display:flex;align-items:center;gap:6px;counter-increment:sp}
+ol.spine li+li::before{content:"\203A";color:var(--mut);font-size:18px}
+ol.spine button{border:1px solid var(--rule);background:var(--card);padding:6px 10px;font-size:13.5px;min-height:36px}
+ol.spine button::before{content:counter(sp) ". ";color:var(--mut)}
+ol.spine button:hover{border-color:var(--ink)}
+.foot .fbuilt{font:inherit;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;margin-left:6px}
+ol.vsteps,ol.hsteps{margin:0;padding:0;list-style:none;counter-reset:vs;display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--ink)}
+ol.vsteps li,ol.hsteps li{counter-increment:vs;display:flex;gap:7px;align-items:baseline}
+ol.vsteps li::before,ol.hsteps li::before{content:counter(vs);flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:11.5px;font-weight:700}
+ol.hsteps{flex-direction:column;gap:12px;font-size:15px;margin:10px 0 16px}
+.vdesc .vlink{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;margin-left:auto;min-height:28px}
+.tbtn.qbtn{width:34px;min-height:34px;padding:0;justify-content:center;border-radius:50%;font-weight:700}
+.tbtn.qbtn span{background:none!important;color:inherit!important;font-size:15px}
+.story .sfor{margin:-4px 0 12px;font-size:15px}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin:16px 0 6px;align-items:start}
+.sample{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;border:1px solid var(--ink);background:var(--card);padding:14px 16px;box-shadow:4px 4px 0 var(--rule)}
+.sample:hover{background:var(--panel)}
+.sample .slab{font-size:12px;font-weight:600;color:var(--mut)}
+.sample .stt{font-family:"Source Serif 4",Georgia,serif;font-size:19px;font-weight:600}
+.sample .smeta{font-size:13px;color:var(--mut)}
+.sample .spain{font-size:14px;display:flex;gap:6px;align-items:baseline}
+.sample .sev{font-size:11px;padding:0 5px;border:1px solid currentColor}
+.sample .sev.h{color:var(--red)}
+.sample .stools{font-size:13.5px}
+.sample .sgo{font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;margin-top:2px}
+ul.acts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.acts button{width:100%;text-align:left;border:1px solid var(--rule);background:var(--card);padding:10px 14px;font-size:15px;font-weight:600;min-height:44px}
+ul.acts button::after{content:" \2192";color:var(--mut)}
+ul.acts button:hover{border-color:var(--ink)}
+.story .nx{margin:0 0 10px;font-size:14px}
+@media (max-width:760px){.sgrid{grid-template-columns:1fr}}
 details.more{margin:22px 0 0;border-top:1px solid var(--rule);padding-top:10px}
 details.more>summary{cursor:pointer;font-weight:600;font-size:14.5px;min-height:32px}
 details.more[open]>summary{margin-bottom:6px}
-@media (max-width:760px){.top .brand{flex-wrap:wrap;row-gap:2px}.top .brand h1{white-space:normal}}
+@media (max-width:900px){.top{grid-template-columns:1fr auto}.top .tabs{grid-column:1/-1;grid-row:2}}
+@media (max-width:760px){.top .brand h1{white-space:normal}}
 @media (max-width:1150px){.scards{grid-template-columns:1fr}.ov{padding:16px 16px 22px}}
 @media (max-width:1150px),(max-height:620px){.app>.top,.app>.vrow,.app>.bar2{position:sticky;z-index:20}.app>.top{top:0}.app>.vrow{top:var(--h1,0px)}.app>.bar2{top:calc(var(--h1,0px) + var(--h2,0px))}}
+
+/* one page: intro, pain points panel, theme toggle, phone layout */
+.app{display:block;height:auto;min-height:100vh}
+.top{display:flex;align-items:center;gap:16px;padding:12px 20px;border-bottom:1px solid var(--rule)}
+.top .brand h1{font-size:32px;line-height:1.05;white-space:normal}
+.top .brand .h1s{font-size:15.5px;margin-top:4px}
+.top .tools{margin-left:auto}
+.thbtn span{font-size:14px}
+.intro{border-bottom:1px solid var(--rule);background:var(--bg)}
+.inw{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;padding:16px 20px 18px 20px;max-width:1600px}
+.ilab{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.ilede{font-size:17px;line-height:1.45;margin:0 0 4px;max-width:62ch}
+.ifor{font-size:14px;color:var(--mut);margin:0 0 12px}
+ol.isteps{flex-direction:column;gap:7px;font-size:14px}
+.ih{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.ient+.ient{margin-top:14px}
+.ient.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.irole{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.irole .rcard{padding:8px 12px}
+.irole .rcard .pn{font-size:16px}
+.irole .rcard .pd{font-size:12.5px;color:var(--mut)}
+.irole .rcard[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--panel)}
+.ipick{width:100%;display:flex;justify-content:space-between;gap:8px;border:1px solid var(--rule);background:var(--card);padding:9px 12px;font-size:13.5px;font-weight:500;min-height:42px}
+.ipick:hover{border-color:var(--ink)}
+.ix{position:absolute;top:10px;right:12px;font-size:24px;line-height:1;padding:4px 9px;color:var(--mut)}
+.ix:hover{color:var(--ink)}
+.vrow .vdesc{padding:10px 20px}
+.fbar{position:sticky;top:0;z-index:20;padding:7px 20px}
+.ppb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);background:var(--card);padding:3px 12px;min-height:30px;font-size:12.5px;font-weight:600}
+.ppb::before{content:"";width:10px;height:10px;background:var(--red)}
+.ppb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ppb:hover{background:var(--panel)}.ppb[aria-pressed=true]:hover{background:var(--ink)}
+.shh,.mbar,.shbd,.pabout,.dback,.prow .plc:empty,.prow .chev{display:none}
+.ddm{max-height:min(70vh,560px)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;align-items:start}
+.mapcol{grid-column:1;grid-row:1;min-width:0}
+.prow{display:contents}
+.grid{display:grid;grid-template-rows:repeat(9,minmax(58px,1fr));min-height:calc(100vh - var(--gt,170px));overflow:visible}
+.prow .plc{font-size:11px;font-weight:600;color:var(--red)}
+.drawer{position:sticky;top:var(--barh,46px);right:auto;bottom:auto;grid-column:2;grid-row:1;align-self:start;height:calc(100vh - var(--barh,46px));overflow-y:auto;z-index:5}
+.footw .foot{margin:0;padding:10px 20px 18px;max-width:none}
+.pp{border-bottom:1px solid var(--rule);background:var(--panel);padding:12px 20px 10px}
+.pph{display:flex;gap:16px;align-items:flex-start;position:relative;padding-right:40px}
+.pph h2{font-size:20px;margin:0 0 3px}
+.pph p{margin:0 0 8px;font-size:13.5px;max-width:100ch}
+.pph .ix{top:-4px;right:0}
+.ppc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.ppcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;border:1px solid var(--rule);background:var(--card);padding:6px 10px;text-align:left}
+.ppcard:hover{border-color:var(--ink)}
+.ppcard[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.ppn{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ppn b{display:inline-grid;place-items:center;min-width:18px;height:18px;background:var(--ink);color:var(--bg);font-size:11px;margin-right:4px}
+.ppm{grid-column:1;font-size:11.5px;color:var(--mut)}
+.pps{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:repeat(9,15px);gap:2px}
+.pps i{display:grid;place-items:center;height:15px;font-style:normal;font-size:9.5px;font-weight:700;border:1px solid var(--rule);background:var(--bg)}
+.pps i.c1{background:var(--slbg)}.pps i.c2{background:light-dark(#b9d2de,#23485a)}.pps i.c3{background:var(--redbg)}.pps i.c4{background:light-dark(#f6b3ae,#6a2522)}
+.pp>.note{margin:8px 0 0;font-size:12px}
+@media (max-width:1150px){
+ .grid{grid-template-rows:repeat(9,minmax(72px,auto));min-height:0}
+ .drawer{position:fixed;top:0;right:0;bottom:0;height:auto;width:min(460px,92vw);z-index:45;box-shadow:-14px 0 34px rgb(0 0 0/.22)}
+ .inw{grid-template-columns:1fr;gap:16px}
+}
+@media (max-width:760px){
+ .top{flex-wrap:wrap;padding:10px 14px;gap:8px}
+ .top .brand h1{font-size:27px}
+ .top .tools{margin-left:0}
+ .inw{padding:14px 44px 16px 14px}
+ .ilede{font-size:16px}
+ .irole,.ient.two{grid-template-columns:1fr}
+ .vrow .vdesc{padding:10px 14px}
+ .vdesc .vlink{margin-left:0}
+ .mbar{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:20;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--rule)}
+ .mbar .mfb{border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;padding:0 14px;min-height:40px;font-size:14px}
+ .mbar .ppb{min-height:40px;font-size:14px}
+ .mbar .mstat{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--red)}
+ .fbar{display:none}
+ body.sheet .fbar{display:block;position:fixed;top:auto;left:0;right:0;bottom:0;z-index:60;max-height:82vh;overflow-y:auto;padding:0 14px 16px;border-top:1px solid var(--ink);box-shadow:0 -16px 40px rgb(0 0 0/.3);background:var(--bg)}
+ body.sheet .shbd{display:block;position:fixed;inset:0;z-index:55;background:rgb(0 0 0/.4)}
+ .fbar .shh{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);padding:12px 0 8px;margin-bottom:4px;border-bottom:1px solid var(--rule);z-index:2}
+ .fbar .shh b{font-size:16px}
+ .fbar .shdone{background:var(--ink);color:var(--bg);font-weight:600;padding:0 16px;min-height:40px}
+ .fbar .ppb,.fbar .fsep,.fbar .flab{display:none}
+ .fbar .dd{display:flex;flex-wrap:wrap;width:100%;margin:6px 0}
+ .fbar .ddb{flex:1;min-height:44px;font-size:14px}
+ .fbar .ddm{position:static;width:100%;max-height:none;box-shadow:none;margin-top:4px}
+ .fbar .fstat{margin:10px 0 0;flex:none}
+ .fbar .reset{display:block;width:100%;margin:10px 0 0;min-height:44px;text-align:center}
+ .grid{display:block;padding:10px 14px;min-height:0}
+ .prow{display:block;border:1px solid var(--rule);background:var(--card);margin:0 0 8px}
+ .prow>.plab{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 10px;width:100%;border-left:4px solid var(--rule);padding:10px 12px;min-height:56px}
+ .prow>.plab .pn{grid-column:1;font-size:16px}.prow>.plab .pk{grid-column:1}
+ .prow>.plab .plc{grid-column:2;grid-row:1/3;display:block}
+ .prow .chev{display:block;grid-column:3;grid-row:1/3;width:10px;height:10px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin:0 4px 4px}
+ .prow.open .chev{transform:rotate(-135deg);margin-top:6px}
+ .prow .cell,.prow .endm{display:none}
+ .prow.open .cell{display:flex;padding:0 12px 6px 26px}
+ .prow.open .cell:first-of-type{padding-top:2px}
+ .prow.open .pabout{display:block;margin:4px 12px 12px 26px;font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+ .cell.fl::after{display:none}
+ .cell.ho::before{left:10px}
+ .prow .tile{min-height:50px;padding:7px 10px}
+ .prow .tile .tt{font-size:14px;-webkit-line-clamp:3}
+ .drawer{inset:0;width:auto;z-index:70;border-left:0;animation:none}
+ .dh .dback{display:block;font-size:14px;font-weight:600;padding:6px 0;min-height:40px}
+ .dh{flex-wrap:wrap}.dh .kick{flex-basis:100%;order:2}.dh .dx{display:none}
+ .pp{padding:12px 14px}
+ .ppc{grid-template-columns:1fr}
+ .footw .foot{padding:10px 14px 24px}
+}
+@media (max-width:1150px),(max-height:620px){.app>.top,.app>.vrow{position:static}.app>.bar2{top:0}}
+
+/* round 3: collapsible intro, key in the side panel, hand-off tooltips, selected step lift */
+.intro{position:relative}
+.ilab .itog{display:inline-grid;place-items:center;vertical-align:middle;width:24px;height:24px;margin:-4px 0 0 6px;padding:0;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.ilab .itog svg{width:14px;height:14px}
+.itog:hover,.itog:focus-visible{border-color:var(--ink)}
+.ibar{display:none;width:100%;align-items:center;justify-content:flex-start;gap:6px;padding:9px 20px;background:none;border:0;text-align:left;min-height:42px}
+.ibx{display:inline-grid!important;place-items:center;width:24px;height:24px;border:1px solid var(--rule);background:var(--card)}
+.ibx svg{width:14px;height:14px}
+.ibar:hover .ibx,.ibar:focus-visible .ibx{border-color:var(--ink)}
+.ibar .ilab{margin:0}
+.ibx{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
+.ibx svg{transform:rotate(180deg)}
+.intro.col .inw{display:none}
+.intro.col .ibar{display:flex}
+.fbar .oqsep{margin:4px 4px 4px 10px}
+
+.fbar .oqb{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 4px;font-size:13px;font-weight:500;color:var(--ink);border:0;background:none}
+.fbar .oqb span{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.fbar .oqb:hover span,.fbar .oqb:focus-visible span{text-decoration-color:var(--ink)}
+.fbar .oqb[aria-pressed=true] span{font-weight:600;text-decoration-color:var(--ink)}
+.kbtn{display:inline-flex;align-items:center;gap:6px}
+.kbtn .kic{flex:none}
+.srch small{font-family:Inter,sans-serif;font-size:12px;font-weight:400;color:var(--mut);margin-left:8px;letter-spacing:0}
+.helpbtn{gap:6px}
+/* key in the side panel: one icon column, one label column, same in every section */
+.gkey{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px 24px;margin-top:12px}
+.gkey .ksec h3{margin:0 0 6px}
+.gkey .kl{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;column-gap:10px;margin:0;padding:4px 6px;min-height:32px;font-size:13px;line-height:1.3;border-radius:2px}
+.gkey .kl[data-gh]{cursor:default}
+.gkey .kl[data-gh]:hover,.gkey .kl[data-gh]:focus-visible{background:var(--slbg);outline:none}
+.gkey .ki{display:flex;align-items:center;justify-content:center;width:64px;gap:4px}
+.gkey .ki .t{min-width:0;width:52px;padding:2px 0}
+.gkey .ki .dot,.gkey .ki .dia{margin:0}
+.gkey .ki .sq{width:12px;height:12px}
+.gkey .ki .pc{font-size:10.5px}
+.gkey .tri{font-size:12px}.gkey .tri.up{color:var(--red)}.gkey .tri.dn{color:var(--p1)}
+.kl .t.sl{border-color:color-mix(in srgb,var(--ink) 55%,transparent);box-shadow:0 6px 14px -4px rgb(0 0 0/.35);transform:translateY(-2px)}
+.gfoot{margin-top:16px}.gfoot kbd{font-size:11px;border:1px solid var(--rule);padding:0 4px;border-radius:3px}
+@media (hover:none){.gnote{display:none}}
+/* guide highlights on the map */
+.grid[data-gh] .tile{opacity:.18!important;box-shadow:none!important}
+.grid[data-gh=h] .tile.h,.grid[data-gh=m] .tile.m,.grid[data-gh=n] .tile.n,
+.grid[data-gh=p0] .tile[data-pt="0"],.grid[data-gh=p1] .tile[data-pt="1"],.grid[data-gh=p2] .tile[data-pt="2"],.grid[data-gh=p3] .tile[data-pt="3"],
+.grid[data-gh=gk] .tile.gk,.grid[data-gh=ho] .cell.ho .tile,
+.grid[data-gh=w3] .tile.w3,.grid[data-gh=w2] .tile.w2,.grid[data-gh=w1] .tile.w1,
+.grid[data-gh=ev-s] .tile.ev-s,.grid[data-gh=ev-j] .tile.ev-j{opacity:1!important;box-shadow:0 0 0 2px var(--ink)!important}
+.grid[data-gh=ho] .hod::before{transform:scale(1.6)}
+/* hand-off dot with tooltip */
+.cell.ho::before{display:none}
+.hod{position:absolute;left:-14px;top:50%;width:16px;height:16px;margin-top:-8px;padding:0;border:0;background:none;z-index:4;cursor:pointer}
+.hod::before{content:"";position:absolute;left:4px;top:4px;width:8px;height:8px;border-radius:50%;background-color:var(--red);background-repeat:no-repeat;background-position:center;background-size:10px 10px;transition:left .12s,top .12s,width .12s,height .12s}
+.hod:hover::before,.hod:focus-visible::before,.hod.on::before{left:-1px;top:-1px;width:18px;height:18px;box-shadow:0 0 0 2px var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5h6.5M5.5 2.2L8.3 5 5.5 7.8' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.hot{display:none;position:absolute;left:50%;top:22px;opacity:1;isolation:isolate;transform:translateX(-50%);width:max-content;max-width:240px;padding:8px 10px;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.35;text-align:left;box-shadow:0 8px 20px rgb(0 0 0/.25);pointer-events:none}
+.hot b{display:block;font-weight:600;margin-bottom:3px}
+.hot span{display:block;color:color-mix(in srgb,var(--bg) 85%,var(--ink))}
+.hot i{font-style:normal;font-weight:600;color:color-mix(in srgb,var(--bg) 70%,var(--ink));margin-right:4px}
+.hod:hover .hot,.hod:focus-visible .hot,.hod.on .hot{display:block}
+.hod:hover,.hod:focus-visible,.hod.on{z-index:50}
+.cell:has(.hod:hover),.cell:has(.hod:focus-visible),.cell:has(.hod.on){z-index:50}
+/* selected step lifts; the rest fade a little */
+.tile.sel{box-shadow:0 10px 22px -6px rgb(0 0 0/.38),0 0 0 1px color-mix(in srgb,var(--ink) 60%,transparent)!important;border-color:color-mix(in srgb,var(--ink) 60%,transparent);transform:translateY(-3px);opacity:1!important;z-index:3}
+.tile{transition:opacity .15s,transform .12s ease-out,box-shadow .12s ease-out}
+.grid.hasel .cell:not(.selc)>.tile{filter:opacity(.62)}
+:root[data-theme=dark] .tile.sel{box-shadow:0 12px 26px -6px rgb(0 0 0/.75),0 0 0 1px color-mix(in srgb,var(--ink) 70%,transparent)!important}
+@media (prefers-reduced-motion:reduce){.tile,.hod::before{transition:none}.tile.sel{transform:none}}
+@media (max-width:760px){
+ .ibar{padding:9px 14px}
+ .hod{left:2px}
+ .hot{left:0;transform:none;max-width:min(260px,80vw)}
+ .fbar .oqb{display:block;width:100%;margin:8px 0 0;min-height:44px;text-align:center}
+ .gkey{grid-template-columns:1fr}
+}
+/* row end cap: same gray as the start bar on the process label */
+.ecap{position:absolute;top:0;bottom:0;right:-7px;width:3px;background:var(--rule);pointer-events:none}
+@media (max-width:760px){.ecap{display:none}}
+
+/* step panel: arrows beside the title, process name as link */
+.sth{display:flex;align-items:flex-start;gap:10px}
+.sth h2{flex:1;min-width:0}
+.snav{display:flex;gap:4px;flex:none;margin-top:2px}
+.snav button{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:16px;line-height:1;padding:0;cursor:pointer}
+.snav button:hover:not([disabled]){border-color:var(--ink)}
+.snav button[disabled]{opacity:.35;cursor:default}
+.klink{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px;cursor:pointer}
+.klink:hover{color:var(--ink);text-decoration-color:currentColor}
+
+/* Reset always on the filter row, dimmed when there's nothing to clear */
+.fbar .reset[disabled]{opacity:.4;cursor:default}
+.fbar .reset[disabled]:hover{background:var(--card)}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top" id="top">
-<div class="brand"><h1>Accessing Alternatives<span class="h1s">: Processes &amp; Players</span></h1><span class="by">Bilaal Ahmed &middot; December 2026</span></div>
-<nav class="tabs" role="tablist" aria-label="Views">
-<button role="tab" id="tab-start" data-tab="start" aria-selected="true" aria-controls="ov">Start</button>
-<button role="tab" id="tab-map" data-tab="map" aria-selected="false" aria-controls="grid" tabindex="-1">Process map</button>
-<button role="tab" id="tab-cov" data-tab="cov" aria-selected="false" aria-controls="cov" tabindex="-1">Coverage</button>
-</nav>
+<div class="brand"><h1>Wealthtech Lagematrix: Accessing Alternatives<span class="h1s">Processes &amp; Players</span></h1></div>
 <div class="tools">
-<button class="tbtn" id="keybtn" data-keyopen="1" aria-haspopup="dialog" aria-expanded="false" aria-controls="key">Key</button>
-<button class="tbtn helpbtn" id="helpbtn" data-help="1" aria-haspopup="dialog" aria-expanded="false" aria-controls="help"><span aria-hidden="true">?</span> How to use</button>
-<button class="tbtn" id="builtbtn" data-built="1" aria-haspopup="dialog" aria-expanded="false" aria-controls="built">How I built this</button>
+<button class="tbtn thbtn" id="thbtn" data-themet="1" aria-pressed="false"><span aria-hidden="true">&#9790;</span> Dark</button>
+<button class="tbtn kbtn" id="helpbtn" data-help="1" aria-expanded="false" aria-controls="drawer" title="What the colors and marks mean"><svg class="kic" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.5" y="2" width="5" height="3" fill="var(--red)"/><rect x="1.5" y="6.5" width="5" height="3" fill="var(--slate)"/><rect x="1.5" y="11" width="5" height="3" fill="none" stroke="var(--mut)" stroke-dasharray="1.5 1"/><path d="M8.5 3.5h6M8.5 8h6M8.5 12.5h6" stroke="currentColor" stroke-width="1.3"/></svg>Key</button>
 </div>
 </header>
-<div class="vrow"><p class="vdesc" id="vdesc" aria-live="polite"></p><div class="pbn" id="pbn" hidden><span id="pbt"></span><button data-pbc="1">Change view</button><button data-pba="1">Show everything</button></div></div>
+<section class="intro" id="intro" aria-labelledby="introl"></section>
+<div class="vrow"><p class="vdesc" id="vdesc" hidden></p><div class="pbn" id="pbn" hidden><span id="pbt"></span><button data-pbc="1">Change role</button><button data-pba="1">Clear role</button></div></div>
+<div class="mbar" id="mbar"><button class="mfb" data-sheet="1" aria-controls="bar2">Filters<span id="mcnt"></span></button><button class="ppb" data-pp="1" aria-pressed="false" aria-controls="pp">Pain points</button><span class="mstat" id="mstat" aria-live="polite"></span></div>
 <div class="bar2 fbar" id="bar2" role="toolbar" aria-label="Filters"></div>
+<div class="shbd" id="shbd" hidden></div>
 <main class="main">
-<section class="panel ov" id="ov" role="tabpanel" aria-labelledby="tab-start"></section>
-<div class="grid" id="grid" role="tabpanel" aria-labelledby="tab-map" hidden></div>
-<section class="grid cov" id="cov" role="tabpanel" aria-labelledby="tab-cov" hidden></section>
+<div class="mapcol">
+<section class="pp" id="pp" aria-label="Pain points by problem area" hidden></section>
+<div class="grid" id="grid" role="region" aria-label="Process map"></div>
+<div id="foot" class="footw"></div>
+</div>
 <aside class="panel drawer" id="drawer" aria-label="Detail" tabindex="-1" hidden></aside>
 </main>
 </div>
@@ -509,13 +751,14 @@ details.more[open]>summary{margin-bottom:6px}
 <div class="hbox bbox">
 <button class="hx" data-ovx="1" aria-label="Close How I built this">&times;</button>
 <h2 id="builtt">How I built this</h2>
+<p>This map is a Lagematrix, my format for a one-screen picture of how work actually runs in a market. Lage is German for the situation as it actually stands. Workflows run down the rows and steps across, and layers on top (roles, pain points, players) change how you read the facts without changing them. Think of it as the next step for the PRD: the problem and the current process, turned into one view that product teams and clients can both point at.</p>
 <p>I built this map to answer one question: when an advisor's client invests in a private fund, where does the work break down, and who already sells a fix for each step? I made it in December 2026 from public sources with AI tools, then reworked it over more than ten rounds of review. Each round changed what is on the page.</p>
 <h3>What I added</h3><ul>
 <li><b>Nine processes as rows of steps.</b> I laid out each process, from finding a deal to exiting it, as one row, with the owner of each step and a mark where work passes to another party, so you can compare processes side by side and see where the hand-offs pile up.</li>
 <li><b>An evidence label on every pain point.</b> Each one is marked as sourced, how the plumbing works, or my judgment. Ten of 59 cite a dated public source, and the Evidence color shows which steps rest on judgment alone.</li>
 <li><b>Providers on each step.</b> I named 15 providers and 5 provider types and tiered them by public scale figures such as platform assets, client counts and funding. The off-platform switch shows where coverage stops.</li>
 <li><b>Gatekeepers and two lenses.</b> I added consultants, OCIOs and placement agents as a fifth party because they decide which funds reach an advisor. The structure and channel lenses show how the map changes for an evergreen fund, a direct deal or an angel group.</li>
-<li><b>This start page and the role views.</b> I added them so a first look answers one question before you open the full grid.</li></ul>
+<li><b>The intro and the role views.</b> I added them so a first look answers one question, with the full grid right below.</li></ul>
 <h3>What I cut, and why</h3><ul>
 <li><b>Value and fixability scores.</b> Both depend on who is building and for which customer, so this version rates pain only and leaves the choice of where to build to you.</li>
 <li><b>A pain weight tied to those scores.</b> Pain weight now counts only how many pain points a step has and how severe they are.</li>
@@ -525,40 +768,8 @@ details.more[open]>summary{margin-bottom:6px}
 <li><b>Public sources for real numbers.</b> I traded real volumes and prices for public sources so that anyone can check what the page says. Hours, error rates and tool prices stay as open questions, and they're the first thing I'd ask practitioners for.</li></ul>
 <h3>Trade-offs in how it reads</h3><ul>
 <li><b>My judgment, labeled.</b> I traded a cleaner page for a label on every pain point so that you can see which parts to challenge.</li>
-<li><b>A short start before the full grid.</b> I traded the full grid on first view for a story and a role picker so that a first look answers one question. The role views hide nothing. They set highlights, and the whole map is one click away.</li>
+<li><b>A short intro above the full grid.</b> I traded some screen space on first view for a short intro and a role picker so that a first look answers one question. You can collapse the intro, and the role views hide nothing. They only set highlights.</li>
 <li><b>Tiers from public figures.</b> Real market share is private, so I traded precision for tiers you can check. Each tier rests on a public scale figure, and a provider with no figure is marked as a gap.</li></ul>
-</div>
-</div>
-<div class="help" id="key" role="dialog" aria-modal="true" aria-labelledby="keyt" hidden>
-<div class="hbox kbox">
-<button class="hx" data-ovx="1" aria-label="Close the key">&times;</button>
-<h2 id="keyt">Key</h2>
-<div class="kgrid">
-<div><h3>Steps</h3><div class="kl"><span class="t h">Step</span>High pain</div><div class="kl"><span class="t m">Step</span>Medium pain</div><div class="kl"><span class="t n">Step</span>No pain logged</div><div class="kl"><span class="dot"></span>Hand-off to another party</div><div class="kl"><span class="t" style="box-shadow:0 0 0 3px var(--red)">Step</span>Selected step</div><div class="kl"><span class="lab mt">Match</span>Matching step</div></div>
-<div><h3>Parties</h3><div class="kl"><i class="sq" style="background:var(--p0)"></i>Investor</div><div class="kl"><i class="sq" style="background:var(--p1)"></i>RIA</div><div class="kl"><i class="sq" style="background:var(--p2)"></i>Sponsor</div><div class="kl"><i class="sq" style="background:var(--p3)"></i>Custodian</div><div class="kl"><span class="dia"></span>Gatekeepers sit in this step</div></div>
-<div><h3>Highlights and lenses</h3><div class="kl"><span class="t lt">Step</span>Lit by a filter</div><div class="kl"><span class="t ed">Step</span>Where a party hands off</div><div class="kl"><span class="t na">Step</span>Doesn't apply to the structure</div><div class="kl"><b style="color:var(--red)">&#9650;</b>&nbsp;/&nbsp;<b style="color:var(--p1)">&#9660;</b>&nbsp; Heavier or lighter for the structure</div><div class="kl"><span class="t ol">Step</span>Reads differently for the channel</div></div>
-<div><h3>Color: Pain weight (count and severity)</h3><div class="kl"><span class="t" style="background:var(--red);color:#fff">Step</span>Heavy</div><div class="kl"><span class="t" style="background:var(--redbg);border-left:4px solid var(--red)">Step</span>Moderate</div><div class="kl"><span class="t" style="border-left:4px solid color-mix(in srgb,var(--red) 40%,transparent)">Step</span>Light</div><h3>Color: Evidence</h3><div class="kl"><span class="t" style="background:var(--evbg);border-left:4px solid var(--p4)">Step</span>Has a dated public source</div><div class="kl"><span class="t" style="background:repeating-linear-gradient(135deg,var(--card) 0 6px,var(--panel) 6px 9px);border-left:4px solid var(--mut)">Step</span>Judgment only</div></div>
-<div><h3>Players</h3><div class="kl"><span class="pc d" style="--b:var(--p1)">Name</span>Dominant</div><div class="kl"><span class="pc e" style="--b:var(--p1)">Name</span>Established</div><div class="kl"><span class="pc n" style="--b:var(--p1)">Name</span>Niche</div><div class="kl"><span class="pc g">Name</span>Tier not backed by public data</div><div class="kl">Color: <i class="sq" style="background:var(--p1)"></i>RIA <i class="sq" style="background:var(--p2)"></i>GP or admin <i class="sq" style="background:var(--p0)"></i>Investor</div><div class="kl"><span class="lab gp">Gap</span>Unknown, not guessed</div></div>
-</div>
-</div>
-</div>
-<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpt" hidden>
-<div class="hbox">
-<button class="hx" data-ovx="1" aria-label="Close the guide">&times;</button>
-<h2 id="helpt">How to use this map</h2>
-<p class="sub">Three views across the top, a row of filters under them, and a side panel that opens when you click something.</p>
-<div class="hgrid">
-<div class="hc"><h3><span class="n">1</span>Views</h3><div class="hv"><span class="t lt">Start</span><span class="t">Process map</span><span class="t">Coverage</span></div><p>Start shows where the work stands, a view for your role, and who's involved. Process map is the full grid of steps. Coverage counts pain points by category and process.</p></div>
-<div class="hc"><h3><span class="n">2</span>The process map</h3><div class="hv"><span class="t h">High</span><span class="dot"></span><span class="t m">Medium</span><span class="t n">None logged</span></div><p>Each row is a process and each tile a step, left to right. Red is high pain, blue medium, dashed none logged. The small square names the owner, and a red dot marks a hand-off. The Color button reshades tiles by pain weight or by evidence.</p></div>
-<div class="hc"><h3><span class="n">3</span>Click for detail</h3><div class="hv"><span class="t" style="box-shadow:0 0 0 3px var(--red)">Step</span><span>&rarr; side panel opens</span></div><p>Any step opens a side panel on the right with its pain points, evidence, players and gaps. The map narrows to make room, so nothing is hidden behind it. Arrow keys move between steps. Close it with &times;, <kbd>Esc</kbd> or a click on empty space.</p></div>
-<div class="hc"><h3><span class="n">4</span>Filters</h3><div class="hv"><span class="t">Category &#9662;</span><span class="t">Party &#9662;</span><span class="t">Structure &#9662;</span></div><p>The row under the tabs has one button per filter: category, market force, party, structure, channel and players. Each opens its own short list, and the &#9432; beside an option opens its details. Category, force, party and player light one at a time, so picking one replaces the other. Lenses stack on top.</p></div>
-<div class="hc"><h3><span class="n">5</span>What's on</h3><div class="hv"><span class="t lt">Party: RIA &times;</span><span class="t ol">Structure: Evergreen &times;</span></div><p>An active filter fills its button and shows its value. Click the button to change it, &times; to drop it, or Reset view to clear everything. The count of lit steps shows at the end of the row.</p></div>
-<div class="hc"><h3><span class="n">6</span>Parties</h3><div class="hv"><span class="t lt">Owns</span><span class="t ed">Hands off</span><span class="dia"></span><span>Gatekeepers</span></div><p>Pick a party in the Party filter to light the steps it owns, with dashed tiles where it hands off. Each party's &#9432;, or its card on the Start page, opens its profile.</p></div>
-<div class="hc"><h3><span class="n">7</span>Lenses</h3><div class="hv"><span class="t na">Faded</span><span class="t">Step <b style="color:var(--red)">&#9650;</b></span><span class="t">Step <b style="color:var(--p1)">&#9660;</b></span><span class="t ol">Channel</span></div><p>Structure fades steps that don't apply to drawdown, evergreen, direct or tokenised deals, and marks steps heavier or lighter. Channel outlines the sourcing steps a wirehouse, RIA, family office or angel group runs differently.</p></div>
-<div class="hc"><h3><span class="n">8</span>Players</h3><div class="hv"><span class="pc d" style="--b:var(--p1)">Dominant</span><span class="pc e" style="--b:var(--p1)">Established</span><span class="pc n" style="--b:var(--p1)">Niche</span><span class="pc g">Not backed</span></div><p>Turn on "Show players on steps" in the Players filter to see each step's lead provider and a count of others. "Off-platform deals only" shows where coverage stops.</p></div>
-<div class="hc"><h3><span class="n">9</span>Labels</h3><div class="hv"><span class="lab gp">Gap</span><span class="lab jd">Judgment</span><span class="lab cl">Claim</span></div><p><b>Gap</b>: unknown, not guessed. <b>Judgment</b>: reasoning without direct evidence. <b>Source</b>: a dated public fact, linked. <b>Claim</b>: said in the market, not shown.</p></div>
-</div>
-<div class="hfoot"><span>Key explains every color and mark. <kbd>Esc</kbd> closes the top layer first. <kbd>?</kbd> opens this guide again.</span><button class="ok" data-ovx="1">Got it</button></div>
 </div>
 </div>
 <script>
@@ -952,7 +1163,7 @@ const sevOf=st=>st.p.some(p=>p.s==="h")?"h":st.p.length?"m":"n";
 const isHO=(pr,si)=>si>0&&pr.st[si-1].l!==pr.st[si].l;
 const hoCount=pr=>pr.st.reduce((n,s,i)=>n+(isHO(pr,i)?1:0),0);
 const evid=e=>e==="j"?"Judgment, no direct evidence yet":e==="w"?"How the plumbing works":`Source: <a href="${esc(S[e][1])}" target="_blank" rel="noopener">${esc(S[e][0])}</a>`;
-let hl=null, sel=null, view="start", showPl=false, offOnly=false, lensS=null, lensC=null, colorBy="pain";
+let hl=null, sel=null, view="map", showPl=false, offOnly=false, lensS=null, lensC=null, colorBy="pain";
 /* pain weight: each pain point counts 3 if high and 1 if medium. Judgment about severity, not a measured frequency. */
 const ptW=x=>x.s==="h"?3:1;
 const wOf=st=>st.p.reduce((a,x)=>a+ptW(x),0);
@@ -988,84 +1199,55 @@ function barHTML(){
   const str=STR.map((s,i)=>fo(`data-str="${i}"`,esc(s.n),esc(s.sh),`s:${i}`,"lz",s.n)).join("");
   const chan=CH.map((c,i)=>fo(`data-chan="${i}"`,esc(c.n),"",`h:${i}`,"lz",c.n)).join("");
   const pls=PL.map((p,i)=>fo(`data-player="${i}"`,`<span class="pc ${p.t}" style="--b:var(--p${p.b})">${esc(p.s)}</span>`,isType(p)?"Provider type":"",`y:${i}`,"",p.s)).join("");
-  return `<span class="flab">Filter</span>`
+  return `<div class="shh"><b>Filters</b><button class="shdone" data-sheetx="1">Done</button></div><button class="ppb" data-pp="1" aria-pressed="false" aria-controls="pp">Pain points</button><span class="fsep" aria-hidden="true"></span><span class="flab">Filter</span>`
    +ddHTML("cat","Category",cats,{note:one})
    +ddHTML("force","Market force",forces,{note:one})
    +ddHTML("party","Party",parties,{note:one+" Dashed tiles show where the party hands off."})
-   +ddHTML("str","Structure",str,{lz:1,note:"A lens. Fades steps that don't apply to the structure and marks heavier or lighter ones. Stacks with other filters."})
-   +ddHTML("chan","Channel",chan,{lz:1,note:"A lens. Outlines the sourcing and access steps this channel runs differently. Stacks with other filters."})
+   +ddHTML("str","Fund type",str,{lz:1,note:"A lens. Fades steps that don't apply to the structure and marks heavier or lighter ones. Stacks with other filters."})
+   +ddHTML("chan","Who's buying",chan,{lz:1,note:"A lens. Outlines the sourcing and access steps this channel runs differently. Stacks with other filters."})
    +ddHTML("pl","Players",`<button class="sw" data-pl="1" aria-pressed="false">Show players on steps<span class="tk" aria-hidden="true"></span></button><button class="sw" data-off="1" aria-pressed="false">Off-platform deals only<span class="tk" aria-hidden="true"></span></button><h4>Light one player's steps</h4><p class="note">${PL.length-PTYPES.length} named providers and ${PTYPES.length} provider types, like Consultants, that stand for many firms.</p><div class="f2">${pls}</div><p class="note" style="margin-top:8px">Size is market presence from public figures. Color is who they sell to. The Key has both.</p>`,{wide:1})
 +`<span class="fsep" aria-hidden="true"></span>`+ddHTML("cb","Color",`<p class="note">How tiles on the process map are shaded.</p>
 <div class="fo"><button class="fopt" data-cb="pain" aria-pressed="true"><span class="fl">Pain level</span><small>Red if any pain point is high, blue if medium, dashed if none logged.</small></button></div>
 <div class="fo"><button class="fopt" data-cb="weight" aria-pressed="false"><span class="fl">Pain weight</span><small>How many pain points a step carries and how severe they are. Heavy, moderate, light or none.</small></button></div>
 <div class="fo"><button class="fopt" data-cb="evidence" aria-pressed="false"><span class="fl">Evidence</span><small>Green if a pain point has a dated public source, hatched grey if it rests on judgment alone.</small></button></div>
 <p class="note">Weight counts 3 for a high pain point and 1 for a medium one. It reflects my judgment of severity. How often each problem happens hasn't been measured.</p>`,{nocl:1})
-   +`<span class="fstat" id="fstat"></span><button class="reset" id="resetb" data-reset="1">Reset view</button>`;
+   +`<span class="fstat" id="fstat"></span><button class="reset" id="resetb" data-reset="1">Reset</button><span class="fsep oqsep" aria-hidden="true"></span><button class="oqb" data-view="gaps" aria-pressed="false"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="2.5" y="1.5" width="11" height="13" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 5h6M5 8h6M5 11h3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Open questions</span></button>`;
 }
-function ovHTML(){
-  const nSteps=P.reduce((a,p)=>a+p.st.length,0),nPain=P.reduce((a,p)=>a+p.st.reduce((b,s)=>b+s.p.length,0),0),nGap=GAPS.length+P.reduce((a,p)=>a+p.g.length,0);
-  const all=P.flatMap((pr,pi)=>pr.st.map((st,si)=>({pr,pi,st,si})));
-  const nHO=all.filter(x=>isHO(x.pr,x.si)).length,nHi=all.filter(x=>sevOf(x.st)==="h").length;
-  const off=all.filter(x=>!playersAt(x.pi,x.si,true).length),offHi=off.filter(x=>sevOf(x.st)==="h");
-  const pc=(i,nm,ds,n,col,dia)=>`<div class="pcard"><span class="nm"><i style="background:${col}${dia?";transform:rotate(45deg);width:9px;height:9px":""}"></i>${esc(nm)}</span><span class="ds">${esc(ds)}. ${n}</span><span class="ac"><button class="mini" data-about="p:${i}">Profile</button><button class="mini" data-party="${i}">Show on map</button></span></div>`;
-  const src=i=>`<a href="${esc(S[i][1])}" target="_blank" rel="noopener">${esc(S[i][0])}</a>`;
-  return `<div class="story">
-<h2 class="sh">How a private investment reaches an advisor's client</h2>
-<p class="slede">A step-by-step map of the work behind one investment in a private fund or startup deal, from finding it to reporting on it, with who does each step and where it gets stuck. It's for people who build for advisors, fund managers and their clients.</p>
-<div class="ovcta"><button class="pri big" data-full="1">Open the map &rarr;</button><button data-built="1" aria-haspopup="dialog">How I built this</button></div>
-<h3 class="ph">Three things the map shows</h3>
-<div class="scards">
-<div class="scard"><h3>Most steps pass work between firms</h3>
-<p>${nHO} of ${nSteps} steps start with a hand-off between the investor, the advisor, the fund and the custodian.</p>
-<button class="mini" data-full="1">See the steps</button></div>
-<div class="scard"><h3>Big platforms cover the funds they list <span class="lab jd">Judgment</span></h3>
-<p>Parts of this work already run on iCapital, CAIS and similar platforms, for the funds they list.</p>
-<button class="mini" data-per="prod">See who serves each step</button></div>
-<div class="scard gapc"><h3>Off those platforms, many steps have no provider</h3>
-<p>${off.length} of ${nSteps} steps have no provider outside the big platforms, and ${offHi.length} of them carry a high-pain point.</p>
-<button class="mini" data-offmap="1">See where coverage stops</button></div>
-</div>
-<h3 class="ph">Or open the map for your role</h3>
-<div class="rcards" id="pcs">${Object.entries(PER).map(([k,p])=>`<button class="rcard" data-per="${k}"><span class="pn">${esc(p.n)}</span><span class="pd">${esc(p.d)}</span></button>`).join("")}</div>
-<details class="more"><summary>More about the map</summary>
-<h3>What the smooth version looks like <span class="lab jd">Judgment</span></h3>
-<ol class="flow"><li><b>1</b><span>The advisor picks a fund and confirms the client qualifies.</span></li><li><b>2</b><span>The subscription documents fill from data the RIA already holds, and the client e-signs once.</span></li><li><b>3</b><span>The sponsor accepts, the custodian wires the money and books the position.</span></li><li><b>4</b><span>Capital calls and distributions arrive as data, get checked, and move cash on time.</span></li><li><b>5</b><span>Values and tax documents flow into reporting, billing and the client's CPA.</span></li></ol>
-<p class="note">Scale of the biggest platform: iCapital reported $300.6B of alternative platform assets across 3,300+ wealth firms as of January 31, 2026. (${src(14)})</p>
-<div class="ovg">
-<div>
-<h3>Who's involved</h3><div class="pcards">${L.map((l,i)=>pc(i,l[0],l[1],`Runs ${P.reduce((a,p)=>a+p.st.filter(s=>s.l===i).length,0)} steps.`,pcol(i))).join("")}${pc(4,GK.n,"Consultants, OCIOs and placement agents who decide which funds get through",`Weighs in on ${Object.keys(GK.t).length} steps.`,"var(--p4)",1)}</div>
-<h3>Different deals, different buyers</h3><p>A fund that calls capital over years works differently from one you can buy into monthly, and a wirehouse finds deals differently from an angel group. The Structure and Channel filters show how the map changes for each.</p>
-</div><div>
-<h3>What's on the map</h3><div class="stats"><div><b>${P.length}</b>processes</div><div><b>${nSteps}</b>steps</div><div><b>${nPain}</b>pain points</div><div><b>${Object.keys(C).length}</b>problem areas</div><div><b>${PL.length-PTYPES.length}</b>named providers, plus ${PTYPES.length} provider types</div><div><b>${nGap}</b>open questions</div></div>
-<h3>What's changing the market</h3><p class="note">Rule changes and industry shifts that make these problems bigger or easier to solve. Click one for detail.</p><div>${F.map((f,i)=>`<button class="mini" data-about="f:${i}">${esc(FSHORT[i])}</button>`).join("")}</div>
-<h3>How solid is this</h3><p>${(()=>{const a=all.flatMap(x=>x.st.p),s=a.filter(x=>typeof x.e==="number").length;return `${s} of ${a.length} pain points rest on a dated public source. The other ${a.length-s} are my judgment, which means reasoning without direct evidence yet. Open questions are left open, with no guesses. Switch Color to Evidence to see which is which on the map.`})()}</p><div><button class="mini" data-view="gaps">Open questions</button><button class="mini" data-view="sources">Sources</button></div>
+function introHTML(){
+  return `<div class="inw"><div class="inl">
+<p class="ilab" id="introl">How to use this map<button class="itog" data-introt="1" aria-expanded="true" aria-controls="intro" aria-label="Collapse the intro" title="Collapse the intro"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 10l4.5-4.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>
+<p class="ilede">Follow a private market deal from start to finish, and see who does each step, which tools serve it, where it gets stuck, and where no tool serves it yet.</p>
+<p class="ifor">It's for advisors, fund managers and the people who build tools for them.</p>
+<ol class="vsteps isteps"><li>Read each row left to right, from the first step to the last.</li><li>Click a step to see who owns it and where it gets stuck.</li><li>Use the filters below to narrow the map, and Reset to clear them.</li><li>Turn on Pain points to see where each kind of problem shows up, with its steps lit on the map.</li></ol>
+</div><div class="inr">
+<div class="ient"><p class="ih">View by role</p><div class="irole">${Object.entries(PER).map(([k,p])=>`<button class="rcard" data-per="${k}" aria-pressed="false"><span class="pn">${esc(p.n)}</span><span class="pd">${esc(p.d)}</span></button>`).join("")}</div></div>
+<div class="ient two"><div><p class="ih">Filter by fund type</p><button class="ipick" data-dd2="str">Drawdown, evergreen, direct or tokenised <span aria-hidden="true">&#9662;</span></button></div>
+<div><p class="ih">Who's buying</p><button class="ipick" data-dd2="chan">Wirehouse, independent RIA, family office or angel group <span aria-hidden="true">&#9662;</span></button></div></div>
 </div></div>
-</details>
-${FOOT}
-</div>`;
+<button class="ibar" data-introt="1" aria-expanded="false" aria-controls="intro" aria-label="Expand the intro: How to use this map" title="Expand the intro"><span class="ilab">How to use this map</span><span class="ibx"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 10l4.5-4.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`;
 }
-const FOOT=`<footer class="foot">Built by <a class="fli" href="https://linkedin.com/in/bilaal" target="_blank" rel="noopener">Bilaal Ahmed</a> from public information with AI assistance, December 2026.</footer>`;
+const FOOT=`<footer class="foot">Built by <a class="fli" href="https://linkedin.com/in/bilaal" target="_blank" rel="noopener">Bilaal Ahmed</a> from public information with AI assistance, December 2026. <button class="fbuilt" data-built="1" aria-haspopup="dialog">How I built this</button> <span aria-hidden="true">&middot;</span> <button class="fbuilt" data-view="sources">Sources</button></footer>`;
 /* role views: each sets highlights on the process map */
 const PER={
-ria:{n:"Advisor or RIA operations",d:"Which steps land on the RIA, and where work passes to sponsors and custodians.",v:"the RIA's steps lit and its hand-offs dashed",rec:["cov"],go:()=>{hl={k:"p",v:1}}},
-gp:{n:"Fund manager or sponsor",d:"How a sponsor raises from RIAs, and the steps it runs once clients are in.",v:"the sponsor's steps lit and its hand-offs dashed",rec:[],go:()=>{hl={k:"p",v:2}}},
-prod:{n:"Product and engineering",d:"Who serves each step today, and where coverage stops off the big platforms.",v:"providers named on each step, off-platform only",rec:["cov"],go:()=>{showPl=true;offOnly=true}}};
+ria:{n:"Advisor or RIA",d:"Key RIA responsibilities and handoffs.",v:"the RIA's steps lit and its hand-offs dashed",rec:["cov"],go:()=>{hl={k:"p",v:1}}},
+gp:{n:"Fund manager",d:"Key fund manager responsibilities and handoffs.",v:"the sponsor's steps lit and its hand-offs dashed",rec:[],go:()=>{hl={k:"p",v:2}}},
+prod:{n:"Product builder",d:"Which tools serve each step, and where none do.",v:"providers named on each step, off-platform only",rec:["cov"],go:()=>{showPl=true;offOnly=true}}};
 let per=null;
-function clearPer(){per=null;$("#pbn").hidden=true;document.querySelectorAll("[role=tab]").forEach(t=>{t.classList.remove("rec");t.removeAttribute("title")});sizeTop()}
+function clearPer(){per=null;$("#pbn").hidden=true;sizeTop()}
 function usePer(k){const p=PER[k];sel=null;colorBy="pain";hl=null;lensS=null;lensC=null;showPl=false;offOnly=false;p.go();per=k;
-  $("#pbt").innerHTML=`Viewing as <b>${esc(p.n)}</b>: ${esc(p.v)}.${p.rec.length?" Suggested tabs are marked with a dot.":""}`;$("#pbn").hidden=false;
-  document.querySelectorAll("[role=tab]").forEach(t=>{const on=p.rec.includes(t.dataset.tab);t.classList.toggle("rec",on);on?t.setAttribute("title","Suggested for this view"):t.removeAttribute("title")});
+  $("#pbt").innerHTML=`Viewing as <b>${esc(p.n)}</b>: ${esc(p.v)}.`;$("#pbn").hidden=false;
   setView("map");renderGrid();update()}
 function build(){
   $("#bar2").innerHTML=barHTML();
-  $("#ov").innerHTML=ovHTML();
-  $("#cov").innerHTML=covHTML();
+  $("#intro").innerHTML=introHTML();
+  $("#pp").innerHTML=ppHTML();
+  $("#foot").innerHTML=FOOT;
   renderGrid();
 }
 function gridHTML(pm){
   const B=b=>`--b:var(--p${b})`;let g="";
   P.forEach((pr,pi)=>{
-    g+=`<button class="plab" data-proc="${pi}" aria-pressed="false" style="grid-row:${pi+1};grid-column:1"><span class="pn">${esc(pr.n)}</span><span class="pk">${esc(pr.k)} &middot; ${pr.st.length} steps, ${hoCount(pr)} hand-offs</span></button>`;
+    g+=`<div class="prow${openRows.has(pi)?" open":""}" data-row="${pi}"><button class="plab" data-proc="${pi}" aria-pressed="false" aria-expanded="${openRows.has(pi)}" style="grid-row:${pi+1};grid-column:1"><span class="pn">${esc(pr.n)}</span><span class="pk">${esc(pr.k)} &middot; ${pr.st.length} steps, ${hoCount(pr)} hand-offs</span><span class="plc"></span><span class="chev" aria-hidden="true"></span></button>`;
     pr.st.forEach((st,si)=>{
       const sv=sevOf(st),ho=isHO(pr,si),key=pr.id+":"+si,sa=strAt(lensS!==null?STR[lensS]:null,key),ct=lensC!==null?CH[lensC].t[key]:null;let extra="",lc="";
       if(sa&&sa.x==="na")lc+=" na";if(ct)lc+=" chm";
@@ -1073,9 +1255,10 @@ function gridHTML(pm){
       if(pm){const ps=playersAt(pi,si,offOnly);
         extra=`<span class="pls">${ps.length?`<span class="pc ${ps[0].t}" style="${B(ps[0].b)}">${esc(ps[0].s)}</span>`+(ps.length>1?`<span class="more" aria-label="${ps.length-1} more players">+${ps.length-1}</span>`:""):`<span class="nop">${offOnly?"No off-platform player":"No player found"}</span>`}</span>`}
       const wt=wTier(wOf(st)),ev=evOf(st);lc+=` w${wt} ev-${ev}`;
-      g+=`<div class="cell${ho?" ho":""}${si>0?" fl":""}" style="grid-row:${pi+1};grid-column:${si+2}"><button class="tile ${sv}${lc}" data-tile="${pi}-${si}" title="${esc(st.t)}${ct?" | "+esc(CH[lensC].n)+": "+esc(ct):sa&&sa.t?" | "+esc(STR[lensS].n)+": "+esc(sa.t):""}" aria-label="${esc(pr.n)}, step ${si+1}: ${esc(st.t)}, ${esc(L[st.l][0])}, ${st.p.length} pain points, weight ${WTN[wt].toLowerCase()}${ho?", hand-off":""}"><span class="tg"><i style="background:${pcol(st.l)}"></i>${esc(L[st.l][0])}${GK.t[key]?`<b class="gkm" aria-label="gatekeepers involved"></b>`:""}${st.match?`<span class="mtag">Match</span>`:""}</span><span class="tt">${esc(st.t)}</span>${extra}${badge}</button></div>`;
+      const hod=ho?`<button class="hod" data-hod="${pi}-${si}" aria-label="${esc(L[pr.st[si-1].l][0])} hands off to ${esc(L[st.l][0])}" aria-expanded="false"><span class="hot" role="tooltip"><b>${esc(L[pr.st[si-1].l][0])} hands off to ${esc(L[st.l][0])}</b><span><i>From</i> ${esc(pr.st[si-1].t)}</span><span><i>To</i> ${esc(st.t)}</span></span></button>`:"";
+      g+=`<div class="cell${ho?" ho":""}${si>0?" fl":""}" style="grid-row:${pi+1};grid-column:${si+2}">${hod}${si===pr.st.length-1?'<span class="ecap" aria-hidden="true"></span>':""}<button class="tile ${sv}${lc}${GK.t[key]?" gk":""}" data-pt="${st.l}" data-tile="${pi}-${si}" title="${esc(st.t)}${ct?" | "+esc(CH[lensC].n)+": "+esc(ct):sa&&sa.t?" | "+esc(STR[lensS].n)+": "+esc(sa.t):""}" aria-label="${esc(pr.n)}, step ${si+1}: ${esc(st.t)}, ${esc(L[st.l][0])}, ${st.p.length} pain points, weight ${WTN[wt].toLowerCase()}${ho?", hand-off":""}"><span class="tg"><i style="background:${pcol(st.l)}"></i>${esc(L[st.l][0])}${GK.t[key]?`<b class="gkm" aria-label="gatekeepers involved"></b>`:""}${st.match?`<span class="mtag">Match</span>`:""}</span><span class="tt">${esc(st.t)}</span>${extra}${badge}</button></div>`;
     });
-    if(pr.st.length<8)g+=`<div class="endm" style="grid-row:${pi+1};grid-column:${pr.st.length+2}">End</div>`;
+    g+=`<button class="pabout" data-proc="${pi}">About this process</button></div>`;
   });
   return g;
 }
@@ -1096,7 +1279,7 @@ function lensTileHTML(key){
 function matchHTML(m){
   return `<h3>Right investor, right deal</h3><div class="mtch"><div class="side"><b>Investor side</b>${m.inv.map(x=>`<div><i>${esc(x[0])}</i>${esc(x[1])}</div>`).join("")}</div><div class="side"><b>Deal side</b>${m.deal.map(x=>`<div><i>${esc(x[0])}</i>${esc(x[1])}</div>`).join("")}</div></div>
 <h3>Where they don't line up today</h3><ul class="mm">${m.meet.map(x=>`<li><span class="pair">${esc(x[0])} <span aria-hidden="true">&harr;</span> ${esc(x[1])}</span><span class="gp">Gap</span> ${esc(x[2])} ${x[3].map(c=>`<button class="mini" data-cat="${c}">${c}. ${esc(SHORT[c])}</button>`).join("")}</li>`).join("")}</ul>
-${m.gaps.map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}`;
+${m.gaps.map(x=>`<div class="gap">${esc(x)}</div>`).join("")}`;
 }
 function vLens(){
   let h=`<div class="kick">Lens</div>`;
@@ -1104,29 +1287,26 @@ function vLens(){
   if(lensS!==null){const s=STR[lensS];const list=(o,x)=>Object.keys(o).map(k=>{const[id,si]=k.split(":");const pi=P.findIndex(p=>p.id===id);return `<li><button class="lkb" data-tile="${pi}-${si}"><span class="sb ${x}">${x==="up"?"&#9650;":"&#9660;"}</span> ${esc(P[pi].st[+si].t)}<small>${esc(P[pi].n)}. ${esc(o[k])}</small></button></li>`}).join("");
     h+=`<h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><p><b>Asset classes:</b> ${esc(s.a)}.</p><p>${esc(s.note)}</p>
 ${Object.keys(s.up).length?`<h3>Heavier</h3><ul class="lk">${list(s.up,"up")}</ul>`:""}${Object.keys(s.dn).length?`<h3>Lighter</h3><ul class="lk">${list(s.dn,"dn")}</ul>`:""}
-${s.gap?`<div class="gap"><b>Gap.</b> ${esc(s.gap)}</div>`:""}<p class="note">Faded steps don't apply to this structure. Pain colors stay as on the base map. Marks are judgment unless a source is shown on the step.</p>`}
+${s.gap?`<div class="gap">${esc(s.gap)}</div>`:""}<p class="note">Faded steps don't apply to this structure. Pain colors stay as on the base map. Marks are judgment unless a source is shown on the step.</p>`}
   if(lensC!==null){const c=CH[lensC];
     h+=`<h2>${esc(c.n)}</h2><p>${esc(c.d)}</p>${c.claim?`<div class="tens"><b>Claim, not shown</b>${esc(c.claim)}</div>`:""}
 <h3>How sourcing and access read</h3><ul class="lk">${Object.keys(c.t).map(k=>{const[id,si]=k.split(":");const pi=P.findIndex(p=>p.id===id);return `<li><button class="lkb" data-tile="${pi}-${si}">${esc(P[pi].st[+si].t)}<small>${esc(c.t[k])}</small></button></li>`}).join("")}</ul>
-<div class="gap"><b>Gap.</b> ${esc(LENSGAP)}</div>`}
+<div class="gap">${esc(LENSGAP)}</div>`}
   return h;
 }
-function covHTML(){
+function ppHTML(){
   const ks=Object.keys(C);
   const cnt=(k,pr)=>pr.st.reduce((n,s)=>n+s.p.filter(p=>p.c.includes(k)).length,0);
-  let t=`<table class="mx"><thead><tr><th>Category</th>${P.map((pr,pi)=>`<th scope="col"><button class="mini" data-proc="${pi}" data-tostep="1">${esc(pr.n)}</button></th>`).join("")}<th>Total</th></tr></thead><tbody>`;
-  ks.forEach(k=>{let tot=0;
-    t+=`<tr><th scope="row"><button class="mini" data-cat="${k}">${k}. ${esc(SHORT[k])}</button></th>`;
-    P.forEach((pr,pi)=>{const n=cnt(k,pr);tot+=n;t+=n?`<td class="c${Math.min(n,4)}"><button data-mx="${k}|${pi}" aria-label="${esc(SHORT[k])} in ${esc(pr.n)}: ${n} pain points">${n}</button></td>`:`<td class="z">&middot;</td>`});
-    t+=`<td class="t">${tot}</td></tr>`});
+  const rows=ks.map(k=>{const per=P.map(pr=>cnt(k,pr));return {k,per,tot:per.reduce((a,b)=>a+b,0),np:per.filter(Boolean).length}}).sort((x,y)=>y.tot-x.tot||x.k.localeCompare(y.k));
   const np=P.reduce((a,p)=>a+p.st.reduce((b,s)=>b+s.p.length,0),0),nt=P.reduce((a,p)=>a+p.st.reduce((b,s)=>b+s.p.reduce((c,x)=>c+x.c.length,0),0),0);
-  return t+`</tbody></table><p class="note">One pain point can belong to more than one problem area, so the cells add up to ${nt} tags across ${np} pain points. Counts show where a problem area is logged, not how bad it is, and a low count can mean untested rather than absent.</p>${FOOT}`;
+  return `<div class="pph"><div><h2>Pain points by problem area</h2><p>Where each kind of problem shows up across the processes. The step colors on the map show each step's own pain; this panel adds it up by problem area. Pick one to light its steps on the map below.</p></div><button class="ix" data-pp="1" aria-label="Close Pain points" title="Close Pain points">&times;</button></div>
+<div class="ppc">${rows.map(r=>`<button class="ppcard" data-ppc="${r.k}" aria-pressed="false"><span class="ppn"><b>${r.k}</b> ${esc(SHORT[r.k])}</span><span class="ppm">${r.tot} pain points in ${r.np} ${r.np===1?"process":"processes"}</span><span class="pps" aria-hidden="true">${r.per.map((n,pi)=>`<i class="c${Math.min(n,4)}" title="${esc(P[pi].n)}: ${n}">${n||""}</i>`).join("")}</span></button>`).join("")}</div>
+<p class="note">Each row of squares follows the map's nine processes, top to bottom, with the number of pain points in each. One pain point can belong to more than one problem area, so the counts add up to ${nt} tags across ${np} pain points. Counts show where a problem area is logged, not how bad it is, and a low count can mean untested rather than absent.</p>`;
 }
-
-function gapsHTML(pr){return pr.g.map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}
+function gapsHTML(pr){return pr.g.map(x=>`<div class="gap">${esc(x)}</div>`).join("")}
 function vTile(pi,si){
   const pr=P[pi],st=pr.st[si],prev=si>0?pr.st[si-1]:null,next=si<pr.st.length-1?pr.st[si+1]:null;
-  let h=`<div class="kick">${esc(pr.n)} &middot; step ${si+1} of ${pr.st.length}</div><h2>${esc(st.t)}</h2>
+  let h=`<div class="kick"><button class="klink" data-proc="${pi}" title="See the whole process">${esc(pr.n)}</button> &middot; step ${si+1} of ${pr.st.length}</div><div class="sth"><h2>${esc(st.t)}</h2><span class="snav"><button data-tile="${pi}-${si-1}" ${prev?`aria-label="Previous step: ${esc(prev.t)}" title="Previous step: ${esc(prev.t)}"`:"disabled aria-label=\"No previous step\""}>&larr;</button><button data-tile="${pi}-${si+1}" ${next?`aria-label="Next step: ${esc(next.t)}" title="Next step: ${esc(next.t)}"`:"disabled aria-label=\"No next step\""}>&rarr;</button></span></div>
 <span class="ptag"><i style="background:${pcol(st.l)}"></i>${esc(L[st.l][0])} owns this step</span>
 <div class="evb"><div><b>Pain weight</b><span class="big">${WTN[wTier(wOf(st))]}</span><small>Score ${wOf(st)}</small></div><div><b>Evidence</b><span class="big">${st.p.length?`${nSrc(st)} of ${st.p.length}`:"None"}</span><small>${st.p.length?"pain points with a dated public source":"no pain logged"}</small></div></div>
 <p>${esc(st.d)}</p>`;
@@ -1140,10 +1320,9 @@ function vTile(pi,si){
   st.p.forEach((p,i)=>{h+=`<details class="pain"${i===0?" open":""}><summary><span class="sev ${p.s}">${SEVN[p.s]}</span><span>${esc(p.t)}</span></summary><div class="body"><p>${esc(p.w)}</p><div>${p.c.map(c=>`<button class="mini" data-cat="${c}">${c}. ${esc(SHORT[c])}</button>`).join("")}</div><div class="ev">${evid(p.e)}</div></div></details>`});
   if(st.match)h+=matchHTML(st.match);
   const ps=playersAt(pi,si,false);
-  h+=`<h3>Players on this step (${ps.length})</h3>`+(ps.length?`<ul class="lk">${ps.map(p=>`<li><button class="lkb" data-player="${PL.indexOf(p)}"><span class="pc ${p.t}" style="--b:var(--p${p.b})">${esc(p.s)}</span> ${TN[p.t]}<small>Sells to ${BN[p.b]}. ${ON[p.o]}.</small></button></li>`).join("")}</ul>`:`<div class="gap"><b>Gap.</b> No platform or service provider found covering this step. Either the work is manual or a player exists that this map hasn't found.</div>`);
+  h+=`<h3>Players on this step (${ps.length})</h3>`+(ps.length?`<ul class="lk">${ps.map(p=>`<li><button class="lkb" data-player="${PL.indexOf(p)}"><span class="pc ${p.t}" style="--b:var(--p${p.b})">${esc(p.s)}</span> ${TN[p.t]}<small>Sells to ${BN[p.b]}. ${ON[p.o]}.</small></button></li>`).join("")}</ul>`:`<div class="gap">No platform or service provider found covering this step. Either the work is manual or a player exists that this map hasn't found.</div>`);
   h+=`<h3>Who solves it today (whole process)</h3><p>${esc(W[pr.id])}</p><p class="note">Named from market knowledge. Tiers and dated facts carry a source in each player's view.</p>
-<h3>Known gaps for this process</h3>${gapsHTML(pr)}
-<div class="navrow"><button data-tile="${pi}-${si-1}" ${prev?"":"disabled"}>&larr; Previous step</button><button data-tile="${pi}-${si+1}" ${next?"":"disabled"}>Next step &rarr;</button><button data-proc="${pi}">Whole process</button></div>`;
+<h3>Known gaps for this process</h3>${gapsHTML(pr)}`;
   return h;
 }
 function vProc(pi){
@@ -1192,7 +1371,7 @@ function vParty(l){
     return `<div class="kick">Party &middot; overlay</div><h2>Gatekeepers</h2><p class="note">${esc(GK.d)}. Placement agents and consultants also appear as players, which is about who sells the service. Here they're a party, which is about the role they play.</p>
 ${profHTML(4)}<h3>What it touches</h3>${touchHTML(steps)}
 <h3>Where they sit, step by step</h3><ul class="lk">${steps.map(([pi,si])=>{const g=GK.t[P[pi].id+":"+si];return `<li><button class="lkb" data-tile="${pi}-${si}">${esc(g[0])}<small>${esc(P[pi].n)}, step ${si+1}: ${esc(P[pi].st[si].t)}. Works for the ${esc(g[2])}. ${esc(g[1])}</small></button></li>`}).join("")}</ul>
-<h3>Known gaps</h3>${pf.gaps.map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}`;
+<h3>Known gaps</h3>${pf.gaps.map(x=>`<div class="gap">${esc(x)}</div>`).join("")}`;
   }
   let rows="";const steps=[];
   P.forEach((pr,pi)=>{const mine=pr.st.map((s,si)=>[s,si]).filter(([s])=>s.l===l);if(!mine.length)return;mine.forEach(([s,si])=>steps.push([pi,si]));
@@ -1201,24 +1380,32 @@ ${profHTML(4)}<h3>What it touches</h3>${touchHTML(steps)}
   return `<div class="kick">Party &middot; ${esc(L[l][1])}</div><h2>${esc(L[l][0])}</h2>
 ${profHTML(l)}<h3>What it touches</h3>${touchHTML(steps)}
 <h3>Steps and hand-offs by process</h3><p class="note">Lit tiles are the steps it owns. Dashed tiles are where work changes hands.</p><ul class="lk">${rows}</ul>
-<h3>Known gaps</h3>${pf.gaps.map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}
+<h3>Known gaps</h3>${pf.gaps.map(x=>`<div class="gap">${esc(x)}</div>`).join("")}
 <p class="note">Profile written from public information and market knowledge. Treat it as a hypothesis to test with people in the role.</p>`;
 }
+const DEPS=[
+["Eligibility before access","an investor's accreditation check has to clear before they can see or subscribe to a deal."],
+["Custody before purchase","an off-platform asset needs the custodian to accept it, or another custody route, before the RIA can place it."],
+["Subscription before funding","a capital call can only be funded once the subscription and KYC have cleared with the sponsor or administrator."],
+["Statements before reporting","the RIA's performance reports wait on the administrator's capital account statements, which often lag a quarter."],
+["Valuation before billing","advisory fees on alts need a current value, so billing waits on the sponsor's valuation."],
+["K-1s before tax filing","the investor's taxes wait on the fund's K-1s."]];
 function vGaps(){
-  return `<div class="kick">Open questions</div><h2>What isn't known yet</h2><p>Each one stays open until someone in the market can answer it. I didn't fill any of them with a guess.</p>
-<h3>Across the map</h3>${GAPS.map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}
-<h3>Lenses</h3>${[LENSGAP,STR[3].gap,CH[0].claim].map(x=>`<div class="gap"><b>Gap.</b> ${esc(x)}</div>`).join("")}
+  return `<div class="kick">Open questions</div><h2>What isn't known yet</h2><p>Each stays open until someone in the field answers it.</p>
+<h3>Across the map</h3>${GAPS.map(x=>`<div class="gap">${esc(x)}</div>`).join("")}
+<h3>Lenses</h3>${[LENSGAP,STR[3].gap,CH[0].claim].map(x=>`<div class="gap">${esc(x)}</div>`).join("")}
+<h3>Dependencies to map</h3><p class="note">These are links between steps that the map doesn't show yet. All six are my judgment, with no direct source.</p>${DEPS.map(([a,b])=>`<div class="gap"><b>${esc(a)}:</b> ${esc(b)}</div>`).join("")}
 ${P.map((pr,pi)=>`<h3><button class="mini" data-proc="${pi}" style="font-size:12px">${esc(pr.n)}</button></h3>${gapsHTML(pr)}`).join("")}`;
 }
 function vSources(){
-  return `<div class="kick">Sources</div><h2>Dated facts and where they come from</h2><p class="note">Checked December 14, 2026. Anything not listed here is judgment or how the plumbing works.</p><ol class="src">${S.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("")}</ol>`;
+  return `<div class="kick">About this map</div><h2 class="srch">Sources <small>Checked Dec 14, 2026</small></h2><ol class="src">${S.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("")}</ol>`;
 }
 function vPlayer(i){
   const p=PL[i];const steps=[];P.forEach((pr,pi)=>pr.st.forEach((st,si)=>{if(p.v.includes(pr.id+":"+si))steps.push([pi,si])}));
   return `<div class="kick">Player &middot; sells to ${BN[p.b]}</div><h2>${esc(p.n)}</h2>
 <p><span class="pc ${p.t}" style="--b:var(--p${p.b})">${TN[p.t]}</span> &nbsp;<span class="note">${ON[p.o]}</span></p>
 <p>${esc(p.what)}</p>
-<h3>What the tier rests on</h3>${p.t==="g"?`<div class="gap"><b>Gap.</b> ${esc(p.why)}</div>`:`<p>${esc(p.why)}</p>`}
+<h3>What the tier rests on</h3>${p.t==="g"?`<div class="gap">${esc(p.why)}</div>`:`<p>${esc(p.why)}</p>`}
 ${p.e.length?`<ol class="src">${p.e.map(e=>`<li><a href="${esc(S[e][1])}" target="_blank" rel="noopener">${esc(S[e][0])}</a></li>`).join("")}</ol>`:""}
 <h3>Steps it covers (${steps.length})</h3><ul class="lk">${steps.map(([pi,si])=>`<li><button class="lkb" data-tile="${pi}-${si}">${esc(P[pi].st[si].t)}<small>${esc(P[pi].n)}, step ${si+1}</small></button></li>`).join("")}</ul>
 <p class="note">Tiers compare public scale figures (assets on platform, client counts, funding, acquisitions). Real market share is private, so a tier is a reading of public facts, not a measured share.</p>`;
@@ -1227,13 +1414,17 @@ function renderGrid(){
   const g=$("#grid");g.classList.toggle("players",showPl);g.innerHTML=gridHTML(showPl);
   g.setAttribute("aria-label",showPl?"Process map with the players on each step":"Process map: processes as rows of steps");
 }
-const VDESC={start:["Start","What this map covers, where the work stands today, and a view for your role."],
-  map:["Process map","Each row is one process, read left to right from first step to last. Each tile is a step, colored by how much pain it carries and tagged with who does it. Click a step for detail."],
-  cov:["Coverage","How often each problem area shows up in each process. Darker cells mean more pain points logged. Click a cell to see those steps on the map."]};
-function setView(v){
-  view=v;$("#vdesc").innerHTML=`<b>${VDESC[v][0]}.</b> ${VDESC[v][1]}`;["start","map","cov"].forEach(x=>{const t=$("#tab-"+x);t.setAttribute("aria-selected",String(x===v));t.tabIndex=x===v?0:-1});
-  $("#ov").hidden=v!=="start";if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);document.body.dataset.view=v;sizeTop();$("#grid").hidden=v!=="map";$("#cov").hidden=v!=="cov";
-}
+let introOn=true,ppOn=false,openRows=new Set(),lastHL="";
+const mob=()=>!!(window.matchMedia&&window.matchMedia("(max-width:760px)").matches);
+function renderVdesc(){$("#vdesc").innerHTML="";$("#vdesc").hidden=true}
+function setIntro(on,save){introOn=on;const i=$("#intro");i.classList.toggle("col",!on);renderVdesc();if(save){try{localStorage.setItem("altsmap_intro",on?"open":"closed")}catch(e){}}sizeTop()}
+function setPP(on){ppOn=on;$("#pp").hidden=!on;document.querySelectorAll("[data-pp]").forEach(b=>{if(!b.closest("#pp"))b.setAttribute("aria-pressed",String(on))});
+  if(!on&&hl&&hl.k==="c"){hl=null;if(sel&&sel.k==="c")sel=null}
+  const h=on?"#pain":"";if(location.hash!==h)history.replaceState(null,"",location.pathname+location.search+h);sizeTop()}
+function setSheet(on){document.body.classList.toggle("sheet",on);$("#shbd").hidden=!on;if(on){const f=$("#bar2 .shdone");if(f)f.focus()}else{closeDD(false);const m=$("#mbar [data-sheet]");if(m)m.focus()}}
+function setTheme(t,save){const r=document.documentElement;if(t==="dark")r.dataset.theme="dark";else delete r.dataset.theme;const b=$("#thbtn");if(b){const dk=t==="dark";b.setAttribute("aria-pressed",String(dk));b.innerHTML=dk?'<span aria-hidden="true">&#9728;</span> Light':'<span aria-hidden="true">&#9790;</span> Dark';b.setAttribute("aria-label",dk?"Switch to light background":"Switch to dark background")}
+  if(save){try{localStorage.setItem("altsmap_theme",t)}catch(e){}}}
+function setView(v){if(v==="cov")setPP(true);sizeTop()}
 function nActive(){return (hl?1:0)+(lensS!==null?1:0)+(lensC!==null?1:0)+(showPl?1:0)+(offOnly?1:0)}
 function ddVal(g){
   if(g==="cat")return hl&&hl.k==="c"?`${hl.v} ${SHORT[hl.v]}`:"";
@@ -1254,15 +1445,24 @@ function unsetG(g){
   renderGrid();
 }
 function applyHL(){
-  const grid=$("#grid");grid.classList.toggle("hl",!!hl);
+  const grid=$("#grid");grid.classList.toggle("hl",!!hl);grid.classList.toggle("hasel",!!sel&&sel.k==="t");
   let lit=0;const procs=new Set();
   grid.querySelectorAll(".tile").forEach(t=>{const[pi,si]=t.dataset.tile.split("-").map(Number);
     const L1=litTest(pi,si),E1=edgeTest(pi,si);t.classList.toggle("lit",L1);t.classList.toggle("edge",E1);
     if(L1){lit++;procs.add(pi)}
-    const on=!!sel&&sel.k==="t"&&sel.pi===pi&&sel.si===si;t.classList.toggle("sel",on);if(on)t.setAttribute("aria-current","true");else t.removeAttribute("aria-current")});
+    const on=!!sel&&sel.k==="t"&&sel.pi===pi&&sel.si===si;t.classList.toggle("sel",on);t.parentNode.classList.toggle("selc",on);if(on)t.setAttribute("aria-current","true");else t.removeAttribute("aria-current")});
   grid.querySelectorAll(".plab").forEach(b=>{const pi=+b.dataset.proc;
     b.classList.toggle("lit",!!hl&&(procs.has(pi)||(hl.k==="f"&&F[hl.v].p.includes(P[pi].id))));
     b.setAttribute("aria-pressed",String(!!sel&&(sel.k==="proc"||sel.k==="t")&&sel.pi===pi))});
+  const hk=hl?hl.k+":"+hl.v:"";
+  grid.querySelectorAll(".prow").forEach(r=>{const pi=+r.dataset.row,n=r.querySelectorAll(".tile.lit").length;r.querySelector(".plc").textContent=hl&&n?`${n} lit`:"";
+    if(hk!==lastHL&&hl&&mob()){if(n)openRows.add(pi);else openRows.delete(pi)}
+    const o=openRows.has(pi);r.classList.toggle("open",o);r.querySelector(".plab").setAttribute("aria-expanded",String(o))});
+  lastHL=hk;
+  document.querySelectorAll("[data-ppc]").forEach(b=>b.setAttribute("aria-pressed",String(!!hl&&hl.k==="c"&&hl.v===b.dataset.ppc)));
+  document.querySelectorAll(".oqb").forEach(b=>b.setAttribute("aria-pressed",String(!!sel&&sel.k==="v"&&sel.v==="gaps")));
+  {const hb=$("#helpbtn");if(hb)hb.setAttribute("aria-expanded",String(!!sel&&sel.k==="v"&&sel.v==="guide"))}
+  document.querySelectorAll("#intro [data-per]").forEach(b=>b.setAttribute("aria-pressed",String(per===b.dataset.per)));
   const fb=$("#bar2");
   fb.querySelectorAll("[data-cat]").forEach(b=>b.setAttribute("aria-pressed",String(!!hl&&hl.k==="c"&&hl.v===b.dataset.cat)));
   fb.querySelectorAll("[data-force]").forEach(b=>b.setAttribute("aria-pressed",String(!!hl&&hl.k==="f"&&hl.v===+b.dataset.force)));
@@ -1276,18 +1476,32 @@ function applyHL(){
   fb.querySelectorAll(".dd").forEach(d=>{const v=ddVal(d.dataset.g);d.classList.toggle("on",!!v&&d.dataset.g!=="cb");d.querySelector(".v").textContent=v;
     const n=d.querySelector(".ddb").firstChild.textContent;d.querySelector(".ddb").setAttribute("aria-label",v?`${n} filter: ${v}`:`${n} filter`)});
   const n=nActive();let s="";
-  if(!n)s=`<span class="hint">${view==="cov"?"Coverage shows the whole map. Filters apply to the process map.":"Pick a filter to light the map, or click any step for its detail."}</span>`;
+  if(!n)s="";
   else if(view==="map"){if(hl)s+=`<span class="lit-note">${lit} steps lit in ${procs.size} processes.</span>`;s+=`<span class="lensnote">${lensNote()}</span>`}
-  else s=`<span class="hint">Filters show on the process map. <button class="mini" data-tab="map">Go to the map</button></span>`;
   if(view==="map"&&colorBy!=="pain")s=(colorBy==="weight"?`<span class="cleg"><i class="w3"></i>Heavy<i class="w2"></i>Moderate<i class="w1"></i>Light<i class="w0"></i>None</span>`:`<span class="cleg"><i class="ev-s"></i>Has a public source<i class="ev-j"></i>Judgment only<i class="w0"></i>No pain logged</span>`)+s;
-  $("#fstat").innerHTML=s;$("#resetb").hidden=!n;
+  $("#fstat").innerHTML=s;{const rb=$("#resetb"),can=!!(n||colorBy!=="pain"||per);rb.disabled=!can;rb.title=can?"Clear filters, role and color":"Nothing to reset yet"}
+  $("#mcnt").textContent=n?` (${n})`:"";$("#mstat").textContent=hl?`${lit} steps lit`:"";
   sizeTop();
 }
+function vGuide(){
+  const T=(c,s,t)=>`<span class="t ${c}"${s?` style="${s}"`:""}>${t||"Step"}</span>`;
+  const R=(ic,lab,gh)=>`<div class="kl"${gh?` data-gh="${gh}" tabindex="0"`:""}><span class="ki">${ic}</span><span class="kt">${lab}</span></div>`;
+  const sq=c=>`<i class="sq" style="background:${c}"></i>`;
+  const sec=(h,rows)=>`<section class="ksec"><h3>${h}</h3>${rows.join("")}</section>`;
+  return `<div class="kick">Key</div><h2>What the colors and marks mean</h2><p class="note gnote">Point at an item to see it on the map.</p><div class="kgrid gkey">
+${sec("Steps",[R(T("h"),"High pain","h"),R(T("m"),"Medium pain","m"),R(T("n"),"No pain logged","n"),R(`<span class="dot"></span>`,"Hand-off to another party","ho"),R(T("sl"),"Selected step"),R(`<span class="lab mt">Match</span>`,"Matching step")])}
+${sec("Parties",[...L.map((p,i)=>R(sq(`var(--p${i})`),esc(p[0]),"p"+i)),R(`<span class="dia"></span>`,"Gatekeepers sit in this step","gk")])}
+${sec("Highlights and lenses",[R(T("lt"),"Lit by a filter"),R(T("ed"),"Where a party hands off"),R(T("na"),"Doesn't apply to the structure"),R(`<b class="tri up">&#9650;</b><b class="tri dn">&#9660;</b>`,"Heavier or lighter for the structure"),R(T("ol"),"Reads differently for the channel")])}
+${sec("Color: pain weight",[R(T("","background:var(--red);color:#fff"),"Heavy","w3"),R(T("","background:var(--redbg);border-left:4px solid var(--red)"),"Moderate","w2"),R(T("","border-left:4px solid color-mix(in srgb,var(--red) 40%,transparent)"),"Light","w1")])}
+${sec("Color: evidence",[R(T("","background:var(--evbg);border-left:4px solid var(--p4)"),"Has a dated public source","ev-s"),R(T("","background:repeating-linear-gradient(135deg,var(--card) 0 6px,var(--panel) 6px 9px);border-left:4px solid var(--mut)"),"Judgment only","ev-j")])}
+${sec("Players",[R(`<span class="pc d" style="--b:var(--p1)">Name</span>`,"Dominant"),R(`<span class="pc e" style="--b:var(--p1)">Name</span>`,"Established"),R(`<span class="pc n" style="--b:var(--p1)">Name</span>`,"Niche"),R(`<span class="pc g">Name</span>`,"Tier not backed by public data"),R(`<span class="lab gp">Gap</span>`,"Unknown, not guessed"),R(sq("var(--p1)"),"Sells to RIAs"),R(sq("var(--p2)"),"Sells to GPs or admins"),R(sq("var(--p0)"),"Sells to investors")])}
+</div><p class="note gfoot"><kbd>Esc</kbd> closes this panel. <kbd>?</kbd> opens it again.</p>`;
+}
 function renderDrawer(){
-  const d=$("#drawer");
+  const d=$("#drawer");if(!(sel&&sel.k==="v"&&sel.v==="guide"))setGH("");
   if(!sel){d.hidden=true;return}
   let h;
-  if(sel.k==="v")h=({gaps:vGaps,sources:vSources,lens:vLens}[sel.v]||vGaps)();
+  if(sel.k==="v")h=({gaps:vGaps,sources:vSources,lens:vLens,guide:vGuide}[sel.v]||vGaps)();
   else if(sel.k==="t")h=vTile(sel.pi,sel.si);
   else if(sel.k==="proc")h=vProc(sel.pi);
   else if(sel.k==="c")h=vCat(sel.v);
@@ -1298,14 +1512,14 @@ function renderDrawer(){
   else if(sel.k==="h")h=vLensOne("h",sel.v);
   const m=h.match(/^<div class="kick">([\s\S]*?)<\/div>/);
   const kick=m?m[1]:"Detail";if(m)h=h.slice(m[0].length);
-  d.innerHTML=`<div class="dh"><div class="kick">${kick}</div><button class="dx" data-dx="1" aria-label="Close detail" title="Close (Esc)">&times;</button></div>`+h;
+  d.innerHTML=`<div class="dh"><button class="dback" data-dx="1">&larr; Back to the map</button><div class="kick">${kick}</div><button class="dx" data-dx="1" aria-label="Close detail" title="Close (Esc)">&times;</button></div>`+h;
   d.hidden=false;d.scrollTop=0;closeDD(false);
 }
 function vLensOne(k,i){const sS=lensS,sC=lensC;if(k==="s"){lensS=i;lensC=null}else{lensC=i;lensS=null}const h=vLens();lensS=sS;lensC=sC;return h}
 function update(){applyHL();renderDrawer()}
 function closeDrawer(){const f=sel&&sel.k==="t"?sel.pi+"-"+sel.si:null;sel=null;update();
   if(f){const t=document.querySelector(`.tile[data-tile="${f}"]`);if(t){t.focus();return}}}
-function sizeTop(){const r=document.documentElement.style,t=$("#top"),v=document.querySelector(".vrow"),b=$("#bar2");if(!t||!b)return;r.setProperty("--h1",t.offsetHeight+"px");r.setProperty("--h2",v.offsetHeight+"px");r.setProperty("--top",Math.max(0,b.getBoundingClientRect().bottom)+"px")}
+function sizeTop(){const r=document.documentElement.style,t=$("#top"),v=document.querySelector(".vrow"),b=$("#bar2");if(!t||!b)return;r.setProperty("--barh",b.offsetHeight+"px");r.setProperty("--gt",(t.offsetHeight+(introOn?0:$("#intro").offsetHeight)+b.offsetHeight+44)+"px")}
 addEventListener("resize",sizeTop);
 function resetAll(){if(per)clearPer();colorBy="pain";hl=null;lensS=null;lensC=null;offOnly=false;showPl=false;renderGrid();update()}
 /* filter dropdowns (non-modal), key and guide (modal) */
@@ -1314,34 +1528,49 @@ function openDD(g){closeDD(false);const d=document.querySelector(`.dd[data-g="${
   const f=d.querySelector('.fopt[aria-pressed=true],.sw[aria-pressed=true]')||d.querySelector(".ddm .fopt,.ddm .sw");if(f)f.focus()}
 function openDDg(){const m=document.querySelector(".ddm:not([hidden])");return m?m.closest(".dd"):null}
 function closeDD(back){const d=openDDg();if(!d)return;d.querySelector(".ddm").hidden=true;const b=d.querySelector(".ddb");b.setAttribute("aria-expanded","false");if(back)b.focus()}
-const OVB={help:"#helpbtn",key:"#keybtn",built:"#builtbtn"};
-function openOv(id){closeDD(false);const o=$("#"+id);ovFrom=document.activeElement;o.hidden=false;$(OVB[id]).setAttribute("aria-expanded","true");o.querySelector(".hx").focus()}
-function closeOv(){const o=["help","key","built"].map(x=>$("#"+x)).find(x=>!x.hidden);if(!o)return;o.hidden=true;$(OVB[o.id]).setAttribute("aria-expanded","false");
+const OVB={built:"#builtbtn"};
+function openOv(id){closeDD(false);const o=$("#"+id);ovFrom=document.activeElement;o.hidden=false;($(OVB[id])||{setAttribute(){}}).setAttribute("aria-expanded","true");o.querySelector(".hx").focus()}
+function closeOv(){const o=["built"].map(x=>$("#"+x)).find(x=>!x.hidden);if(!o)return;o.hidden=true;($(OVB[o.id])||{setAttribute(){}}).setAttribute("aria-expanded","false");
   if(o.id==="help"){try{localStorage.setItem("altsmap_help_seen","1")}catch(e){}}
-  if(ovFrom&&ovFrom!==document.body&&ovFrom.focus&&document.body.contains(ovFrom))ovFrom.focus();else $(OVB[o.id]).focus()}
-function openHelp(){openOv("help")}
-["help","key","built"].forEach(id=>$("#"+id).addEventListener("click",e=>{if(e.target.id===id||e.target.closest("[data-ovx]"))closeOv()}));
+  if(ovFrom&&ovFrom!==document.body&&ovFrom.focus&&document.body.contains(ovFrom))ovFrom.focus();else if($(OVB[o.id]))$(OVB[o.id]).focus()}
+function openGuide(){if(sel&&sel.k==="v"&&sel.v==="guide"){closeDrawer();return}closeDD(false);if(mob())setSheet(false);sel={k:"v",v:"guide"};update();const d=$("#drawer");if(d&&d.focus)d.focus()}
+/* guide: pointing at an item lights its part of the map */
+function setGH(k){const g=$("#grid");if(!g)return;if(k)g.dataset.gh=k;else delete g.dataset.gh}
+document.addEventListener("mouseover",e=>{const r=e.target.closest&&e.target.closest("#drawer [data-gh]");setGH(r?r.dataset.gh:"")});
+document.addEventListener("focusin",e=>{const r=e.target.closest&&e.target.closest("#drawer [data-gh]");setGH(r?r.dataset.gh:"")});
+["built"].forEach(id=>$("#"+id).addEventListener("click",e=>{if(e.target.id===id||e.target.closest("[data-ovx]"))closeOv()}));
 function toMap(){if(view!=="map")setView("map")}
 function setHL(k,v,inMenu){
   if(inMenu&&hl&&hl.k===k&&hl.v===v)hl=null;else hl={k,v};
   toMap();if(!inMenu)sel={k,v};update();
 }
+function hodOff(){document.querySelectorAll(".hod.on").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-expanded","false")})}
 document.addEventListener("click",e=>{
-  if(e.target.closest("#help,#key,#built"))return;
+  if(e.target.closest("#built"))return;
+  if(!e.target.closest(".hod"))hodOff();
+  if(e.target.closest("#shbd")){setSheet(false);return}
   const b=e.target.closest("button"),inDD=!!e.target.closest(".ddm"),inD=!!e.target.closest("#drawer"),od=openDDg();
   if(od&&!od.contains(e.target))closeDD(false);
   if(!b){if(!inD&&!inDD&&!e.target.closest("#bar2")&&sel)closeDrawer();return}
   if(b.disabled)return;const d=b.dataset;
+  if(d.hod){const on=b.getAttribute("aria-expanded")!=="true";hodOff();if(on){b.classList.add("on");b.setAttribute("aria-expanded","true")}return}
   if(d.dx){closeDrawer();return}
+  if(d.sheetx){setSheet(false);return}
+  if(d.sheet){setSheet(true);return}
+  if(d.pp){setPP(!ppOn);update();if(ppOn&&mob())setSheet(false);return}
+  if(d.ppc){const k=d.ppc;if(hl&&hl.k==="c"&&hl.v===k){hl=null;if(sel&&sel.k==="c")sel=null}else{hl={k:"c",v:k};if(!mob())sel={k:"c",v:k}}update();return}
+  if(d.introt){setIntro(!introOn,true);const f=document.querySelector(introOn?"#intro .itog":"#intro .ibar");if(f)f.focus();return}
+  if(d.themet){setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark",true);return}
+  if(b.classList.contains("plab")&&mob()){const pi=+d.proc;openRows.has(pi)?openRows.delete(pi):openRows.add(pi);update();return}
+  if(d.tools){clearPer();resetAll();closeDrawer();showPl=true;setView("map");renderGrid();update();return}
+  if(d.dd2){if(mob())setSheet(true);openDD(d.dd2);const bb=$("#bar2");if(!mob()&&bb.getBoundingClientRect().top<0&&bb.scrollIntoView)bb.scrollIntoView({block:"nearest"});return}
   if(d.dd){const was=od&&od.dataset.g===d.dd;was?closeDD(true):openDD(d.dd);return}
-  if(d.tab){setView(d.tab);if(d.tab!=="map"&&sel&&sel.k==="t")sel=null;update();if(b.getAttribute("role")==="tab")b.focus();return}
-  if(d.keyopen){openOv("key");return}
+  if(d.keyopen||d.help){openGuide();return}
   if(d.built){openOv("built");return}
   if(d.per){usePer(d.per);return}
-  if(d.pbc){setView("start");update();$("#ov").scrollTop=0;return}
-  if(d.pba||d.full){clearPer();resetAll();setView("map");update();return}
-  if(d.offmap){clearPer();resetAll();showPl=true;offOnly=true;setView("map");renderGrid();update();return}
-  if(d.help){openOv("help");return}
+  if(d.pbc){setIntro(true,true);window.scrollTo&&window.scrollTo(0,0);return}
+  if(d.pba||d.full){clearPer();resetAll();closeDrawer();setView("map");update();return}
+  if(d.offmap){clearPer();resetAll();closeDrawer();showPl=true;offOnly=true;setView("map");renderGrid();update();return}
   if(d.reset){resetAll();return}
   if(d.unset){const ddb=b.closest(".dd").querySelector(".ddb");unsetG(d.unset);closeDD(false);update();ddb.focus();return}
   if(d.about){const[k,v]=d.about.split(":");sel={k,v:k==="c"?v:+v};update();$("#drawer").focus();return}
@@ -1360,7 +1589,7 @@ document.addEventListener("click",e=>{
   if(d.pl){showPl=!showPl;if(!showPl)offOnly=false;toMap();renderGrid();update();return}
   if(d.off){offOnly=!offOnly;if(offOnly)showPl=true;toMap();renderGrid();update();return}
   if(d.lensview){sel={k:"v",v:"lens"};update();return}
-  if(d.view){sel={k:"v",v:d.view};update();return}
+  if(d.view){if(d.view==="gaps"&&sel&&sel.k==="v"&&sel.v==="gaps"){closeDrawer();return}if(mob())setSheet(false);sel={k:"v",v:d.view};update();return}
 });
 function moveTile(t,k){
   let[pi,si]=t.dataset.tile.split("-").map(Number);
@@ -1371,27 +1600,27 @@ function moveTile(t,k){
 function trap(e,box){const f=[...box.querySelectorAll("button,a,input")].filter(x=>!x.closest("[hidden]"));const i=f.indexOf(document.activeElement);
   if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}
 document.addEventListener("keydown",e=>{
-  const ov=["help","key","built"].map(x=>$("#"+x)).find(x=>!x.hidden);
+  const ov=["built"].map(x=>$("#"+x)).find(x=>!x.hidden);
   if(ov){if(e.key==="Escape"){e.preventDefault();closeOv()}else if(e.key==="Tab")trap(e,ov);return}
   const m=e.target.closest&&e.target.closest(".ddm");
   if(m&&(e.key==="ArrowDown"||e.key==="ArrowUp")){const f=[...m.querySelectorAll(".fopt,.sw")];let i=f.indexOf(e.target.closest(".fopt,.sw"));i=i<0?0:(i+(e.key==="ArrowDown"?1:-1)+f.length)%f.length;f[i].focus();e.preventDefault();return}
   const ddb=e.target.closest&&e.target.closest(".ddb");
   if(ddb&&e.key==="ArrowDown"){e.preventDefault();openDD(ddb.dataset.dd);return}
-  const tab=e.target.closest&&e.target.closest("[role=tab]");
-  if(tab&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){const ts=["start","map","cov"];let i=ts.indexOf(tab.dataset.tab)+(e.key==="ArrowRight"?1:-1);i=(i+3)%3;setView(ts[i]);update();$("#tab-"+ts[i]).focus();e.preventDefault();return}
   const t=e.target.closest&&e.target.closest(".tile");
   if(t&&/^Arrow/.test(e.key)){e.preventDefault();moveTile(t,e.key);return}
-  if(e.key==="?"&&!/input|textarea/i.test(e.target.tagName)){openOv("help");return}
+  if(e.key==="?"&&!/input|textarea/i.test(e.target.tagName)){openGuide();return}
   if(e.key!=="Escape")return;
   if(openDDg()){closeDD(true);return}
+  if(document.body.classList.contains("sheet")){setSheet(false);return}
   if(sel){closeDrawer();return}
   if(hl){hl=null;update();return}
   if(nActive()){resetAll()}
 });
 
 build();
-{const h=location.hash.slice(1);setView(["start","map","cov"].includes(h)?h:"start")}
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["start","map","cov"].includes(h)&&h!==view){setView(h);update()}});
+{let t="light",io="open";try{t=localStorage.getItem("altsmap_theme")||"light";io=localStorage.getItem("altsmap_intro")||"open"}catch(e){}setTheme(t,false);setIntro(io!=="closed",false)}
+{const h=location.hash.slice(1);if(h==="pain"||h==="cov")setPP(true)}
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if((h==="pain"||h==="cov")&&!ppOn){setPP(true);update()}});
 update();
 
 </script>
