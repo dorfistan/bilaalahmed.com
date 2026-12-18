@@ -7,6 +7,7 @@
 <title>Wealthtech Lagematrix: Accessing Alternatives | Bilaal Ahmed</title>
 <meta name="description" content="An interactive map of how private investments reach advisors' clients, family offices and angel investors: 9 processes and 55 steps, who owns each step, where the pain is, and which providers serve it.">
 <link rel="canonical" href="https://bilaalahmed.com/lagematrix/alts">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wealthtech Lagematrix: Accessing Alternatives | Bilaal Ahmed">
 <meta property="og:description" content="An interactive map of how private investments reach advisors' clients, family offices and angel investors: 9 processes and 55 steps, who owns each step, where the pain is, and which providers serve it.">
@@ -722,6 +723,14 @@ ol.isteps{flex-direction:column;gap:7px;font-size:14px}
 /* Reset always on the filter row, dimmed when there's nothing to clear */
 .fbar .reset[disabled]{opacity:.4;cursor:default}
 .fbar .reset[disabled]:hover{background:var(--card)}
+
+/* layout fixes: filter row fits, no space before the colon, clean truncation */
+.fbar .fstat:empty{display:none}
+.dd.on .ddb .v,.dd[data-g=cb] .ddb .v{margin-left:-6px}
+.tile .tg{min-width:0}
+.tile .mtag{flex:none}
+.tile .tgn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .tt{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 </style>
 </head>
 <body>
@@ -1256,7 +1265,7 @@ function gridHTML(pm){
         extra=`<span class="pls">${ps.length?`<span class="pc ${ps[0].t}" style="${B(ps[0].b)}">${esc(ps[0].s)}</span>`+(ps.length>1?`<span class="more" aria-label="${ps.length-1} more players">+${ps.length-1}</span>`:""):`<span class="nop">${offOnly?"No off-platform player":"No player found"}</span>`}</span>`}
       const wt=wTier(wOf(st)),ev=evOf(st);lc+=` w${wt} ev-${ev}`;
       const hod=ho?`<button class="hod" data-hod="${pi}-${si}" aria-label="${esc(L[pr.st[si-1].l][0])} hands off to ${esc(L[st.l][0])}" aria-expanded="false"><span class="hot" role="tooltip"><b>${esc(L[pr.st[si-1].l][0])} hands off to ${esc(L[st.l][0])}</b><span><i>From</i> ${esc(pr.st[si-1].t)}</span><span><i>To</i> ${esc(st.t)}</span></span></button>`:"";
-      g+=`<div class="cell${ho?" ho":""}${si>0?" fl":""}" style="grid-row:${pi+1};grid-column:${si+2}">${hod}${si===pr.st.length-1?'<span class="ecap" aria-hidden="true"></span>':""}<button class="tile ${sv}${lc}${GK.t[key]?" gk":""}" data-pt="${st.l}" data-tile="${pi}-${si}" title="${esc(st.t)}${ct?" | "+esc(CH[lensC].n)+": "+esc(ct):sa&&sa.t?" | "+esc(STR[lensS].n)+": "+esc(sa.t):""}" aria-label="${esc(pr.n)}, step ${si+1}: ${esc(st.t)}, ${esc(L[st.l][0])}, ${st.p.length} pain points, weight ${WTN[wt].toLowerCase()}${ho?", hand-off":""}"><span class="tg"><i style="background:${pcol(st.l)}"></i>${esc(L[st.l][0])}${GK.t[key]?`<b class="gkm" aria-label="gatekeepers involved"></b>`:""}${st.match?`<span class="mtag">Match</span>`:""}</span><span class="tt">${esc(st.t)}</span>${extra}${badge}</button></div>`;
+      g+=`<div class="cell${ho?" ho":""}${si>0?" fl":""}" style="grid-row:${pi+1};grid-column:${si+2}">${hod}${si===pr.st.length-1?'<span class="ecap" aria-hidden="true"></span>':""}<button class="tile ${sv}${lc}${GK.t[key]?" gk":""}" data-pt="${st.l}" data-tile="${pi}-${si}" title="${esc(st.t)}${ct?" | "+esc(CH[lensC].n)+": "+esc(ct):sa&&sa.t?" | "+esc(STR[lensS].n)+": "+esc(sa.t):""}" aria-label="${esc(pr.n)}, step ${si+1}: ${esc(st.t)}, ${esc(L[st.l][0])}, ${st.p.length} pain points, weight ${WTN[wt].toLowerCase()}${ho?", hand-off":""}"><span class="tg"><i style="background:${pcol(st.l)}"></i><span class="tgn">${esc(L[st.l][0])}</span>${GK.t[key]?`<b class="gkm" aria-label="gatekeepers involved"></b>`:""}${st.match?`<span class="mtag">Match</span>`:""}</span><span class="tt">${esc(st.t)}</span>${extra}${badge}</button></div>`;
     });
     g+=`<button class="pabout" data-proc="${pi}">About this process</button></div>`;
   });
